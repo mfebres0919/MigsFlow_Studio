@@ -41,7 +41,7 @@ export default async function IndustryPage({ params }: PageProps<"/templates/ind
 
   return (
     <>
-      <PageHero title={industry.heading} text={industry.description} />
+      <PageHero centered eyebrow={`${industry.label} templates`} title={industry.heading} text={industry.description} />
 
       <section aria-labelledby="browse-title" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-5">

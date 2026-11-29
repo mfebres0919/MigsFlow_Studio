@@ -183,6 +183,9 @@ html[data-theme-wipe]::view-transition-new(root) {
    moves on its own except the template showcase, which has a pause button.
    Short one-time entrances (rise, caption) are fine, and are skipped for
    anyone who asks for reduced motion.
+   Update 2026-11-29 (Miguelle): the homepage hero's stars are back with a
+   gentle twinkle that stops by itself after about 4 seconds ("Stars" below),
+   so nothing still loops.
 
    Speed rule for every animation on the public pages (2026-11-23,
    after the pages lagged in Firefox): animate only "transform" and
@@ -199,6 +202,78 @@ html[data-theme-wipe]::view-transition-new(root) {
   from {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+
+/* Stars (components/marketing/StarField.tsx), behind the homepage hero.
+   The glow is painted inside each star as a soft round gradient, so the
+   twinkle only fades and scales a finished picture (the speed rule above).
+   The twinkle runs twice (about 4 seconds in all, delays included) and ends
+   at the resting look, then the stars stay still. */
+@keyframes star-twinkle {
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+@layer components {
+  .star-field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    contain: layout style paint;
+  }
+
+  .star {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px; /* so top/left mark the star's centre */
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      #3d8bff 0 1.5px,
+      rgb(61 139 255 / 0.55) 2.5px,
+      rgb(24 201 255 / 0.22) 5px,
+      transparent 11px
+    );
+    opacity: 0.4;
+    animation: star-twinkle 1.6s ease-in-out 2;
+  }
+
+  [data-theme="dark"] .star {
+    background: radial-gradient(
+      circle,
+      #fff 0 1.5px,
+      rgb(255 255 255 / 0.55) 2.5px,
+      rgb(190 220 255 / 0.22) 5px,
+      transparent 10px
+    );
+    opacity: 0.35;
+  }
+
+  /* Placed around the edges, mostly clear of the headline. */
+  .star:nth-child(1)  { top: 8%;  left: 12%; animation-delay: 0.1s; }
+  .star:nth-child(2)  { top: 14%; left: 86%; animation-delay: 0.6s; }
+  .star:nth-child(3)  { top: 22%; left: 6%;  animation-delay: 0.3s; }
+  .star:nth-child(4)  { top: 27%; left: 93%; animation-delay: 0.8s; }
+  .star:nth-child(5)  { top: 36%; left: 17%; animation-delay: 0.2s; }
+  .star:nth-child(6)  { top: 40%; left: 80%; animation-delay: 0.5s; }
+  .star:nth-child(7)  { top: 5%;  left: 32%; animation-delay: 0.7s; }
+  .star:nth-child(8)  { top: 6%;  left: 68%; animation-delay: 0.4s; }
+  .star:nth-child(9)  { top: 50%; left: 4%;  animation-delay: 0.9s; }
+  .star:nth-child(10) { top: 54%; left: 95%; animation-delay: 0.15s; }
+  .star:nth-child(11) { top: 63%; left: 10%; animation-delay: 0.65s; }
+  .star:nth-child(12) { top: 66%; left: 89%; animation-delay: 0.35s; }
+  .star:nth-child(13) { top: 18%; left: 24%; animation-delay: 0.85s; }
+  .star:nth-child(14) { top: 19%; left: 75%; animation-delay: 0.45s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star {
+      animation: none;
+    }
   }
 }
 
@@ -250,17 +325,27 @@ html[data-theme-wipe]::view-transition-new(root) {
      light from the top right and a little cyan from the bottom left. Dark
      mode: the same light on deep navy. (Miguelle, 2026-11-23: the hero must
      switch with light and dark mode too.) */
+  /* 2026-11-29 (Miguelle): the rings in the top-right corner were removed.
+     Instead, soft washes of brand blue and cyan come in and out around the
+     edges (top left, top right, the middle of each side, the bottom), and
+     the middle stays calm so the words read clearly. All still: no motion. */
   .hero-panel {
     background:
-      radial-gradient(60% 75% at 100% 0%, rgb(11 60 255 / 0.16), transparent 62%),
-      radial-gradient(45% 60% at 0% 100%, rgb(24 201 255 / 0.16), transparent 70%),
-      linear-gradient(160deg, #ffffff 0%, #f1f5ff 55%, #e7efff 100%);
+      radial-gradient(40% 45% at 0% 10%, rgb(24 201 255 / 0.16), transparent 70%),
+      radial-gradient(45% 50% at 100% 0%, rgb(11 60 255 / 0.15), transparent 70%),
+      radial-gradient(30% 35% at 100% 55%, rgb(24 201 255 / 0.12), transparent 70%),
+      radial-gradient(32% 38% at 0% 62%, rgb(11 60 255 / 0.1), transparent 70%),
+      radial-gradient(50% 30% at 50% 100%, rgb(11 60 255 / 0.1), transparent 70%),
+      linear-gradient(160deg, #ffffff 0%, #f4f7ff 55%, #eef3ff 100%);
   }
 
   [data-theme="dark"] .hero-panel {
     background:
-      radial-gradient(60% 75% at 100% 0%, rgb(11 60 255 / 0.55), transparent 62%),
-      radial-gradient(45% 60% at 0% 100%, rgb(24 201 255 / 0.16), transparent 70%),
+      radial-gradient(40% 45% at 0% 10%, rgb(24 201 255 / 0.18), transparent 70%),
+      radial-gradient(45% 50% at 100% 0%, rgb(11 60 255 / 0.45), transparent 70%),
+      radial-gradient(30% 35% at 100% 55%, rgb(24 201 255 / 0.14), transparent 70%),
+      radial-gradient(32% 38% at 0% 62%, rgb(11 60 255 / 0.3), transparent 70%),
+      radial-gradient(50% 30% at 50% 100%, rgb(11 60 255 / 0.3), transparent 70%),
       linear-gradient(160deg, #0e1330 0%, #0a0c18 55%, #0c1024 100%);
   }
 

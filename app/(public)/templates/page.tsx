@@ -31,6 +31,7 @@ export default async function TemplatesPage() {
   return (
     <>
       <PageHero
+        eyebrow="Templates"
         title="Templates made to fit any business"
         text="Every template has the sections most websites need. Make it yours: change the words, photos, colors and sections yourself. No code."
         aside={<TemplateShowcase templates={templates} />}

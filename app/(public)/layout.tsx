@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/marketing/SiteFooter";
 import SiteHeader from "@/components/marketing/SiteHeader";
+import SmoothScroll from "@/components/marketing/SmoothScroll";
 import BackToTop from "@/components/ui/BackToTop";
 import { site } from "@/lib/site";
 
@@ -18,13 +19,13 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
     // "site-backdrop" (app/globals.css) is the soft brand glow from migsflow.com, down the whole page.
     <div className="site-backdrop flex min-h-dvh flex-col">
       <SiteHeader />
-      {/* pt-4: a little air under the floating header. Pages that open with a
-          PageHero pull themselves up beneath the header instead. */}
+      {/* pt-4: a little air under the floating header, above each page's rounded hero panel. */}
       <main id="main" className="flex-1 pt-4">
         {children}
       </main>
       <SiteFooter />
       <BackToTop />
+      <SmoothScroll />
     </div>
   );
 }

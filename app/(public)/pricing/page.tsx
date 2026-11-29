@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Minus, PencilLine, Receipt, ServerCog } from "lucide-react";
-import { ArcDivider, FlowDivider, WaveDivider } from "@/components/marketing/landing/Dividers";
+import { FlowDivider, WaveDivider } from "@/components/marketing/landing/Dividers";
 import FaqList from "@/components/marketing/landing/FaqList";
 import SectionHeading from "@/components/marketing/landing/SectionHeading";
-import PageHero from "@/components/marketing/PageHero";
+import StarField from "@/components/marketing/StarField";
 import DemoLabel from "@/components/ui/DemoLabel";
 import { getHostingPrice, getTemplates } from "@/lib/data/templates";
 import { formatPrice } from "@/lib/format";
@@ -12,7 +12,7 @@ import { formatPrice } from "@/lib/format";
 // "/pricing" (Phase 2, step 5; redesigned 2026-11-27 from Miguelle's
 // example screenshots, taking the feel only, not the layout piece by piece).
 //
-// 1. A centered hero.
+// 1. A centered hero in a rounded panel like the homepage's (2026-11-29).
 // 2. The two ways to buy as cards. The featured card has a colored band
 //    across its top. Under them, three short facts.
 // 3. "Compare plans": the same two plans in a table, line by line.
@@ -132,20 +132,49 @@ export default async function PricingPage() {
 
   return (
     <>
-      <PageHero
-        centered
-        title="Pay once for your website"
-        text={`Templates from ${lowest}, paid once. Hosting with working forms and your own domain is an optional ${hosting} a month.`}
-      >
-        <div className="mt-6">
-          <DemoLabel>Prototype: prices are not final and nothing is for sale yet</DemoLabel>
-        </div>
-      </PageHero>
-
-      <ArcDivider />
+      {/* 1. The hero: the same rounded panel, soft edge glow and stars as the
+          homepage (Miguelle, 2026-11-29: "make the hero section look better").
+          Its bottom fades into the page and the plan cards rise into the
+          fade, so there is no hard line between them. */}
+      <div className="px-3 sm:px-4">
+        <section
+          aria-labelledby="pricing-title"
+          className="hero-panel relative isolate overflow-clip rounded-t-4xl border-x border-t border-line pt-14 pb-28 text-center text-fg mask-[linear-gradient(to_bottom,black_70%,transparent)] sm:pt-20 sm:pb-36"
+        >
+          <StarField />
+          <div className="mx-auto max-w-3xl px-4 motion-safe:animate-rise sm:px-6">
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/85 px-3.5 py-1.5 text-sm font-medium text-fg-muted shadow-sm">
+              <span aria-hidden="true" className="size-2 rounded-full bg-signal" />
+              Pricing
+            </p>
+            <h1
+              id="pricing-title"
+              className="mt-6 font-display text-[2.35rem] leading-[1.15] font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl"
+            >
+              Pay once for <span className="text-brand-gradient">your website</span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-fg-muted">
+              No subscription for the website itself. Add hosting only if you want us to keep it online, with working forms
+              and your own domain.
+            </p>
+            {/* The two prices, stated plainly (from the data doorway). */}
+            <ul role="list" className="mt-8 flex flex-wrap justify-center gap-3">
+              <li className="rounded-2xl border border-signal/30 bg-panel/80 px-5 py-2.5 text-fg-muted">
+                Templates from <strong className="text-xl font-bold text-fg">{lowest}</strong> one-time
+              </li>
+              <li className="rounded-2xl border border-signal/30 bg-panel/80 px-5 py-2.5 text-fg-muted">
+                Hosting <strong className="text-xl font-bold text-fg">{hosting}/mo</strong> optional
+              </li>
+            </ul>
+            <div className="mt-6">
+              <DemoLabel>Prototype: prices are not final and nothing is for sale yet</DemoLabel>
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* 2. The two ways to buy. */}
-      <section aria-labelledby="plans-title" className="mx-auto max-w-5xl px-4 pt-8 pb-16 sm:px-6 sm:pb-20">
+      <section aria-labelledby="plans-title" className="relative mx-auto -mt-20 max-w-5xl px-4 pb-16 sm:-mt-24 sm:px-6 sm:pb-20">
         <h2 id="plans-title" className="sr-only">
           Ways to buy
         </h2>
