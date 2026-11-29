@@ -22,7 +22,7 @@ export default function NavList({ pathname, items = navItems }: NavListProps) {
   return (
     // role="list" keeps VoiceOver announcing this as a list after Tailwind removes the bullets.
     <ul role="list" className="grid gap-1">
-      {items.map(({ href, label, icon: Icon }) => {
+      {items.map(({ href, label, icon: Icon, tour }) => {
         const current = isCurrent(href, pathname);
         return (
           <li key={href}>
@@ -30,6 +30,7 @@ export default function NavList({ pathname, items = navItems }: NavListProps) {
               href={href}
               // aria-current tells screen readers which page is open.
               aria-current={current ? "page" : undefined}
+              data-tour={tour}
               className={`relative flex min-h-11 items-center gap-3 rounded-control px-3 font-medium transition-colors ${
                 current
                   ? "bg-raised text-fg before:absolute before:inset-y-2.5 before:left-0 before:w-1 before:rounded-full before:bg-linear-to-b before:from-signal before:to-accent"

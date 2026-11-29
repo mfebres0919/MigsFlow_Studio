@@ -19,6 +19,8 @@ export type PublishIssue = {
   scope: string;
   sectionKey: string;
   fieldKey: string;
+  /** "image" for photos, so the getting-started list can tell them apart. */
+  fieldType: Field["type"];
   /** The field's address, as templates mark it: "site/hours/items" (templates/editable.ts). */
   path: string;
   /** Where to find it, in the customer's words: "Home page: Customer reviews". */
@@ -77,6 +79,7 @@ function checkSections(
           scope,
           sectionKey: section.key,
           fieldKey: field.key,
+          fieldType: field.type,
           path: `${scope}/${section.key}/${field.key}`,
           where: `${whereStart}: ${section.label}, ${field.label}`,
           problem,

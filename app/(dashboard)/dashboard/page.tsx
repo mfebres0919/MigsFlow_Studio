@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import OverviewContent from "@/components/dashboard/OverviewContent";
+import Tour from "@/components/dashboard/Tour";
 import PageHeader from "@/components/ui/PageHeader";
 import { getCurrentCustomer } from "@/lib/data/customer";
 import { firstName } from "@/lib/format";
@@ -28,5 +29,11 @@ export default function OverviewPage() {
 
 async function Greeting() {
   const customer = await getCurrentCustomer();
-  return <PageHeader title={`Welcome back, ${firstName(customer.name)}`} description={description} />;
+  return (
+    <>
+      <PageHeader title={`Welcome back, ${firstName(customer.name)}`} description={description} />
+      {/* The dashboard tour: opens by itself until it's been finished or skipped once (Milestone 3.5). */}
+      <Tour firstTime={!customer.tourDone} />
+    </>
+  );
 }

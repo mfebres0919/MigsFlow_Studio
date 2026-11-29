@@ -19,3 +19,11 @@ export async function saveProfile(changes: ProfileChanges): Promise<void> {
   const { error, count } = await supabase.from("profiles").update(update, { count: "exact" }).eq("id", data.user.id);
   if (error || count === 0) throw new Error("We couldn't save this just now. Refresh the page and try again.");
 }
+
+/** The dashboard tour was finished or skipped: don't show it again (Milestone 3.5). */
+export async function saveTourDone(): Promise<void> {
+  const supabase = createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return;
+  await supabase.from("profiles").update({ tour_done_at: new Date().toISOString() }).eq("id", data.user.id);
+}

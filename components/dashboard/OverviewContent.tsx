@@ -8,6 +8,7 @@ import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
 import SplitColumns from "@/components/ui/SplitColumns";
 import ActivityList from "@/components/dashboard/ActivityList";
+import GettingStarted from "@/components/dashboard/GettingStarted";
 import NextStep from "@/components/dashboard/NextStep";
 import QuickActions from "@/components/dashboard/QuickActions";
 import WebsiteRow from "@/components/dashboard/WebsiteRow";
@@ -42,6 +43,8 @@ export default function OverviewContent() {
 
   return (
     <div className="grid gap-6">
+      {/* The steps from a new account to a finished website (Milestone 3.5). Gone once all are done. */}
+      <GettingStarted websites={websites} />
       <NextStep websites={websites} />
 
       {/* Left: the websites, then the shortcuts. Right: recent activity. Putting

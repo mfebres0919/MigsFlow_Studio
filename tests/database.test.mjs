@@ -191,6 +191,12 @@ await db.query(`insert into public.media (id, owner_id, path, name, type, width,
 r = await as(B, {}, `insert into public.media (id, path, name, type, width, height, size) values (gen_random_uuid(), $1, 'one-too-many.webp', 'image/webp', 1, 1, 1)`, [`${B}/extra`]);
 check(Boolean(r.error), "the 301st picture is refused (300 per account)");
 
+// Onboarding (0004): the tour's "done" mark, own profile only.
+r = await as(B, {}, `update public.profiles set tour_done_at = now() where id = $1 returning id`, [B]);
+check(r.rows?.length === 1, "B can mark B's tour as done");
+r = await as(B, {}, `update public.profiles set tour_done_at = now() where id = $1 returning id`, [A]);
+check(!r.error && r.rows.length === 0, "B can't touch A's tour mark");
+
 assert.deepEqual(failures, [], "these database promises were broken");
 await db.close();
 });

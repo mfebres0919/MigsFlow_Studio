@@ -15,6 +15,8 @@ export type Customer = {
   businessPhone: string;
   /** True for the admin account (set in Supabase, never by the person themselves). */
   isAdmin: boolean;
+  /** True once they've finished or skipped the dashboard tour (Milestone 3.5). */
+  tourDone: boolean;
 };
 
 // A "union" type: the value must be exactly one of these words. A typo such

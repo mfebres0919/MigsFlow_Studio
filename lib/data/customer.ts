@@ -23,7 +23,7 @@ export async function getCurrentCustomer(): Promise<Customer> {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, business_name, business_phone")
+    .select("full_name, business_name, business_phone, tour_done_at")
     .eq("id", claims.sub)
     .maybeSingle();
 
@@ -41,5 +41,7 @@ export async function getCurrentCustomer(): Promise<Customer> {
     businessName: text(profile?.business_name) || text(details.business_name),
     businessPhone: text(profile?.business_phone),
     isAdmin: role === "admin",
+    // No profile to read (for example the admin before two-step): don't show the tour.
+    tourDone: profile ? Boolean(profile.tour_done_at) : true,
   };
 }

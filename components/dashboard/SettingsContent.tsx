@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import SettingsForm, { type SettingsField } from "@/components/dashboard/SettingsForm";
@@ -71,6 +72,12 @@ export default function SettingsContent({ customer, devices }: { customer: Custo
         <p className="mt-3 text-sm text-fg-muted">
           Signed in on a computer that isn&apos;t yours, or think someone else got in? &ldquo;Sign out of all
           devices&rdquo; signs out every phone and computer, including this one.
+        </p>
+        <p className="mt-5 border-t border-line pt-4 text-sm text-fg-muted">
+          New here, or want a reminder of where things are?{" "}
+          <Link href="/dashboard?tour=1" className="font-medium text-signal underline-offset-4 hover:underline">
+            Take the dashboard tour
+          </Link>
         </p>
       </Card>
 
