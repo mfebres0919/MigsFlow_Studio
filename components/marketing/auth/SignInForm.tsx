@@ -1,6 +1,7 @@
 "use client"; // it talks to Supabase from the browser and changes what it shows step by step
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, MailCheck } from "lucide-react";
 import Turnstile, { turnstileSiteKey, type TurnstileHandle } from "@/components/marketing/auth/Turnstile";
 import { safeNext } from "@/lib/auth/safe-next";
@@ -405,6 +406,14 @@ export default function SignInForm({ kind }: { kind: Kind }) {
           </p>
         )}
         <p className="text-center text-sm text-fg-muted">{words[kind].intro}</p>
+        {kind === "signup" && (
+          <p className="text-center text-sm text-fg-muted">
+            How we handle your details:{" "}
+            <Link href="/privacy" className="font-medium text-signal underline-offset-4 hover:underline">
+              Privacy policy
+            </Link>
+          </p>
+        )}
       </form>
       {check}
     </div>

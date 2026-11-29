@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 // Left out on purpose: Log in and Create an account (they are "noindex"), and
 // everything behind the dashboard, the editor and the previews.
 
-const pages = ["", "/templates", "/pricing"];
+const pages = ["", "/templates", "/pricing", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const templates = await getTemplates();

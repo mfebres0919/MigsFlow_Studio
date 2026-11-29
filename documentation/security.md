@@ -52,7 +52,12 @@ Proves on the real site that one customer can't reach another's things. With two
 - Supabase → **Authentication** → **Logs**: sign-ins, failed codes, captcha failures.
 - Netlify → **Logs** → **Functions**: lines starting `[Google sign-in]`, `[sign-in alert]` or `[email]` explain sign-in or email problems.
 
-### 6. Keys that expire
+### 6. When someone asks for their data or to delete their account
+The privacy policy (`/privacy`) promises this within a few business days. Until there's a button for it:
+- **A copy of their data:** Supabase → **Table Editor**: their rows in `profiles`, `websites`, `activity`, `media` and `user_devices` (filter by their id, shown in Authentication → Users). Export as CSV.
+- **Delete the account:** Supabase → **Authentication** → **Users** → the person → **Delete user**. That removes their profile, websites, activity, publish history and device list automatically. **Their pictures are not removed automatically:** also go to **Storage** → `media` → the folder named with their id → delete it.
+
+### 7. Keys that expire
 | Key | Where it lives | Expires |
 |---|---|---|
 | Brevo SMTP key (sign-in codes) | Supabase → Authentication → Emails → SMTP | 2027-11-28, or after 90 days with no email sent |
