@@ -22,3 +22,24 @@ Supabase runs on Supabase's servers, not in this project. These files are the wr
 
 - Clients > the web client: Authorized redirect URIs `http://localhost:3000/auth/google/callback` and `https://migsflow.studio/auth/google/callback`. Its ID and secret go in `.env.local` and Netlify as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (server only).
 - Data Access: openid, email, profile only. Audience: External, Testing (publish before launch). No logo (avoids review).
+
+## Database tables (Milestone 3.3)
+
+The tables and their safety rules are in `supabase/migrations/0001_studio_tables.sql`. To set them up (once):
+
+1. Supabase → **SQL Editor** → **New query**.
+2. Paste the whole file and press **Run**. It should end with "Success. No rows returned".
+
+`npm test` runs the same file in a small in-memory database and checks the rules (`tests/database.test.mjs`).
+
+### Making an account the admin
+
+The admin is set in Supabase only, never by the person themselves (it lives in the account's `app_metadata`, which only Supabase can change). In the SQL Editor, with the admin's real email in place of the placeholder:
+
+```sql
+update auth.users
+set raw_app_meta_data = raw_app_meta_data || '{"role": "admin"}'::jsonb
+where email = 'ADMIN-EMAIL-HERE';
+```
+
+Then that account signs out and in again. Until it has two-step verification on, it can only open Account settings, and the database shows it nothing.

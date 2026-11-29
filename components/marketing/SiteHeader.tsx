@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import mark from "@/public/images/brand/migsflow-mark.svg";
 import MarketingNavLinks, { NavLinkList } from "@/components/marketing/MarketingNavLinks";
+import MobileMenu from "@/components/marketing/MobileMenu";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { site } from "@/lib/site";
 
@@ -11,7 +12,8 @@ import { site } from "@/lib/site";
 // links ("All templates", which opens a menu of template types, and
 // "Pricing"), then Log in, "Get started" (create an account; it replaced "Open the demo"
 // on 2026-11-28, when the dashboard started needing an account) and the light/dark switch
-// (Miguelle, 2026-11-27: "consolidate it"). The links live in MarketingNavLinks.tsx.
+// (Miguelle, 2026-11-27: "consolidate it"). The links live in MarketingNavLinks.tsx;
+// below 1024px they move into MobileMenu.tsx (a menu like migsflow.com's, 2026-11-29).
 
 // The main call to action: solid brand blue with a soft glow, and an arrow
 // that slides forward on hover.
@@ -33,8 +35,8 @@ export default function SiteHeader() {
         {/* Screens 1024px and up (below that the bar wraps onto two lines): the links in the bar. Suspense shows the same links,
             unmarked, for the instant before the current address is known. */}
         <nav aria-label="Main" className="hidden lg:block">
-          <Suspense fallback={<NavLinkList layout="bar" />}>
-            <MarketingNavLinks layout="bar" />
+          <Suspense fallback={<NavLinkList />}>
+            <MarketingNavLinks />
           </Suspense>
         </nav>
 
@@ -62,33 +64,12 @@ export default function SiteHeader() {
 
           <ThemeToggle variant="icon" />
 
-          {/* Narrower screens: <details> is the browser's own open/close
-              element, so the menu works with no JavaScript. It fades in and out. */}
-          <details className="relative lg:hidden details-content:opacity-0 details-content:transition-[opacity,content-visibility] details-content:transition-discrete details-content:duration-200 open:details-content:opacity-100 motion-reduce:details-content:transition-none">
-            <summary className="flex h-10 cursor-pointer list-none items-center rounded-full border border-line px-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
-              Menu
-            </summary>
-            <nav
-              aria-label="Main"
-              className="absolute top-full right-0 z-10 mt-3 w-64 rounded-panel border border-line bg-panel p-3 shadow-xl"
-            >
-              <Suspense fallback={<NavLinkList layout="list" />}>
-                <MarketingNavLinks layout="list" />
-              </Suspense>
-              <Link
-                href="/login"
-                className="mt-1 block rounded-full px-3.5 py-2 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
-              >
-                Log in
-              </Link>
-              <div className="mt-3 grid sm:hidden">
-                <Link href="/signup" className={cta}>
-                  Get started
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </Link>
-              </div>
-            </nav>
-          </details>
+          {/* Phones and tablets: the menu button and its drop-down panel (like migsflow.com's). */}
+          {/* Suspense: the menu reads the address (to mark the current page). For
+              the instant before that's known, a same-size placeholder holds its place. */}
+          <Suspense fallback={<span aria-hidden="true" className="block size-10 rounded-full border border-line lg:hidden" />}>
+            <MobileMenu />
+          </Suspense>
         </div>
       </div>
     </header>

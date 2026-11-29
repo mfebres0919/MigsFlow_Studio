@@ -7,9 +7,7 @@ import {
   escapeHtml,
   formatWhen,
   isKnownDevice,
-  MAX_DEVICES,
   readPlace,
-  rememberDevice,
 } from "../lib/auth/sign-in-alert.ts";
 
 test("a device on the account's list is known; anything else is new", () => {
@@ -17,16 +15,6 @@ test("a device on the account's list is known; anything else is new", () => {
   assert.equal(isKnownDevice(["a", "b"], "c"), false);
   assert.equal(isKnownDevice(undefined, "a"), false);
   assert.equal(isKnownDevice("a", "a"), false);
-});
-
-test("the list keeps the newest devices, each once, up to the limit", () => {
-  assert.deepEqual(rememberDevice(undefined, "a"), ["a"]);
-  assert.deepEqual(rememberDevice(["a", "b"], "a"), ["b", "a"]);
-  const full = Array.from({ length: MAX_DEVICES }, (_, i) => `d${i}`);
-  const after = rememberDevice(full, "new");
-  assert.equal(after.length, MAX_DEVICES);
-  assert.equal(after.at(-1), "new");
-  assert.equal(after.includes("d0"), false);
 });
 
 test("the browser is described in plain words", () => {

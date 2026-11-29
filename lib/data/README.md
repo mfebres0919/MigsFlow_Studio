@@ -2,15 +2,20 @@
 
 Pages and components get and save data **only** by calling functions in this folder.
 
-- **Phase 1:** these functions return sample data (`lib/mock/`). Websites and activity are kept in the browser's `localStorage` (`store.ts`), so they survive a reload and, from Milestone 5, so do edits.
-- **Phase 3:** the same functions read and write Supabase instead, and `store.ts` is deleted. The pages calling them do not change.
+- **Phase 1–2:** these functions returned sample data kept in the browser's `localStorage`.
+- **Phase 3 (Milestone 3.3, now):** they read and write the Supabase database, as the signed-in person. The tables and their safety rules are in `supabase/migrations/0001_studio_tables.sql`; `tests/database.test.mjs` checks those rules on every `npm test`. The database itself makes sure each person only reaches their own rows, whatever a page asks for.
 
 Nothing outside this folder imports from `lib/mock/` or `lib/server/`.
 
-| File | What it answers |
-|---|---|
-| `customer.ts` | Who is signed in? |
-| `websites.ts` | Which websites do they own? Which templates exist? |
-| `activity.ts` | What did they do recently? |
-| `media.ts` | Which pictures have they uploaded? Store a new one. (Kept in the browser's IndexedDB.) |
-| `store.ts` | (internal) the browser-storage stand-in for the database |
+| File | What it answers | Runs in |
+|---|---|---|
+| `customer.ts` | Who is signed in? Their name, business and whether they're the admin | server |
+| `profile.ts` | Save Account settings to the profile | browser |
+| `websites.ts` | Their websites (and the practice website for a new account); save a draft; publish (simulated) | browser |
+| `activity.ts` | What did they do recently? | browser |
+| `publishing.ts` | Publish history | browser |
+| `billing.ts` | Purchases (empty until Phase 4) | browser |
+| `domains.ts` | Add, check (simulated) and remove a custom domain | browser |
+| `media.ts` | Uploaded pictures (still kept in the browser's IndexedDB until Milestone 3.4) | browser |
+| `templates.ts` | The template catalog (in code: `lib/mock/templates.ts`) | either |
+| `rows.ts` | (internal) translates database rows into the app's shapes | either |

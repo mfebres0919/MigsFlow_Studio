@@ -30,6 +30,18 @@
     box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
 }
 
+/* Still a placeholder before publishing: a dashed red ("must change") or
+   yellow ("suggested") outline. Set by markFlags() in studio-bridge.js. */
+.studio-editing [data-studio-flag="required"] {
+    outline: 2px dashed #dc2626;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+}
+
+.studio-editing [data-studio-flag="recommended"] {
+    outline: 2px dashed #d97706;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+}
+
 /* A photo with a picture file being dragged over it: "drop it here". */
 .studio-editing [data-drop-over] {
     outline: 4px solid #2563eb;

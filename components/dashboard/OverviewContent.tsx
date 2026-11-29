@@ -3,7 +3,6 @@
 import { PanelsTopLeft } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import DemoLabel from "@/components/ui/DemoLabel";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
@@ -73,7 +72,7 @@ export default function OverviewContent() {
           </>
         }
         side={
-          <Card title="Recent activity" action={<DemoLabel>Sample activity</DemoLabel>}>
+          <Card title="Recent activity">
             <ActivityList items={activity} />
           </Card>
         }

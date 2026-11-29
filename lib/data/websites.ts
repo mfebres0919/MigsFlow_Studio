@@ -1,25 +1,52 @@
 import type { ActivityItem, Template, Website } from "@/lib/types";
 import type { SiteContent } from "@/templates/types";
 import { templates } from "@/lib/mock/templates";
-import { pause, readDemoData, writeDemoData } from "@/lib/data/store";
+import { starterContent } from "@/templates/cleaning-fresh/content";
+import { createClient } from "@/lib/supabase/client";
+import { websiteFromRow, type WebsiteRow } from "@/lib/data/rows";
 
 // The doorway for websites and templates (see lib/data/README.md).
-// These run in the browser, because the demo data lives in localStorage.
+//
+// Since Milestone 3.3 these read and write the Supabase database, from the
+// browser, as the signed-in person. The database's own rules (Row Level
+// Security, supabase/migrations/0001_studio_tables.sql) make sure each
+// person only ever reaches their own websites, whatever this code asks for.
+// (Before 3.3 they used sample data kept in the browser's localStorage.)
+
+/** Turns a database error into a message a person can act on. */
+function failed(what: string): never {
+  throw new Error(`We couldn't ${what} just now. Check your connection and try again.`);
+}
+
+/** The template every new account's practice website starts from (Miguelle, 2026-11-29). */
+const PRACTICE_TEMPLATE = "cleaning-fresh";
 
 /** Every website the signed-in customer owns, most recently edited first. */
 export async function getWebsites(): Promise<Website[]> {
-  await pause();
-  const { websites } = readDemoData();
-  // [...websites] copies the list first, because sort() rearranges the list it is given.
-  return [...websites].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  const supabase = createClient();
+  const { data, error } = await supabase.from("websites").select("*").order("updated_at", { ascending: false });
+  if (error) failed("load your websites");
+  if (data.length > 0) return (data as WebsiteRow[]).map(websiteFromRow);
+
+  // No websites yet: a new account. Make its practice website (the database
+  // makes one only once per account, however often this asks).
+  const content = structuredClone(starterContent) as unknown as SiteContent;
+  const { data: made, error: makeError } = await supabase.rpc("create_practice_website", {
+    template: PRACTICE_TEMPLATE,
+    site_name: "Practice website",
+    content,
+    color: starterContent.site.brand.color,
+  });
+  if (makeError) failed("set up your practice website");
+  return ((made ?? []) as WebsiteRow[]).map(websiteFromRow);
 }
 
 /** One website by its id, or null when the customer has no website with that id. */
 export async function getWebsite(id: string): Promise<Website | null> {
-  await pause();
-  const { websites } = readDemoData();
-  // "?? null" turns find()'s "undefined" (nothing found) into an explicit null.
-  return websites.find((website) => website.id === id) ?? null;
+  const { data, error } = await createClient().from("websites").select("*").eq("id", id).maybeSingle();
+  // An address with a made-up id is "not found", not an error.
+  if (error) return error.code === "22P02" ? null : failed("load this website");
+  return data ? websiteFromRow(data as WebsiteRow) : null;
 }
 
 // The catalog itself lives in lib/data/templates.ts; this is the same list,
@@ -42,46 +69,31 @@ function summaryFrom(content: SiteContent, fallback: Website): Pick<Website, "na
     .filter((part): part is string => typeof part === "string" && part.trim() !== "")
     .join(" ");
   return {
-    name: name || fallback.name,
+    name: (name || fallback.name).slice(0, 200),
     brandColor: typeof color === "string" ? color : fallback.brandColor,
   };
-}
-
-// Adds a line to "Recent activity". Saving many times in a row updates one line instead of adding ten.
-function withActivity(activity: ActivityItem[], item: Omit<ActivityItem, "id">): ActivityItem[] {
-  const [latest, ...rest] = activity;
-  if (latest && latest.kind === item.kind && latest.websiteId === item.websiteId) {
-    return [{ ...latest, message: item.message, at: item.at }, ...rest];
-  }
-  return [{ ...item, id: `act_${Date.now()}` }, ...activity].slice(0, 20);
 }
 
 // Ends a sentence with a full stop, unless the name it ends with already has one ("Brightside Cleaning Co.").
 const sentence = (text: string) => (text.endsWith(".") ? text : `${text}.`);
 
-function changeWebsite(id: string, change: (website: Website, now: string) => { website: Website; activity: Omit<ActivityItem, "id" | "at"> }): Website {
-  const data = readDemoData();
-  const current = data.websites.find((website) => website.id === id);
-  if (!current) throw new Error("This website no longer exists.");
-
-  const now = new Date().toISOString();
-  const { website, activity } = change(current, now);
-  writeDemoData({
-    ...data, // everything else (deployments, purchases) is kept as it was
-    websites: data.websites.map((item) => (item.id === id ? website : item)),
-    activity: withActivity(data.activity, { ...activity, at: now }),
-  });
-  return website;
-}
-
-/** Changes one website without adding a line to "Recent activity". Used by the Domains page. */
-export function updateStoredWebsite(id: string, change: (website: Website) => Website): Website {
-  const data = readDemoData();
-  const current = data.websites.find((website) => website.id === id);
-  if (!current) throw new Error("This website no longer exists.");
-  const website = change(current);
-  writeDemoData({ ...data, websites: data.websites.map((item) => (item.id === id ? website : item)) });
-  return website;
+/**
+ * Adds a line to "Recent activity". Saving many times in a row updates one
+ * line instead of adding ten. A failure here never stops the save itself.
+ */
+export async function noteActivity(item: Pick<ActivityItem, "kind" | "message" | "websiteId">): Promise<void> {
+  const supabase = createClient();
+  const { data: latest } = await supabase
+    .from("activity")
+    .select("id, kind, website_id")
+    .order("at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (latest && latest.kind === item.kind && latest.website_id === item.websiteId) {
+    await supabase.from("activity").update({ message: item.message, at: new Date().toISOString() }).eq("id", latest.id);
+    return;
+  }
+  await supabase.from("activity").insert({ kind: item.kind, message: item.message, website_id: item.websiteId });
 }
 
 /**
@@ -89,48 +101,35 @@ export function updateStoredWebsite(id: string, change: (website: Website) => We
  * visitors keep seeing the last published version until Publish is pressed.
  */
 export async function saveDraft(id: string, draft: SiteContent): Promise<Website> {
-  await pause();
-  return changeWebsite(id, (current, now) => {
-    const summary = summaryFrom(draft, current);
-    return {
-      website: {
-        ...current,
-        ...summary,
-        draft,
-        updatedAt: now,
-        hasUnpublishedChanges: current.status === "published" && !same(draft, current.published),
-      },
-      activity: { kind: "edited", message: sentence(`You edited ${summary.name}`), websiteId: id },
-    };
-  });
+  const current = await getWebsite(id);
+  if (!current) throw new Error("This website no longer exists.");
+  const summary = summaryFrom(draft, current);
+  const { data, error } = await createClient()
+    .from("websites")
+    .update({
+      draft,
+      name: summary.name,
+      brand_color: summary.brandColor,
+      has_unpublished_changes: current.status === "published" && !same(draft, current.published),
+    })
+    .eq("id", id)
+    .select("*")
+    .single();
+  if (error) failed("save your changes");
+  await noteActivity({ kind: "edited", message: sentence(`You edited ${summary.name}`), websiteId: id });
+  return websiteFromRow(data as WebsiteRow);
 }
 
 /**
  * SIMULATED. Copies the draft over the published copy and marks the website
- * as live. In this prototype nothing is put online; Phase 5 replaces the
- * inside of this function with the real publishing steps.
+ * as live, in the database (publish_website). Nothing is put online yet;
+ * Phase 5 adds the real publishing steps.
  */
 export async function publishWebsite(id: string): Promise<Website> {
-  await pause(600);
-  const website = changeWebsite(id, (current, now) => ({
-    website: {
-      ...current,
-      published: structuredClone(current.draft), // its own copy, so later draft edits cannot leak into it
-      status: "published",
-      hasUnpublishedChanges: false,
-      publishedAt: now,
-    },
-    activity: { kind: "published", message: sentence(`You published ${current.name}`), websiteId: id },
-  }));
-
-  // Add this publish to the website's deployment history, newest first.
-  const data = readDemoData();
-  writeDemoData({
-    ...data,
-    deployments: [
-      { id: `dep_${Date.now()}`, websiteId: id, at: website.publishedAt ?? new Date().toISOString(), status: "success" },
-      ...data.deployments,
-    ],
-  });
+  const { data, error } = await createClient().rpc("publish_website", { website: id });
+  const row = (data as WebsiteRow[] | null)?.[0];
+  if (error || !row) failed("publish this website");
+  const website = websiteFromRow(row);
+  await noteActivity({ kind: "published", message: sentence(`You published ${website.name}`), websiteId: id });
   return website;
 }

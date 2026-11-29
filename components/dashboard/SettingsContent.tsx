@@ -5,13 +5,21 @@ import Card from "@/components/ui/Card";
 import SettingsForm, { type SettingsField } from "@/components/dashboard/SettingsForm";
 import TwoStepCard from "@/components/dashboard/TwoStepCard";
 import type { Customer } from "@/lib/types";
-import { validateEmail, validateName } from "@/lib/validation";
+import { saveProfile } from "@/lib/data/profile";
+import { validateName } from "@/lib/validation";
 
 // The body of the Account settings page.
 
 const personalFields: SettingsField[] = [
   { name: "name", label: "Your name", type: "text", autoComplete: "name", validate: validateName },
-  { name: "email", label: "Email address", type: "email", autoComplete: "email", validate: validateEmail },
+  {
+    name: "email",
+    label: "Email address",
+    type: "email",
+    autoComplete: "email",
+    readOnly: true,
+    hint: "The address you sign in with. Changing it isn't available yet.",
+  },
 ];
 
 const businessFields: SettingsField[] = [
@@ -21,18 +29,22 @@ const businessFields: SettingsField[] = [
 
 export default function SettingsContent({ customer }: { customer: Customer }) {
   return (
-    <div className="grid gap-6">
+    // Two columns on wide screens (Miguelle, 2026-11-29): details on the left
+    // and right, then signing-in and two-step side by side. One column on phones.
+    <div className="grid items-start gap-6 lg:grid-cols-2">
       <SettingsForm
         title="Personal information"
         description="Who MigsFlow Studio should contact about this account."
         fields={personalFields}
         initial={{ name: customer.name, email: customer.email }}
+        onSave={(values) => saveProfile({ name: values.name })}
       />
       <SettingsForm
         title="Business information"
         description="Used on your invoices. Your website's own details are changed in the editor."
         fields={businessFields}
         initial={{ businessName: customer.businessName, businessPhone: customer.businessPhone }}
+        onSave={(values) => saveProfile({ businessName: values.businessName, businessPhone: values.businessPhone })}
       />
 
       <Card title="Signing in and security">
@@ -60,7 +72,7 @@ export default function SettingsContent({ customer }: { customer: Customer }) {
         </p>
       </Card>
 
-      <TwoStepCard />
+      <TwoStepCard required={customer.isAdmin} />
     </div>
   );
 }

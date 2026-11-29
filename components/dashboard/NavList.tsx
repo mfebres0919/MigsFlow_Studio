@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navItems } from "@/lib/navigation";
+import { navItems, type NavItem } from "@/lib/navigation";
 
 // The list of dashboard links. It is told the current address and marks the
 // matching link as "you are here".
@@ -7,6 +7,8 @@ import { navItems } from "@/lib/navigation";
 type NavListProps = {
   /** The current address, e.g. "/dashboard/billing". null = not known yet. */
   pathname: string | null;
+  /** Which links (the main menu by default; the sidebar's bottom group passes accountItems). */
+  items?: NavItem[];
 };
 
 function isCurrent(href: string, pathname: string | null): boolean {
@@ -16,11 +18,11 @@ function isCurrent(href: string, pathname: string | null): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function NavList({ pathname }: NavListProps) {
+export default function NavList({ pathname, items = navItems }: NavListProps) {
   return (
     // role="list" keeps VoiceOver announcing this as a list after Tailwind removes the bullets.
     <ul role="list" className="grid gap-1">
-      {navItems.map(({ href, label, icon: Icon }) => {
+      {items.map(({ href, label, icon: Icon }) => {
         const current = isCurrent(href, pathname);
         return (
           <li key={href}>

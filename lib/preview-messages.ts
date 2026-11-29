@@ -4,8 +4,15 @@ import type { SiteContent } from "@/templates/types";
 // inside an <iframe> (a page within the page). They talk by passing small
 // messages with the browser's postMessage. These are the only messages allowed.
 
-/** Editor → preview: "draw this content, on this page". Sent after every edit. */
-export type EditorMessage = { type: "studio:content"; content: SiteContent; pageKey: string };
+/** A field that still holds placeholder content, to outline in the preview (Miguelle, 2026-11-29). */
+export type PreviewFlag = { path: string; level: "required" | "recommended" };
+
+/**
+ * Editor → preview: "draw this content, on this page". Sent after every edit.
+ * flags: the fields still holding placeholders, outlined in red ("must
+ * change") or yellow ("suggested") inside the editor only.
+ */
+export type EditorMessage = { type: "studio:content"; content: SiteContent; pageKey: string; flags: PreviewFlag[] };
 
 /** Preview → editor. */
 export type PreviewMessage =

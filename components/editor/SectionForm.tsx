@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { ChevronDown } from "lucide-react";
 import FieldRenderer, { type FieldContext } from "@/components/editor/FieldRenderer";
+import type { PublishIssue } from "@/templates/publish-checks";
 import type { FieldValue, SectionContent, SectionSchema } from "@/templates/types";
 
 // One group of fields in the editor, e.g. "Business details". It folds open
@@ -19,6 +20,8 @@ type SectionFormProps = {
   context: FieldContext;
   /** Set when this section still holds placeholder content: "required" must be changed before publishing. */
   flag?: "required" | "recommended";
+  /** The fields in this section that still hold placeholders, outlined with a note under each. */
+  fieldIssues?: PublishIssue[];
   /** Only for hideable sections: whether it is switched off, and how to change that. */
   visibility?: { hidden: boolean; onChange: (hidden: boolean) => void };
 };
@@ -37,6 +40,7 @@ export default function SectionForm({
   onFieldChange,
   context,
   flag,
+  fieldIssues = [],
   visibility,
 }: SectionFormProps) {
   const bodyId = useId();
@@ -131,16 +135,31 @@ export default function SectionForm({
               </p>
             )}
             {section.description && <p className="text-sm text-fg-muted">{section.description}</p>}
-            {section.fields.map((field) => (
-              <div key={field.key} data-field={field.key}>
-                <FieldRenderer
-                  field={field}
-                  value={content[field.key]}
-                  onChange={(value) => onFieldChange(field.key, value)}
-                  context={context}
-                />
-              </div>
-            ))}
+            {section.fields.map((field) => {
+              // Still a placeholder? Outline the field in the same red or yellow
+              // as the note beside the section's name, and say what to do.
+              const issue = fieldIssues.find((item) => item.fieldKey === field.key);
+              return (
+                <div
+                  key={field.key}
+                  data-field={field.key}
+                  data-flag={issue?.level}
+                  className="rounded-control data-flag:-mx-2 data-flag:border-l-4 data-flag:px-2 data-flag:py-2 data-[flag=recommended]:border-warning data-[flag=recommended]:bg-warning/10 data-[flag=required]:border-danger data-[flag=required]:bg-danger/10"
+                >
+                  {issue && (
+                    <p className={`mb-2 text-sm font-medium ${issue.level === "required" ? "text-danger" : "text-warning"}`}>
+                      {flags[issue.level].text}: {issue.problem}
+                    </p>
+                  )}
+                  <FieldRenderer
+                    field={field}
+                    value={content[field.key]}
+                    onChange={(value) => onFieldChange(field.key, value)}
+                    context={context}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

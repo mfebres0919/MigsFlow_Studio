@@ -109,6 +109,22 @@
     white-space: pre-wrap; /* shows a space typed at the end of the text straight away */
   }
 
+  /* Still a placeholder before publishing (lib/editor/flags.ts): a dashed
+     red ("must change") or yellow ("suggested") outline, editor only. It
+     comes after the hover rule, so a flagged field keeps its color on hover. */
+  .studio-editing [data-studio-flag="required"] {
+    outline: 2px dashed #dc2626;
+    outline-offset: 4px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+  }
+  .studio-editing [data-studio-flag="recommended"] {
+    outline: 2px dashed #d97706;
+    outline-offset: 4px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+  }
+
   /* A photo with a picture file being dragged over it: "drop it here". */
   .studio-editing [data-drop-over] {
     outline: 4px solid #2563eb;

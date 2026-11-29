@@ -12,7 +12,7 @@ export default function BillingPage() {
       <PageHeader
         title="Billing"
         description="Your purchases, payments and invoices."
-        actions={<DemoLabel>Sample purchases and prices</DemoLabel>}
+        actions={<DemoLabel>Buying isn&apos;t built yet</DemoLabel>}
       />
       <BillingContent />
     </>

@@ -14,6 +14,8 @@ import PublishDialog from "@/components/editor/PublishDialog";
 import ScopePicker from "@/components/editor/ScopePicker";
 import SectionForm from "@/components/editor/SectionForm";
 import UnsavedDialog from "@/components/editor/UnsavedDialog";
+import ThemeToggle from "@/components/ui/ThemeToggle";
+import Toast, { type ToastMessage } from "@/components/ui/Toast";
 import { useMediaUrls } from "@/hooks/useMediaUrls";
 import { listMedia, uploadImage } from "@/lib/data/media";
 import { publishWebsite, saveDraft } from "@/lib/data/websites";
@@ -37,7 +39,6 @@ type EditorShellProps = {
   template: TemplateDefinition;
 };
 
-type Message = { tone: "ok" | "error"; text: string };
 
 // The editing panel's width in pixels: where it starts, and how far it can be dragged.
 const PANEL = { start: 416, min: 320, max: 720 };
@@ -89,7 +90,10 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
   const [phoneView, setPhoneView] = useState<"edit" | "preview">("edit");
 
   const [busy, setBusy] = useState<"saving" | "publishing" | null>(null);
-  const [message, setMessage] = useState<Message | null>(null);
+  // The pop-up message at the top after saving or publishing (components/ui/Toast.tsx).
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+  const say = useCallback((tone: ToastMessage["tone"], text: string) => setToast({ tone, text, id: Date.now() }), []);
+  const closeToast = useCallback(() => setToast(null), []);
   const [publishOpen, setPublishOpen] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
 
@@ -144,6 +148,8 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
 
   // useMemo re-runs the checks only when the content changes, not on every redraw.
   const issues = useMemo(() => findPublishIssues(template, content), [template, content]);
+  // The same list, as the preview needs it: which field addresses to outline, and in which color.
+  const flags = useMemo(() => issues.map((issue) => ({ path: issue.path, level: issue.level })), [issues]);
   const context: FieldContext = useMemo(
     () => ({ pages, images: template.stockImages, uploads, uploadImage: addImage, resolveSrc }),
     [pages, template, uploads, addImage, resolveSrc],
@@ -188,7 +194,6 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
       const target = parseEditPath(path);
       if (!target || editKind(template.schema, path) !== "text") return;
       setContent((current) => setTextAtTarget(current, target, value));
-      setMessage(null);
     },
     [template.schema],
   );
@@ -201,13 +206,13 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
       try {
         const item = await addImage(file);
         setContent((current) => setValueAtTarget(current, target, { src: mediaSrc(item.id), alt: "" }));
-        setMessage({ tone: "ok", text: "Photo replaced. Add a short description of it in the form on the left." });
+        say("saved", "Photo replaced. Add a short description of it in the form on the left.");
         selectField(path, false); // open its field, where the description goes
       } catch (problem) {
-        setMessage({ tone: "error", text: problem instanceof Error ? problem.message : "That picture could not be added." });
+        say("error", problem instanceof Error ? problem.message : "That picture could not be added.");
       }
     },
-    [template.schema, addImage, selectField],
+    [template.schema, addImage, selectField, say],
   );
 
   // After the form has redrawn with the right section open, scroll the
@@ -243,13 +248,11 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
 
   function changeField(sectionKey: string, fieldKey: string, value: FieldValue) {
     setContent((current) => setFieldValue(current, scope, sectionKey, fieldKey, value));
-    setMessage(null);
   }
 
   // Switches a section off or on (only sections the template marks hideable).
   function changeVisibility(sectionKey: string, hidden: boolean) {
     setContent((current) => withSectionHidden(current, scope, sectionKey, hidden));
-    setMessage(null);
   }
 
   // Returns true if the draft was saved, so callers can decide what happens next.
@@ -259,10 +262,10 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
       const snapshot = content; // exactly what is being saved
       setWebsite(await saveDraft(website.id, snapshot));
       setSavedContent(snapshot);
-      setMessage({ tone: "ok", text: "Draft saved in this browser. Visitors still see your last published version." });
+      say("saved", "All changes saved. Visitors still see your last published version.");
       return true;
     } catch (error) {
-      setMessage({ tone: "error", text: error instanceof Error ? error.message : "The draft could not be saved." });
+      say("error", error instanceof Error ? error.message : "The draft could not be saved.");
       return false;
     } finally {
       setBusy(null);
@@ -286,18 +289,21 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
       }
       setWebsite(await publishWebsite(website.id));
       setPublishOpen(false);
-      setMessage({ tone: "ok", text: "Published (simulated). In this prototype nothing is put online." });
+      say("published", "Published! (Simulated: nothing goes online in this prototype yet.)");
     } catch (error) {
-      setMessage({ tone: "error", text: error instanceof Error ? error.message : "The website could not be published." });
+      say("error", error instanceof Error ? error.message : "The website could not be published.");
     } finally {
       setBusy(null);
     }
   }
 
+  // From the publish checklist: open the right page and section, then scroll
+  // to the field itself and put the cursor in it (the "wanted" effect above).
   function goToIssue(issue: PublishIssue) {
     setPublishOpen(false);
     chooseScope(issue.scope);
     setOpenSection(issue.sectionKey);
+    setWanted({ scope: issue.scope, sectionKey: issue.sectionKey, fieldKey: issue.fieldKey, typing: false, at: Date.now() });
     setPhoneView("edit");
   }
 
@@ -332,12 +338,10 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
             </h1>
             <WebsiteStatusBadge website={website} />
           </div>
+          {/* Light / dark mode, top right: just the sun or moon (Miguelle, 2026-11-29). */}
+          <ThemeToggle variant="icon" />
         </div>
 
-        {/* role="status" reads the message aloud; errors are also shown in the danger color with words, never color alone. */}
-        <p role="status" className={`px-4 text-sm ${message?.tone === "error" ? "text-danger" : "text-fg-muted"}`}>
-          {message && <span className="block pb-2">{message.text}</span>}
-        </p>
 
         <div className="flex gap-1 border-t border-line p-1 lg:hidden">
           <button type="button" aria-pressed={phoneView === "edit"} onClick={() => setPhoneView("edit")} className={tab}>
@@ -400,6 +404,7 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
                       onFieldChange={(fieldKey, value) => changeField(section.key, fieldKey, value)}
                       context={context}
                       flag={flag}
+                      fieldIssues={found}
                       visibility={
                         section.hideable && scope !== SITE_SCOPE
                           ? { hidden: isHidden(content, scope, section.key), onChange: (hidden) => changeVisibility(section.key, hidden) }
@@ -426,6 +431,7 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
               src={template.kind === "html" ? `${template.entry}?studio=edit` : `/preview/${website.id}?embed=1`}
               content={content}
               pageKey={previewPage}
+              flags={flags}
               device={device}
               onDeviceChange={setDevice}
               onPageChange={followPreview}
@@ -450,6 +456,8 @@ export default function EditorShell({ website: loaded, template }: EditorShellPr
         onLeave={() => router.push(websitesPage)}
         onStay={() => setLeaveOpen(false)}
       />
+
+      <Toast message={toast} onClose={closeToast} />
 
       <PublishDialog
         open={publishOpen}

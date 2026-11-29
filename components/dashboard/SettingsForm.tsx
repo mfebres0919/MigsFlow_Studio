@@ -16,6 +16,10 @@ export type SettingsField = {
   autoComplete: string;
   /** Returns a message if the value is not acceptable, or null if it is. */
   validate?: (value: string) => string | null;
+  /** Shown but not editable (the sign-in email). */
+  readOnly?: boolean;
+  /** A short line under the field. */
+  hint?: string;
 };
 
 type SettingsFormProps = {
@@ -24,25 +28,42 @@ type SettingsFormProps = {
   fields: SettingsField[];
   /** The starting values, by field name. */
   initial: Record<string, string>;
+  /** Saves the editable values (Milestone 3.3: to the person's profile). Throws with a message on failure. */
+  onSave: (values: Record<string, string>) => Promise<void>;
 };
 
-export default function SettingsForm({ title, description, fields, initial }: SettingsFormProps) {
+export default function SettingsForm({ title, description, fields, initial, onSave }: SettingsFormProps) {
   const id = useId();
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    // Check every field and collect the messages for the ones that fail.
+    setProblem(null);
+    // Check every editable field and collect the messages for the ones that fail.
     const found: Record<string, string> = {};
     for (const field of fields) {
-      const problem = field.validate?.(values[field.name] ?? "");
-      if (problem) found[field.name] = problem;
+      if (field.readOnly) continue;
+      const message = field.validate?.(values[field.name] ?? "");
+      if (message) found[field.name] = message;
     }
     setErrors(found);
-    // SIMULATED: nothing is sent or stored. Phase 3 saves this to the customer's profile.
-    setSaved(Object.keys(found).length === 0);
+    if (Object.keys(found).length > 0) return;
+
+    // Only the editable fields are sent.
+    const editable = Object.fromEntries(fields.filter((field) => !field.readOnly).map((field) => [field.name, values[field.name] ?? ""]));
+    setBusy(true);
+    try {
+      await onSave(editable);
+      setSaved(true);
+    } catch (error) {
+      setProblem(error instanceof Error ? error.message : "We couldn't save this just now.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -62,6 +83,8 @@ export default function SettingsForm({ title, description, fields, initial }: Se
                 name={field.name}
                 type={field.type}
                 autoComplete={field.autoComplete}
+                readOnly={field.readOnly}
+                aria-describedby={error ? `${inputId}-error` : field.hint ? `${inputId}-hint` : undefined}
                 value={values[field.name] ?? ""}
                 onChange={(event) => {
                   setValues({ ...values, [field.name]: event.target.value });
@@ -69,9 +92,13 @@ export default function SettingsForm({ title, description, fields, initial }: Se
                 }}
                 // These two tie the error message to the input for screen readers.
                 aria-invalid={error ? "true" : undefined}
-                aria-describedby={error ? `${inputId}-error` : undefined}
-                className="mt-1.5 block min-h-11 w-full rounded-control border border-line-strong bg-ink px-3 py-2 text-fg"
+                className="mt-1.5 block min-h-11 w-full rounded-control border border-line-strong bg-ink px-3 py-2 text-fg read-only:cursor-default read-only:border-line read-only:text-fg-muted"
               />
+              {field.hint && !error && (
+                <p id={`${inputId}-hint`} className="mt-1.5 text-sm text-fg-muted">
+                  {field.hint}
+                </p>
+              )}
               {error && (
                 <p id={`${inputId}-error`} className="mt-1.5 text-sm font-medium text-danger">
                   {error}
@@ -82,12 +109,19 @@ export default function SettingsForm({ title, description, fields, initial }: Se
         })}
 
         <div className="flex flex-wrap items-center gap-4">
-          <Button type="submit">Save changes</Button>
+          <Button type="submit" disabled={busy}>
+            {busy ? "Saving…" : "Save changes"}
+          </Button>
           {/* role="status" reads the result aloud when it appears. */}
           <p role="status" className="text-sm text-fg-muted">
-            {saved && "Checked and accepted. In this prototype your details are not stored."}
+            {saved && "Saved."}
             {Object.keys(errors).length > 0 && "Some details need fixing. See the messages above."}
           </p>
+          {problem && (
+            <p role="alert" className="text-sm font-medium text-danger">
+              {problem}
+            </p>
+          )}
         </div>
       </form>
     </Card>

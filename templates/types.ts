@@ -73,6 +73,14 @@ export type ListField = FieldBase & {
   type: "list";
   /** What one entry is called, for buttons like "Add service". */
   itemLabel: string;
+  /**
+   * For publishCheck: judge the list as a whole, not row by row. For lists
+   * whose sample rows can be real answers (opening hours: "Sunday: Closed"),
+   * the list counts as the customer's own once any row is changed, added or
+   * removed (Miguelle, 2026-11-29). Without it, every row still matching a
+   * sample row is flagged (right for reviews, which must each be real).
+   */
+  checkWhole?: boolean;
   /** The most entries the design can hold without breaking. */
   maxItems: number;
   /**

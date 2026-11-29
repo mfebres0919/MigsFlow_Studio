@@ -32,7 +32,12 @@ type State =
   | { step: "on"; factorId: string }
   | { step: "failed" };
 
-export default function TwoStepCard() {
+/**
+ * required: the admin account (Milestone 3.3). Two-step is a must for it: the
+ * database shows the admin nothing without it, so the card says so and
+ * offers no "Turn off".
+ */
+export default function TwoStepCard({ required = false }: { required?: boolean }) {
   const id = useId();
   const [state, setState] = useState<State>({ step: "loading" });
   const [code, setCode] = useState("");
@@ -153,7 +158,7 @@ export default function TwoStepCard() {
   return (
     <Card
       title="Two-step verification"
-      description="Recommended. After your email code or Google, Studio also asks for a code from an app on your phone. Someone who gets into your email still can't get into Studio."
+      description={`${required ? "Required for the admin account." : "Recommended."} After your email code or Google, Studio also asks for a code from an app on your phone. Someone who gets into your email still can't get into Studio.`}
       action={status}
     >
       {state.step === "loading" && <p className="text-fg-muted">Checking your settings…</p>}
@@ -166,9 +171,16 @@ export default function TwoStepCard() {
 
       {state.step === "off" && (
         <div className="grid gap-4">
+          {required && (
+            <p role="alert" className="rounded-control border border-warning/50 bg-warning/10 px-4 py-3 font-medium">
+              This is the admin account, so two-step verification is required. Until it&apos;s on, your websites and
+              details stay locked.
+            </p>
+          )}
           <p>
-            You&apos;ll need an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator
-            or 1Password. They&apos;re free.
+            You&apos;ll need an authenticator app on your phone. <strong>Any one works</strong>: Google Authenticator,
+            Microsoft Authenticator, Authy, 1Password, or the Passwords app built into iPhones. They&apos;re free, and
+            it doesn&apos;t matter whether you sign in to Studio with Google or an email code.
           </p>
           <div>
             <Button onClick={startSetup} disabled={busy}>
@@ -183,7 +195,10 @@ export default function TwoStepCard() {
         <form noValidate onSubmit={finishSetup} className="grid gap-5">
           <ol className="grid list-decimal gap-5 pl-5">
             <li>
-              <p>Open your authenticator app and choose to add an account (often a + button).</p>
+              <p>
+                Open your authenticator app (any one) and choose to add an account, often a + button. In Microsoft
+                Authenticator, pick &ldquo;Other account&rdquo;.
+              </p>
             </li>
             <li>
               <p>Scan this QR code with the app.</p>
@@ -243,11 +258,14 @@ export default function TwoStepCard() {
             Each time you sign in, Studio asks for the code from your authenticator app. Keep that app on your phone. If
             you lose the phone, contact MigsFlow support and we&apos;ll help you back in after confirming it&apos;s you.
           </p>
-          <div>
-            <Button variant="secondary" onClick={() => setConfirmOff(true)}>
-              Turn off two-step verification
-            </Button>
-          </div>
+          {/* The admin can't turn it off here: it's required for that account. */}
+          {!required && (
+            <div>
+              <Button variant="secondary" onClick={() => setConfirmOff(true)}>
+                Turn off two-step verification
+              </Button>
+            </div>
+          )}
         </div>
       )}
 

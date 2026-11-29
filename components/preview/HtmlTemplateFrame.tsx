@@ -39,7 +39,8 @@ export default function HtmlTemplateFrame({ entry, content, onNotice }: HtmlTemp
 
   useEffect(() => {
     if (!ready) return;
-    const message: EditorMessage = { type: "studio:content", content, pageKey: "home" };
+    // flags: none here. Outlines are for the editor only, not this full preview.
+    const message: EditorMessage = { type: "studio:content", content, pageKey: "home", flags: [] };
     frame.current?.contentWindow?.postMessage(message, window.location.origin);
   }, [ready, content]);
 

@@ -1,3 +1,4 @@
+import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import WebsiteStatusBadge from "@/components/dashboard/WebsiteStatusBadge";
 import WebsiteThumbnail from "@/components/dashboard/WebsiteThumbnail";
@@ -20,7 +21,11 @@ export default function WebsiteCard({ website, template }: WebsiteCardProps) {
 
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h2 className="text-lg font-semibold">{website.name}</h2>
-        <WebsiteStatusBadge website={website} />
+        <div className="flex flex-wrap gap-2">
+          {/* The free practice website every new account gets (Milestone 3.3). */}
+          {website.isPractice && <Badge tone="info">Practice</Badge>}
+          <WebsiteStatusBadge website={website} />
+        </div>
       </div>
 
       {/* <dl> is a "description list": pairs of a label (<dt>) and its value (<dd>). */}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import mark from "@/public/images/brand/migsflow-mark.svg";
 import CurrentYear from "@/components/marketing/CurrentYear";
 import DemoLabel from "@/components/ui/DemoLabel";
@@ -101,6 +101,28 @@ export default function SiteFooter() {
                 </li>
               ))}
             </ul>
+
+            {/* Who is behind Studio: the badge that used to sit in the homepage
+                hero, moved here when the hero changed (Miguelle, 2026-11-29). */}
+            <a
+              href="https://migsflow.com"
+              target="_blank"
+              rel="noopener"
+              className="group mt-6 inline-flex items-center gap-3 rounded-full border border-line bg-panel/85 py-2 pr-5 pl-2 shadow-sm transition-colors hover:border-signal/50"
+            >
+              <Image src={mark} alt="" width={36} height={36} />
+              <span className="text-sm leading-tight">
+                <span className="block text-fg-muted">Designed and built by</span>
+                <span className="flex items-center gap-1.5 font-semibold">
+                  MigsFlow Web Design
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
+                </span>
+              </span>
+              <span className="sr-only"> (opens migsflow.com in a new tab)</span>
+            </a>
           </div>
 
           <div className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3 lg:gap-x-16">

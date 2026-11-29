@@ -342,6 +342,27 @@
         applyColors();
     }
 
+    /* ---------- Fields still holding placeholders (2026-11-29) ----------
+       Studio sends the fields that must or should change before publishing;
+       their elements get data-studio-flag="required" or "recommended", drawn
+       as a red or yellow dashed outline (studio-bridge.css). A plain copy of
+       lib/editor/flags.ts: change both together. */
+
+    let flags = [];
+    function markFlags() {
+        document.querySelectorAll("[data-edit], [data-edit-image]").forEach(function (element) {
+            const path = element.getAttribute("data-edit") || element.getAttribute("data-edit-image") || "";
+            let level = null;
+            flags.forEach(function (flag) {
+                if (path !== flag.path && path.indexOf(flag.path + "/") !== 0) return;
+                if (flag.level === "required") level = "required";
+                else if (!level) level = "recommended";
+            });
+            if (level) element.setAttribute("data-studio-flag", level);
+            else element.removeAttribute("data-studio-flag");
+        });
+    }
+
     /* ---------- Messages from Studio ---------- */
 
     window.addEventListener("message", function (event) {
@@ -350,7 +371,9 @@
         const message = event.data;
         if (!message || message.type !== "studio:content") return;
         content = message.content;
+        flags = Array.isArray(message.flags) ? message.flags : [];
         apply();
+        markFlags();
     });
 
     // Forms never really send while the page is inside Studio. The page's own

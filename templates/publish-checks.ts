@@ -1,5 +1,5 @@
 import type { Field, FieldValue, ListItem, SectionSchema, SiteContent, TemplateDefinition } from "@/templates/types";
-import { isHidden } from "@/templates/visibility";
+import { isHidden } from "./visibility.ts"; // a relative path with ".ts", so npm test (plain Node) can load it too
 
 // The checks run when a customer presses Publish (decided by Miguelle,
 // 2026-11-22). A new website starts with placeholder content. This finds the
@@ -18,6 +18,9 @@ export type PublishIssue = {
   /** SITE_SCOPE, or the key of the page the field is on. */
   scope: string;
   sectionKey: string;
+  fieldKey: string;
+  /** The field's address, as templates mark it: "site/hours/items" (templates/editable.ts). */
+  path: string;
   /** Where to find it, in the customer's words: "Home page: Customer reviews". */
   where: string;
   /** What is wrong and what to do. */
@@ -36,6 +39,11 @@ function problemWith(field: Field, current: FieldValue | undefined, starter: Fie
   if (field.type === "list") {
     const items = Array.isArray(current) ? current : [];
     const starters = Array.isArray(starter) ? starter : [];
+    if (field.checkWhole) {
+      // Changed, added or removed anything: it's theirs (see ListField.checkWhole).
+      if (!same(items.map(withoutId), starters.map(withoutId))) return null;
+      return `These are still the sample ${field.label.toLowerCase()}. Change them to match your business.`;
+    }
     const untouched = items.filter((item) => starters.some((original) => same(withoutId(item), withoutId(original)))).length;
     if (untouched === 0) return null;
     const noun = untouched === 1 ? field.itemLabel : `${field.itemLabel}s`;
@@ -68,6 +76,8 @@ function checkSections(
           level: field.publishCheck,
           scope,
           sectionKey: section.key,
+          fieldKey: field.key,
+          path: `${scope}/${section.key}/${field.key}`,
           where: `${whereStart}: ${section.label}, ${field.label}`,
           problem,
         });

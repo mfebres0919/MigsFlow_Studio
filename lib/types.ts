@@ -3,7 +3,7 @@
 // "phone", the editor underlines it before the app ever runs. Plain
 // JavaScript would only fail later, in the browser.
 //
-// These shapes are also the first draft of the Phase 3 database tables.
+// The database tables (supabase/migrations/) follow these shapes; lib/data/rows.ts translates between them.
 
 import type { SiteContent } from "@/templates/types";
 
@@ -13,6 +13,8 @@ export type Customer = {
   email: string;
   businessName: string;
   businessPhone: string;
+  /** True for the admin account (set in Supabase, never by the person themselves). */
+  isAdmin: boolean;
 };
 
 // A "union" type: the value must be exactly one of these words. A typo such
@@ -48,6 +50,8 @@ export type Website = {
   id: string;
   name: string;
   templateId: string;
+  /** The free practice website every new account gets (Milestone 3.3). */
+  isPractice: boolean;
   status: WebsiteStatus;
   /** True when the draft has edits that the live version does not. */
   hasUnpublishedChanges: boolean;
@@ -105,8 +109,8 @@ export type Deployment = {
 export type Purchase = {
   id: string;
   templateId: string;
-  /** The website that was created from this purchase. */
-  websiteId: string;
+  /** The website that was created from this purchase (null if that website was deleted). */
+  websiteId: string | null;
   /** Money is always whole cents (35000 = $350.00), never a decimal, so sums stay exact. */
   amountCents: number;
   purchasedAt: string;

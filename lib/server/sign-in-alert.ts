@@ -12,7 +12,6 @@ import {
   formatWhen,
   isKnownDevice,
   readPlace,
-  rememberDevice,
 } from "@/lib/auth/sign-in-alert";
 import { sendEmail } from "@/lib/server/email";
 
@@ -45,18 +44,33 @@ export async function noteSignIn({
   });
 
   const deviceHash = fingerprint(tag, "base64url");
-  // Kept with the account in Supabase (user_metadata), until Milestone 3.3
-  // gives Studio its own database tables.
-  const list = (user.user_metadata as Record<string, unknown> | undefined)?.known_devices;
-  if (isKnownDevice(list, deviceHash)) return;
+  // The account's known devices live in the user_devices table (Milestone
+  // 3.3). Before that they were kept in user_metadata.known_devices; those
+  // still count, so nobody gets a surprise email for a browser they used before.
+  const { data: rows, error: readError } = await supabase.from("user_devices").select("device_hash");
+  if (readError) {
+    console.warn(`[sign-in alert] couldn't read the known devices: ${readError.code ?? ""} ${readError.message}`);
+    return;
+  }
+  const oldList = (user.user_metadata as Record<string, unknown> | undefined)?.known_devices;
+  const known = [...rows.map((row) => row.device_hash as string), ...(Array.isArray(oldList) ? oldList : [])];
+  if (isKnownDevice(known, deviceHash)) {
+    // Seen before: note when. An old-style entry is copied into the table.
+    if (rows.some((row) => row.device_hash === deviceHash)) {
+      await supabase.from("user_devices").update({ last_seen: new Date().toISOString() }).eq("device_hash", deviceHash);
+    } else {
+      await supabase.from("user_devices").insert({ device_hash: deviceHash });
+    }
+    return;
+  }
 
   const remember = async () => {
-    const { error } = await supabase.auth.updateUser({ data: { known_devices: rememberDevice(list, deviceHash) } });
-    if (error) console.warn(`[sign-in alert] couldn't remember this device: ${error.status ?? ""} ${error.code ?? ""}`);
+    const { error } = await supabase.from("user_devices").insert({ device_hash: deviceHash });
+    if (error) console.warn(`[sign-in alert] couldn't remember this device: ${error.code ?? ""} ${error.message}`);
   };
 
   // A brand-new account's first sign-in is the person creating it: no email.
-  const firstEver = !Array.isArray(list) || list.length === 0;
+  const firstEver = known.length === 0;
   if (firstEver || !user.email) return remember();
 
   const place = readPlace(request.headers.get("x-nf-geo"));

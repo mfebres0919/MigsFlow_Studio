@@ -33,7 +33,7 @@ export default function BillingContent() {
   }
 
   const templateName = (id: string) => templates.find((template) => template.id === id)?.name ?? "Unknown template";
-  const websiteName = (id: string) => websites.find((website) => website.id === id)?.name ?? "A deleted website";
+  const websiteName = (id: string | null) => websites.find((website) => website.id === id)?.name ?? "A deleted website";
   // reduce() adds the amounts up, starting from 0. Whole cents keep the sum exact.
   const total = purchases.reduce((sum, purchase) => sum + purchase.amountCents, 0);
 

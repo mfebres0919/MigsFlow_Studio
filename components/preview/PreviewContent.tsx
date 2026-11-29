@@ -13,7 +13,8 @@ import TemplateView from "@/components/preview/TemplateView";
 import { useLoad } from "@/hooks/useLoad";
 import { getWebsite } from "@/lib/data/websites";
 import { noteCaret } from "@/lib/editor/caret";
-import { isStudioMessage, type PreviewMessage } from "@/lib/preview-messages";
+import { isStudioMessage, type PreviewFlag, type PreviewMessage } from "@/lib/preview-messages";
+import { markFlags } from "@/lib/editor/flags";
 import { getTemplateDefinition } from "@/templates/registry";
 import type { SiteContent, TemplateHost } from "@/templates/types";
 import { contentMatchesSchema } from "@/templates/validate";
@@ -46,6 +47,13 @@ export default function PreviewContent() {
   const embedded = useSearchParams().get("embed") === "1";
   // The newest content sent by the editor. null until the first message arrives.
   const [liveContent, setLiveContent] = useState<SiteContent | null>(null);
+  // Fields still holding placeholders, sent by the editor (lib/editor/flags.ts).
+  const [flags, setFlags] = useState<PreviewFlag[]>([]);
+
+  // After every redraw, outline the flagged fields (the template may have drawn new elements).
+  useEffect(() => {
+    if (embedded) markFlags(document, flags);
+  });
 
   useEffect(() => {
     if (!embedded) return;
@@ -56,6 +64,7 @@ export default function PreviewContent() {
       noteCaret(); // remember where the typing cursor is before the new content is drawn
       setLiveContent(event.data.content);
       setPageKey(event.data.pageKey);
+      setFlags(event.data.flags ?? []);
     }
     window.addEventListener("message", onMessage);
     tellEditor({ type: "studio:ready" }); // "I am listening: send me the content"

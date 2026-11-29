@@ -67,6 +67,8 @@ const site: SectionSchema[] = [
         publishCheck: "recommended",
         itemLabel: "row",
         maxItems: 7,
+        // "Closed" on a weekend is a real answer, not a placeholder.
+        checkWhole: true,
         fields: [
           { key: "days", label: "Days", type: "text" },
           { key: "hours", label: "Hours", type: "text" },

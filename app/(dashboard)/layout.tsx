@@ -1,7 +1,6 @@
 import BackToTop from "@/components/ui/BackToTop";
 import MobileNav from "@/components/dashboard/MobileNav";
 import SidebarContent from "@/components/dashboard/SidebarContent";
-import DemoLabel from "@/components/ui/DemoLabel";
 import { site } from "@/lib/site";
 
 // Layout for every DASHBOARD page: the sidebar on wide screens, a top bar
@@ -15,7 +14,7 @@ import { site } from "@/lib/site";
 // /dashboard, /dashboard/websites, and so on.
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[19rem_minmax(0,1fr)]">
       {/* Wide screens: the sidebar stays in view while the page scrolls. */}
       <aside className="sticky top-0 hidden h-dvh border-r border-line bg-panel lg:block">
         <SidebarContent />
@@ -30,7 +29,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </MobileNav>
             <span className="font-display text-sm font-semibold tracking-wide">{site.name}</span>
           </div>
-          <DemoLabel>Sample websites</DemoLabel>
         </header>
 
         <main id="main" className="flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">

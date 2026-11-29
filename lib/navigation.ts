@@ -24,5 +24,10 @@ export const navItems: NavItem[] = [
   { href: "/dashboard/domains", label: "Domains", icon: Globe },
   { href: "/dashboard/publishing", label: "Hosting & publishing", icon: Rocket },
   { href: "/dashboard/billing", label: "Billing", icon: CreditCard },
-  { href: "/dashboard/settings", label: "Account settings", icon: Settings },
 ];
+
+/**
+ * Account settings sits apart, at the bottom of the sidebar with the light /
+ * dark switch and Sign out (Miguelle, 2026-11-29: "that's where it would be").
+ */
+export const accountItems: NavItem[] = [{ href: "/dashboard/settings", label: "Account settings", icon: Settings }];

@@ -4,7 +4,8 @@
 // How Studio knows a device is new, in plain words:
 //   - Each browser that signs in gets a random "this device" tag, kept in a
 //     locked cookie (only Studio's server can read it).
-//   - Studio keeps a short list of the tags each account has signed in from.
+//   - Studio keeps a list of the tags each account has signed in from (the
+//     user_devices table, Milestone 3.3).
 //     It stores only a fingerprint of each tag (fingerprint() in
 //     google-oauth.ts), so the list is useless to anyone who sees it.
 //   - A sign-in from a browser whose tag isn't on the account's list gets an
@@ -18,18 +19,9 @@
 export const DEVICE_COOKIE = "studio-device";
 /** How long a browser keeps its tag: 400 days (the longest browsers allow). */
 export const DEVICE_SECONDS = 400 * 24 * 60 * 60;
-/** How many devices an account remembers. The oldest is forgotten first. */
-export const MAX_DEVICES = 10;
-
 /** Is this device fingerprint on the account's list? */
 export function isKnownDevice(list: unknown, deviceHash: string): boolean {
   return Array.isArray(list) && list.includes(deviceHash);
-}
-
-/** The account's list with this device added (newest last, at most MAX_DEVICES). */
-export function rememberDevice(list: unknown, deviceHash: string): string[] {
-  const current = Array.isArray(list) ? list.filter((item): item is string => typeof item === "string") : [];
-  return [...current.filter((item) => item !== deviceHash), deviceHash].slice(-MAX_DEVICES);
 }
 
 /** "Chrome on Mac", "Safari on iPhone" … from the browser's self-description (user agent). Rough on purpose. */

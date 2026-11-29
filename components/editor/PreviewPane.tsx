@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import DeviceToggle, { type Device } from "@/components/editor/DeviceToggle";
 import { useDeviceFrame } from "@/hooks/useDeviceFrame";
-import { isStudioMessage, type EditorMessage } from "@/lib/preview-messages";
+import { isStudioMessage, type EditorMessage, type PreviewFlag } from "@/lib/preview-messages";
 import type { SiteContent } from "@/templates/types";
 
 // The right-hand side of the editor: the live preview.
@@ -21,6 +21,8 @@ type PreviewPaneProps = {
   src: string;
   content: SiteContent;
   pageKey: string;
+  /** Fields still holding placeholders, outlined in the preview. */
+  flags: PreviewFlag[];
   device: Device;
   onDeviceChange: (device: Device) => void;
   /** Called when a menu link is clicked inside the preview. */
@@ -37,6 +39,7 @@ export default function PreviewPane({
   src,
   content,
   pageKey,
+  flags,
   device,
   onDeviceChange,
   onPageChange,
@@ -70,9 +73,9 @@ export default function PreviewPane({
   // Send the content to the preview: once it is ready, and again after every edit.
   useEffect(() => {
     if (!ready) return;
-    const message: EditorMessage = { type: "studio:content", content, pageKey };
+    const message: EditorMessage = { type: "studio:content", content, pageKey, flags };
     frame.current?.contentWindow?.postMessage(message, window.location.origin);
-  }, [ready, content, pageKey]);
+  }, [ready, content, pageKey, flags]);
 
   // How wide the website is drawn, and how much it is shrunk (hooks/useDeviceFrame.ts).
   const { area, pageWidth, holderStyle, frameStyle } = useDeviceFrame(device);

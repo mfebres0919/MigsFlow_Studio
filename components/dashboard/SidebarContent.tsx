@@ -8,6 +8,7 @@ import NavList from "@/components/dashboard/NavList";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { getCurrentCustomer } from "@/lib/data/customer";
 import { initials } from "@/lib/format";
+import { accountItems } from "@/lib/navigation";
 import { site } from "@/lib/site";
 
 // Everything inside the sidebar: brand, menu, and who is signed in.
@@ -35,18 +36,28 @@ export default function SidebarContent() {
         </Suspense>
       </nav>
 
-      <ThemeToggle />
+      {/* The bottom group: Account settings, the light / dark switch and Sign out. */}
+      <div className="grid gap-1 border-t border-line pt-3">
+        <nav aria-label="Account">
+          <Suspense fallback={<NavList pathname={null} items={accountItems} />}>
+            <ActiveNav group="account" />
+          </Suspense>
+        </nav>
 
-      {/* Sign out is a plain form posted to the server (app/auth/signout/route.ts). */}
-      <form action="/auth/signout" method="post">
-        <button
-          type="submit"
-          className="flex min-h-11 w-full items-center gap-3 rounded-control px-3 font-medium text-fg-muted transition-colors hover:bg-raised hover:text-fg"
-        >
-          <LogOut aria-hidden="true" className="size-5 shrink-0" />
-          Sign out
-        </button>
-      </form>
+        <ThemeToggle />
+
+        {/* Sign out is a plain form posted to the server (app/auth/signout/route.ts).
+            It turns red on hover or focus, so it's clear it leaves (Miguelle, 2026-11-29). */}
+        <form action="/auth/signout" method="post">
+          <button
+            type="submit"
+            className="flex min-h-11 w-full items-center gap-3 rounded-control px-3 font-medium text-fg-muted transition-colors hover:bg-danger/10 hover:text-danger focus-visible:bg-danger/10 focus-visible:text-danger"
+          >
+            <LogOut aria-hidden="true" className="size-5 shrink-0" />
+            Sign out
+          </button>
+        </form>
+      </div>
 
       <Suspense fallback={<div className="h-16 rounded-panel border border-line" />}>
         <AccountCard />
@@ -68,7 +79,7 @@ async function AccountCard() {
           {initials(customer.name)}
         </span>
         <div className="min-w-0">
-          <p className="truncate font-medium">{customer.name}</p>
+          <p className="font-medium break-words">{customer.name}</p>
           {/* A long business name wraps onto a second line instead of being cut off. */}
           <p className="text-sm break-words text-fg-muted">{customer.businessName || customer.email}</p>
         </div>

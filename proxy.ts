@@ -53,6 +53,7 @@ export async function proxy(request: NextRequest) {
   //     stored in the visitor's browser (which a visitor could edit).
   let signedIn = false;
   let owesSecondStep = false;
+  let adminWithoutApp = false;
   if (claims) {
     const { data: userData, error } = await supabase.auth.getUser();
     if (!error && userData.user) {
@@ -61,6 +62,9 @@ export async function proxy(request: NextRequest) {
       // app set up, whose sign-in is still only one step, owes the second.
       const usesApp = userData.user.factors?.some((factor) => factor.status === "verified") ?? false;
       owesSecondStep = usesApp && claims.aal !== "aal2";
+      // The admin must use two-step (Milestone 3.3). app_metadata can only be
+      // set in Supabase itself, never by the person.
+      adminWithoutApp = userData.user.app_metadata?.role === "admin" && !usesApp;
     }
   }
 
@@ -84,6 +88,12 @@ export async function proxy(request: NextRequest) {
   // Signed in with one step but owes the authenticator code: only /verify.
   if (owesSecondStep) {
     return pathname === "/verify" ? response : go("/verify", nextQuery);
+  }
+
+  // The admin without two-step: only Account settings, to set it up. (The
+  // database shows them nothing anyway until it's on.)
+  if (adminWithoutApp && pathname.startsWith("/dashboard") && pathname !== "/dashboard/settings") {
+    return go("/dashboard/settings");
   }
 
   // Fully signed in: Log in, Create account and /verify have nothing to do.

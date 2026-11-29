@@ -1,3 +1,4 @@
+import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import WebsiteStatusBadge from "@/components/dashboard/WebsiteStatusBadge";
 import WebsiteThumbnail from "@/components/dashboard/WebsiteThumbnail";
@@ -15,7 +16,8 @@ export default function WebsiteRow({ website }: { website: Website }) {
       <div className="min-w-40 flex-1">
         <h3 className="font-semibold">{website.name}</h3>
         <p className="mt-0.5 text-sm text-fg-muted">Edited {formatTimeAgo(website.updatedAt)}</p>
-        <div className="mt-2">
+        <div className="mt-2 flex flex-wrap gap-2">
+          {website.isPractice && <Badge tone="info">Practice</Badge>}
           <WebsiteStatusBadge website={website} />
         </div>
       </div>
