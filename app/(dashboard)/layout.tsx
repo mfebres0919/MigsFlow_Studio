@@ -30,7 +30,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </MobileNav>
             <span className="font-display text-sm font-semibold tracking-wide">{site.name}</span>
           </div>
-          <DemoLabel>Demo mode</DemoLabel>
+          <DemoLabel>Sample websites</DemoLabel>
         </header>
 
         <main id="main" className="flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">

@@ -135,8 +135,8 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[id
               Live preview
             </Button>
             <Button disabled>Buy this template</Button>
-            <Button href="/dashboard/websites" variant="secondary">
-              Try it in the demo dashboard
+            <Button href="/signup" variant="secondary">
+              Create an account to try it
             </Button>
           </div>
           <div className="mt-4">

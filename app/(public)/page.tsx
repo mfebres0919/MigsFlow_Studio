@@ -127,11 +127,11 @@ export default async function Home() {
                 </Link>
 
                 {/* The second button: a white circle with a play mark, then words. */}
-                <Link href="/dashboard" className="group inline-flex items-center gap-3.5 rounded-full pr-3 font-medium">
+                <Link href="/signup" className="group inline-flex items-center gap-3.5 rounded-full pr-3 font-medium">
                   <span className="grid size-12 place-items-center rounded-full bg-panel text-accent shadow-lg shadow-accent/20 ring-1 ring-line transition-transform group-hover:scale-105 motion-reduce:transition-none dark:text-signal">
                     <Play aria-hidden="true" className="ml-0.5 size-5 fill-current" />
                   </span>
-                  Try the editor demo
+                  Try the editor
                 </Link>
               </div>
 

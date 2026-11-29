@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import OverviewContent from "@/components/dashboard/OverviewContent";
 import PageHeader from "@/components/ui/PageHeader";
@@ -11,16 +12,21 @@ import { firstName } from "@/lib/format";
 // - OverviewContent ("use client") runs in the browser and loads the data.
 export const metadata: Metadata = { title: "Overview" };
 
-export default async function OverviewPage() {
-  const customer = await getCurrentCustomer();
+const description = "Here is where your websites stand and what to do next.";
 
+export default function OverviewPage() {
   return (
     <>
-      <PageHeader
-        title={`Welcome back, ${firstName(customer.name)}`}
-        description="Here is where your websites stand and what to do next."
-      />
+      {/* The greeting needs the signed-in person's name, so it fills in a moment later. */}
+      <Suspense fallback={<PageHeader title="Welcome back" description={description} />}>
+        <Greeting />
+      </Suspense>
       <OverviewContent />
     </>
   );
+}
+
+async function Greeting() {
+  const customer = await getCurrentCustomer();
+  return <PageHeader title={`Welcome back, ${firstName(customer.name)}`} description={description} />;
 }

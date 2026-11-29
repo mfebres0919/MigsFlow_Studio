@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AuthLayout from "@/components/marketing/auth/AuthLayout";
-import EmailLinkForm from "@/components/marketing/auth/EmailLinkForm";
+import SignInForm from "@/components/marketing/auth/SignInForm";
 
-// "/signup" (Phase 2, step 5: design only). Creating an account asks for
-// the least needed to start, with no password: the customer confirms their
-// email through a link (real in Phase 3). Terms and a privacy policy are
+// "/signup". Creating an account asks for the least needed to start, with
+// no password: the customer confirms their email with a 8-digit code, or
+// uses Google (Phase 3, Milestone 3.1). Terms and a privacy policy are
 // still to be written (CLAUDE.md, "Decisions to make before selling"); a
 // line agreeing to them goes here before launch.
 
@@ -25,7 +25,7 @@ export default function SignupPage() {
         </>
       }
     >
-      <EmailLinkForm kind="signup" />
+      <SignInForm kind="signup" />
     </AuthLayout>
   );
 }

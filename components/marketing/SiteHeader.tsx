@@ -9,7 +9,8 @@ import { site } from "@/lib/site";
 
 // The header on every public page: a floating bar holding the brand, two
 // links ("All templates", which opens a menu of template types, and
-// "Pricing"), then Log in, the way into the demo and the light/dark switch
+// "Pricing"), then Log in, "Get started" (create an account; it replaced "Open the demo"
+// on 2026-11-28, when the dashboard started needing an account) and the light/dark switch
 // (Miguelle, 2026-11-27: "consolidate it"). The links live in MarketingNavLinks.tsx.
 
 // The main call to action: solid brand blue with a soft glow, and an arrow
@@ -50,8 +51,8 @@ export default function SiteHeader() {
 
           {/* The wrapper does the hiding on phones, so the button's own classes are never contradicted. */}
           <div className="hidden sm:block">
-            <Link href="/dashboard" className={cta}>
-              Open the demo
+            <Link href="/signup" className={cta}>
+              Get started
               <ArrowRight
                 aria-hidden="true"
                 className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
@@ -81,8 +82,8 @@ export default function SiteHeader() {
                 Log in
               </Link>
               <div className="mt-3 grid sm:hidden">
-                <Link href="/dashboard" className={cta}>
-                  Open the demo
+                <Link href="/signup" className={cta}>
+                  Get started
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
               </div>

@@ -5,8 +5,8 @@ import { LogOut } from "lucide-react";
 import mark from "@/public/images/brand/migsflow-mark.svg";
 import ActiveNav from "@/components/dashboard/ActiveNav";
 import NavList from "@/components/dashboard/NavList";
-import DemoLabel from "@/components/ui/DemoLabel";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { signOut } from "@/lib/auth/actions";
 import { getCurrentCustomer } from "@/lib/data/customer";
 import { initials } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -15,12 +15,10 @@ import { site } from "@/lib/site";
 // It is used twice: in the fixed sidebar on wide screens and inside the
 // slide-out drawer on phones.
 //
-// This is a Server Component (no "use client"), so it may be "async" and
-// wait for data before it draws. The customer comes through lib/data, never
-// straight from the mock files.
-export default async function SidebarContent() {
-  const customer = await getCurrentCustomer();
-
+// The account box at the bottom reads who is signed in, which depends on the
+// visitor's cookies, so it sits inside <Suspense>: the rest of the sidebar
+// draws at once, and the box fills in a moment later.
+export default function SidebarContent() {
   return (
     <div className="flex h-full flex-col gap-4 p-4">
       <Link href="/dashboard" className="flex items-center gap-3 rounded-control px-2 py-1">
@@ -40,31 +38,40 @@ export default async function SidebarContent() {
 
       <ThemeToggle />
 
-      {/* The way back out of the demo to Studio's public website (Miguelle, 2026-11-23). */}
-      <Link
-        href="/"
-        className="flex min-h-11 items-center gap-3 rounded-control px-3 font-medium text-fg-muted transition-colors hover:bg-raised hover:text-fg"
-      >
-        <LogOut aria-hidden="true" className="size-5 shrink-0" />
-        Exit the demo
-      </Link>
+      {/* Sign out is a real form that runs signOut() on the server (lib/auth/actions.ts). */}
+      <form action={signOut}>
+        <button
+          type="submit"
+          className="flex min-h-11 w-full items-center gap-3 rounded-control px-3 font-medium text-fg-muted transition-colors hover:bg-raised hover:text-fg"
+        >
+          <LogOut aria-hidden="true" className="size-5 shrink-0" />
+          Sign out
+        </button>
+      </form>
 
-      <div className="rounded-panel border border-line p-3">
-        <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-raised font-semibold text-signal"
-          >
-            {initials(customer.name)}
-          </span>
-          <div className="min-w-0">
-            <p className="truncate font-medium">{customer.name}</p>
-            {/* A long business name wraps onto a second line instead of being cut off. */}
-            <p className="text-sm break-words text-fg-muted">{customer.businessName}</p>
-          </div>
-        </div>
-        <div className="mt-3">
-          <DemoLabel>Sample account</DemoLabel>
+      <Suspense fallback={<div className="h-16 rounded-panel border border-line" />}>
+        <AccountCard />
+      </Suspense>
+    </div>
+  );
+}
+
+/** Who is signed in: their initials, name and business. */
+async function AccountCard() {
+  const customer = await getCurrentCustomer();
+  return (
+    <div className="rounded-panel border border-line p-3">
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-raised font-semibold text-signal"
+        >
+          {initials(customer.name)}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate font-medium">{customer.name}</p>
+          {/* A long business name wraps onto a second line instead of being cut off. */}
+          <p className="text-sm break-words text-fg-muted">{customer.businessName || customer.email}</p>
         </div>
       </div>
     </div>

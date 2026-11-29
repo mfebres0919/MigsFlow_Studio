@@ -31,3 +31,23 @@ export function validateEmail(email: string): string | null {
   if (!email.trim()) return "Enter an email address.";
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? null : "Enter a valid email address, like you@example.com.";
 }
+
+/** Tidies a typed sign-in code: "123 456" or "123-456" → "123456". */
+export function cleanCode(code: string): string {
+  return code.replace(/[\s-]/g, "");
+}
+
+/**
+ * How many digits the emailed sign-in code has. It must match Supabase >
+ * Authentication > Sign In / Providers > Email > "Email OTP Length"
+ * (Miguelle set 8 on 2026-11-28: more digits are harder to guess).
+ * Change both together.
+ */
+export const CODE_LENGTH = 8;
+
+export function validateCode(code: string): string | null {
+  if (!code) return `Enter the ${CODE_LENGTH}-digit code from the email.`;
+  return new RegExp(`^\\d{${CODE_LENGTH}}$`).test(code)
+    ? null
+    : `The code is ${CODE_LENGTH} numbers. Check the email and try again.`;
+}

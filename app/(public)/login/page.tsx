@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AuthLayout from "@/components/marketing/auth/AuthLayout";
-import EmailLinkForm from "@/components/marketing/auth/EmailLinkForm";
+import SignInForm from "@/components/marketing/auth/SignInForm";
 
-// "/login" (Phase 2, step 5: design only). Signing in is passwordless:
-// the customer gets a sign-in link by email (real in Phase 3).
+// "/login". Signing in is passwordless (Phase 3, Milestone 3.1): a 6-digit
+// code by email, or Google. Someone already signed in is sent straight to
+// the dashboard by proxy.ts.
 
 export const metadata: Metadata = { title: "Log in", alternates: { canonical: "/login" }, robots: { index: false } };
 
@@ -22,7 +23,7 @@ export default function LoginPage() {
         </>
       }
     >
-      <EmailLinkForm kind="login" />
+      <SignInForm kind="login" />
     </AuthLayout>
   );
 }

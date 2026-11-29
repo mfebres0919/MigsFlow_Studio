@@ -30,8 +30,6 @@ const columns: { title: string; links: FooterLink[] }[] = [
       { href: "/pricing", label: "Pricing" },
       { href: "/login", label: "Log in" },
       { href: "/signup", label: "Create an account" },
-      { href: "/dashboard", label: "Demo dashboard" },
-      { href: "/dashboard/websites", label: "Try the editor" },
     ],
   },
   {

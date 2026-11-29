@@ -1,7 +1,6 @@
 import Image from "next/image";
 import mark from "@/public/images/brand/migsflow-mark.svg";
 import HeroRings from "@/components/marketing/HeroRings";
-import DemoLabel from "@/components/ui/DemoLabel";
 
 // The shared look of the Log in and Create account pages: one card in the
 // middle of the screen, over the same still rings and glow as the landing page.
@@ -35,9 +34,6 @@ export default function AuthLayout({ title, text, children, footer }: AuthLayout
         </div>
 
         <p className="mt-6 text-center text-fg-muted">{footer}</p>
-        <div className="mt-4 text-center">
-          <DemoLabel>Prototype: accounts are not built yet</DemoLabel>
-        </div>
       </div>
     </section>
   );
