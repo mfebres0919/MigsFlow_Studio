@@ -14,6 +14,17 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # Big ("major") jumps that are known not to fit, so no pull request is
+    # opened for them (security fixes still come through):
+    ignore:
+      # TypeScript 7 is a full rewrite; Next.js's type checking isn't ready
+      # for it (its first pull request failed the checks, 2026-11-29).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # These describe Node itself, so they must match the Node version the
+      # site runs on (24), not the newest one.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

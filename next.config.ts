@@ -9,8 +9,8 @@ import type { NextConfig } from "next";
 //
 // Allowed:
 //   - Studio's own site ('self') for everything.
-//   - Supabase (this project's address only): data, sign-in, and the
-//     one-hour links uploaded pictures are shown through.
+//   - Supabase (this project's address only): data and sign-in. (Uploaded
+//     pictures come from Studio's own /media/<id>, so they're 'self'.)
 //   - Cloudflare's challenges.cloudflare.com: the Turnstile bot check on
 //     Log in and Create account (its script and its small frame).
 //
@@ -32,7 +32,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${turnstile}${developing ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${supabaseOrigin}`,
+  "img-src 'self' data: blob:",
   "font-src 'self'",
   "media-src 'self' blob:",
   `connect-src 'self' ${supabaseOrigin} ${supabaseSocket} ${turnstile}`,

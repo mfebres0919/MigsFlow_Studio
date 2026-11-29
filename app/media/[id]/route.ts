@@ -4,31 +4,46 @@ import { createClient } from "@/lib/supabase/server";
 // "/media/<picture id>": shows one uploaded picture (Phase 3, Milestone 3.4).
 //
 // Pictures live in a PRIVATE storage folder: there is no public address for
-// them. Every <img> in the dashboard, editor and preview points here instead.
-// This asks the database for the picture, as the signed-in person; the
-// database's rules only answer for their own pictures (and only after
-// two-step, when that's on). If it's theirs, Supabase makes a link that
-// works for one hour, and the browser is sent there.
+// them. Every <img> in the dashboard, editor and preview points here. This
+// fetches the picture from storage AS the signed-in person (the storage
+// rules only hand over their own pictures, and only after two-step when
+// that's on) and sends it straight back.
+//
+// Why not just send the browser to a temporary Supabase link? It used to
+// (2026-11-29), and Miguelle's two-account test showed the problem: that link
+// works for ANYONE who has it, for an hour. Copied from one browser, it
+// opened in another. Now the only address that exists is this one, and it
+// shows nothing to anyone but the picture's owner.
 //
 // Phase 5 (publishing) gives live websites their own public copies; this
 // address is only for the person editing.
 
-const ONE_HOUR = 60 * 60;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const notFound = () => new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "private, no-store" } });
 
 export async function GET(_request: NextRequest, { params }: RouteContext<"/media/[id]">) {
   const { id } = await params;
-  if (!UUID.test(id)) return new NextResponse("Not found", { status: 404 });
+  if (!UUID.test(id)) return notFound();
 
   const supabase = await createClient();
-  const { data: picture } = await supabase.from("media").select("path").eq("id", id).maybeSingle();
-  if (!picture) return new NextResponse("Not found", { status: 404 });
+  const { data: picture } = await supabase.from("media").select("path, type").eq("id", id).maybeSingle();
+  if (!picture) return notFound();
 
-  const { data: link } = await supabase.storage.from("media").createSignedUrl(picture.path as string, ONE_HOUR);
-  if (!link?.signedUrl) return new NextResponse("Not found", { status: 404 });
+  const { data: file } = await supabase.storage.from("media").download(picture.path as string);
+  if (!file) return notFound();
 
-  const response = NextResponse.redirect(link.signedUrl, 302);
-  // The browser may reuse this for 5 minutes, and only for this person ("private").
-  response.headers.set("Cache-Control", "private, max-age=300");
-  return response;
+  return new NextResponse(file, {
+    headers: {
+      "Content-Type": (picture.type as string) || file.type,
+      // Only this person's browser may keep a copy, for 5 minutes; nothing in
+      // between (Netlify, a shared network) may store it. "Vary: Cookie": a
+      // copy belongs to one sign-in, never handed to another.
+      "Cache-Control": "private, max-age=300",
+      Vary: "Cookie",
+      // A picture, never run as a page or script, whatever is inside the file.
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'none'; sandbox",
+    },
+  });
 }
