@@ -1,0 +1,31 @@
+# Checks (Phase 3, Milestone 3.6): every push to GitHub, and every pull
+# request (including Dependabot's updates), runs the same checks as on your
+# computer: lint, the type check, the automatic tests (with the database
+# safety rules) and a check for add-ons with known security problems.
+# A red X on GitHub means one failed; the "Actions" tab says which.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # "typegen" first: it writes the page and route types the type check needs.
+      - run: npm run typecheck
+      - run: npm test
+      # Fails only on "high" or "critical" known problems in the add-ons.
+      - run: npm audit --audit-level=high

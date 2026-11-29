@@ -1,0 +1,20 @@
+# Dependabot (Phase 3, Milestone 3.6): GitHub checks Studio's add-ons
+# (the packages in package.json) once a week. When one has a newer version,
+# especially a security fix, it opens a pull request with the update, and the
+# "Checks" workflow below runs the tests on it. Nothing changes until it's merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # At most 5 open at once, so they never pile up.
+    open-pull-requests-limit: 5
+    # Small updates arrive together in one pull request instead of one each.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
