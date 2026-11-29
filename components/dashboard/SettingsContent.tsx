@@ -3,7 +3,7 @@
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import SettingsForm, { type SettingsField } from "@/components/dashboard/SettingsForm";
-import { signOut } from "@/lib/auth/actions";
+import TwoStepCard from "@/components/dashboard/TwoStepCard";
 import type { Customer } from "@/lib/types";
 import { validateEmail, validateName } from "@/lib/validation";
 
@@ -40,13 +40,27 @@ export default function SettingsContent({ customer }: { customer: Customer }) {
           You sign in with a code sent to <span className="font-medium break-all">{customer.email}</span>, or with
           Google. There is no password to remember, and MigsFlow never asks for one.
         </p>
-        {/* A real form: signOut() runs on the server (lib/auth/actions.ts). */}
-        <form action={signOut} className="mt-5">
-          <Button type="submit" variant="secondary">
-            Sign out
-          </Button>
-        </form>
+        {/* Plain forms posted to the server (app/auth/signout/route.ts). */}
+        <div className="mt-5 flex flex-wrap gap-3">
+          <form action="/auth/signout" method="post">
+            <Button type="submit" variant="secondary">
+              Sign out
+            </Button>
+          </form>
+          <form action="/auth/signout" method="post">
+            <input type="hidden" name="scope" value="all" />
+            <Button type="submit" variant="secondary">
+              Sign out of all devices
+            </Button>
+          </form>
+        </div>
+        <p className="mt-3 text-sm text-fg-muted">
+          Signed in on a computer that isn&apos;t yours, or think someone else got in? &ldquo;Sign out of all
+          devices&rdquo; signs out every phone and computer, including this one.
+        </p>
       </Card>
+
+      <TwoStepCard />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { CALLBACK_PATH, GOOGLE_TOKEN_URL, readTrip, sameState, TRIP_COOKIE } from "@/lib/auth/google-oauth";
 import { googleSettings } from "@/lib/server/google";
+import { noteSignIn } from "@/lib/server/sign-in-alert";
 import { createClient } from "@/lib/supabase/server";
 
 // "/auth/google/callback": where Google sends the visitor back. Steps 3 to 5
@@ -54,7 +55,7 @@ export async function GET(request: NextRequest) {
   // Studio's Client ID, the nonce, and the bot check's pass; then signs the
   // person in (or creates their account) and sets the sign-in cookies.
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithIdToken({
+  const { data: signedIn, error } = await supabase.auth.signInWithIdToken({
     provider: "google",
     token: idToken,
     nonce: trip.nonce,
@@ -64,5 +65,7 @@ export async function GET(request: NextRequest) {
 
   const response = NextResponse.redirect(`${origin}${trip.next}`);
   response.cookies.delete({ name: TRIP_COOKIE, path: "/auth/google" });
+  // New device? Email the account owner (lib/server/sign-in-alert.ts).
+  if (signedIn.user) await noteSignIn({ request, response, supabase, user: signedIn.user, method: "google" });
   return response;
 }

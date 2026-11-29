@@ -33,7 +33,8 @@ export default function AuthLayout({ title, text, children, footer }: AuthLayout
           <div className="mt-8">{children}</div>
         </div>
 
-        <p className="mt-6 text-center text-fg-muted">{footer}</p>
+        {/* A <div>, not a <p>: the /verify page puts a small form (Sign out) here. */}
+        <div className="mt-6 text-center text-fg-muted">{footer}</div>
       </div>
     </section>
   );

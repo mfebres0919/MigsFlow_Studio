@@ -20,6 +20,14 @@ import { getTemplateDefinition } from "@/templates/registry";
 // "ensureStatic"). Every template page is still built ahead of time.
 export const ensureStatic = "navigation";
 
+// Tells Next.js's "Insights" panel not to flag this page for reading the
+// template id before anything shows. That's on purpose: it is what lets a
+// made-up address get a real 404 (above). Moving it into <Suspense> would
+// answer 200 first and break that. Real template pages are built ahead of
+// time anyway, so they still open quickly (Next.js guide
+// "instant-navigation", Opting out). Miguelle saw the insight 2026-11-29.
+export const instant = false;
+
 // Tells Next.js which templates exist, so it can build each page ahead of time.
 export async function generateStaticParams() {
   return (await getTemplates()).map((template) => ({ id: template.id }));

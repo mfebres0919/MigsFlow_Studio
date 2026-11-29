@@ -45,6 +45,16 @@ export function cleanCode(code: string): string {
  */
 export const CODE_LENGTH = 8;
 
+/** How many digits an authenticator app shows (Google Authenticator, 1Password, Authy …): always 6, changing every 30 seconds. */
+export const APP_CODE_LENGTH = 6;
+
+export function validateAppCode(code: string): string | null {
+  if (!code) return `Enter the ${APP_CODE_LENGTH}-digit code from your authenticator app.`;
+  return new RegExp(`^\\d{${APP_CODE_LENGTH}}$`).test(code)
+    ? null
+    : `The code is ${APP_CODE_LENGTH} numbers. Check your authenticator app and try again.`;
+}
+
 export function validateCode(code: string): string | null {
   if (!code) return `Enter the ${CODE_LENGTH}-digit code from the email.`;
   return new RegExp(`^\\d{${CODE_LENGTH}}$`).test(code)

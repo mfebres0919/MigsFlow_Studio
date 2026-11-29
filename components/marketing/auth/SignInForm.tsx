@@ -1,7 +1,6 @@
 "use client"; // it talks to Supabase from the browser and changes what it shows step by step
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, MailCheck } from "lucide-react";
 import Turnstile, { turnstileSiteKey, type TurnstileHandle } from "@/components/marketing/auth/Turnstile";
 import { safeNext } from "@/lib/auth/safe-next";
@@ -43,7 +42,6 @@ const readSearch = () => window.location.search;
 
 export default function SignInForm({ kind }: { kind: Kind }) {
   const id = useId();
-  const router = useRouter();
   const search = useSyncExternalStore(subscribeNever, readSearch, () => "");
   const params = new URLSearchParams(search);
   const next = safeNext(params.get("next"));
@@ -170,9 +168,10 @@ export default function SignInForm({ kind }: { kind: Kind }) {
       codeInput.current?.focus();
       return;
     }
-    // Signed in: the sign-in cookies are set. Go to the dashboard (or where they were heading).
-    router.replace(next);
-    router.refresh();
+    // Signed in: the sign-in cookies are set. Stop at /auth/after-sign-in
+    // (new-device email check), which then sends them to the dashboard, or
+    // where they were heading. A full page load, so the server runs that stop.
+    window.location.replace(new URL(`/auth/after-sign-in?next=${encodeURIComponent(next)}`, window.location.origin).href);
   }
 
   async function handleResend() {
@@ -191,12 +190,14 @@ export default function SignInForm({ kind }: { kind: Kind }) {
   const notice =
     params.get("error") === "google"
       ? "Google sign-in didn't finish. Try again, or use your email."
-      : params.get("signedOut")
-        ? "You're signed out."
-        : null;
+      : params.get("signedOut") === "all"
+        ? "You're signed out on every device."
+        : params.get("signedOut")
+          ? "You're signed out."
+          : null;
 
   const inputClass =
-    "min-h-12 rounded-control border border-line-strong bg-panel px-4 text-base aria-invalid:border-danger";
+    "min-h-12 w-full min-w-0 rounded-control border border-line-strong bg-panel px-4 text-base aria-invalid:border-danger";
   const googleClass =
     "inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line-strong bg-panel px-6 font-medium transition-colors hover:bg-raised";
   const primaryClass =

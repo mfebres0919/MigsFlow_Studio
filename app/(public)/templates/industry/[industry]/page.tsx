@@ -12,6 +12,8 @@ import { getIndustry, industries } from "@/lib/industries";
 // "navigation": the whole page is finished before Next.js answers, so an
 // industry that does not exist gets a real 404 status (see the template page).
 export const ensureStatic = "navigation";
+// Don't flag reading the address first: it's on purpose (see the template page).
+export const instant = false;
 
 // Tells Next.js which industries exist, so it can build each page ahead of time.
 export function generateStaticParams() {

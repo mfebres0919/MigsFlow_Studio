@@ -6,7 +6,6 @@ import mark from "@/public/images/brand/migsflow-mark.svg";
 import ActiveNav from "@/components/dashboard/ActiveNav";
 import NavList from "@/components/dashboard/NavList";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import { signOut } from "@/lib/auth/actions";
 import { getCurrentCustomer } from "@/lib/data/customer";
 import { initials } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -38,8 +37,8 @@ export default function SidebarContent() {
 
       <ThemeToggle />
 
-      {/* Sign out is a real form that runs signOut() on the server (lib/auth/actions.ts). */}
-      <form action={signOut}>
+      {/* Sign out is a plain form posted to the server (app/auth/signout/route.ts). */}
+      <form action="/auth/signout" method="post">
         <button
           type="submit"
           className="flex min-h-11 w-full items-center gap-3 rounded-control px-3 font-medium text-fg-muted transition-colors hover:bg-raised hover:text-fg"

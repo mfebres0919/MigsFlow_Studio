@@ -6,6 +6,9 @@
 // dropped (2026-11-23): animating a line's dashes makes the browser redraw
 // the whole drawing on every frame, and the pages lagged in Firefox. Now the
 // lines are still, so they are drawn once.
+//
+// Kept faint (opacity 0.2, was 0.5) so they never compete with the words
+// over them (Miguelle, 2026-11-29: "taking away from the text").
 
 const curves = [
   { d: "M-40 150 C 220 70, 380 230, 640 130 S 1020 -30, 1240 40", width: 2 },
@@ -33,7 +36,7 @@ export default function FlowLines() {
       </defs>
       <g fill="none" stroke="url(#flow-stroke)" strokeLinecap="round">
         {curves.map((curve) => (
-          <path key={curve.d} d={curve.d} strokeWidth={curve.width} opacity="0.5" />
+          <path key={curve.d} d={curve.d} strokeWidth={curve.width} opacity="0.2" />
         ))}
       </g>
     </svg>

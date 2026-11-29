@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { safeNext } from "@/lib/auth/safe-next";
 import { supabaseKey, supabaseUrl } from "@/lib/supabase/config";
 
 // proxy.ts runs on the server BEFORE every matching page is drawn (Next.js
@@ -9,8 +10,10 @@ import { supabaseKey, supabaseUrl } from "@/lib/supabase/config";
 //    plus a one-time "refresh" pass. When the short one runs out, Supabase
 //    swaps it for a new one here, and the new cookies go back to the browser.
 // 2. Keeps people out of pages that aren't theirs to see: someone who isn't
-//    signed in is sent from the dashboard to Log in, and someone who is
-//    signed in is sent from Log in and Create account to the dashboard.
+//    signed in is sent from the dashboard to Log in; someone who uses an
+//    authenticator app but hasn't typed its code yet is sent to /verify
+//    (two-step verification, Milestone 3.2); and someone fully signed in is
+//    sent from Log in and Create account to the dashboard.
 //
 // In a plain HTML site there was no step like this: every page was a file
 // anyone could open. This is a doorman in front of the pages.
@@ -41,23 +44,50 @@ export async function proxy(request: NextRequest) {
   // getClaims() checks the sign-in pass's signature, so a made-up cookie
   // doesn't count. (Don't put any other code between createServerClient and this line.)
   const { data } = await supabase.auth.getClaims();
-  const signedIn = Boolean(data?.claims);
+  const claims = data?.claims;
+
+  // Then ask Supabase itself, live: "is this sign-in still valid, and does
+  // this person use two-step verification?" A live answer means:
+  //   - "Sign out of all devices" takes effect on every device at its next page.
+  //   - Whether a second step is owed comes from Supabase, not from anything
+  //     stored in the visitor's browser (which a visitor could edit).
+  let signedIn = false;
+  let owesSecondStep = false;
+  if (claims) {
+    const { data: userData, error } = await supabase.auth.getUser();
+    if (!error && userData.user) {
+      signedIn = true;
+      // "aal2" means "signed in with two steps". Someone with an authenticator
+      // app set up, whose sign-in is still only one step, owes the second.
+      const usesApp = userData.user.factors?.some((factor) => factor.status === "verified") ?? false;
+      owesSecondStep = usesApp && claims.aal !== "aal2";
+    }
+  }
+
   const { pathname, search } = request.nextUrl;
+  const go = (path: string, query = "") => {
+    const url = request.nextUrl.clone();
+    url.pathname = path;
+    url.search = query;
+    return withCookies(NextResponse.redirect(url), response);
+  };
+  // Where the visitor was heading (kept through the detours below).
+  const heading = pathname.startsWith("/dashboard") ? pathname + search : safeNext(request.nextUrl.searchParams.get("next"));
+  const nextQuery = `?next=${encodeURIComponent(heading)}`;
 
-  if (!signedIn && pathname.startsWith("/dashboard")) {
-    const login = request.nextUrl.clone();
-    login.pathname = "/login";
-    // Remember where they were going, so they land there after signing in.
-    login.search = `?next=${encodeURIComponent(pathname + search)}`;
-    return withCookies(NextResponse.redirect(login), response);
+  // Not signed in: the dashboard and the second-step page send them to Log in.
+  if (!signedIn) {
+    if (pathname.startsWith("/dashboard") || pathname === "/verify") return go("/login", nextQuery);
+    return response;
   }
 
-  if (signedIn && (pathname === "/login" || pathname === "/signup")) {
-    const dashboard = request.nextUrl.clone();
-    dashboard.pathname = "/dashboard";
-    dashboard.search = "";
-    return withCookies(NextResponse.redirect(dashboard), response);
+  // Signed in with one step but owes the authenticator code: only /verify.
+  if (owesSecondStep) {
+    return pathname === "/verify" ? response : go("/verify", nextQuery);
   }
+
+  // Fully signed in: Log in, Create account and /verify have nothing to do.
+  if (pathname === "/login" || pathname === "/signup" || pathname === "/verify") return go(heading);
 
   return response;
 }
@@ -71,5 +101,5 @@ function withCookies(redirect: NextResponse, from: NextResponse) {
 export const config = {
   // Only the pages that care about who is signed in. Everything else (the
   // public pages, pictures, the template files) skips this step and stays fast.
-  matcher: ["/dashboard/:path*", "/login", "/signup"],
+  matcher: ["/dashboard/:path*", "/login", "/signup", "/verify"],
 };
