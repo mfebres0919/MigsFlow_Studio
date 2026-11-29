@@ -32,6 +32,13 @@ await db.exec(`
   alter default privileges in schema public grant all on tables to anon, authenticated;
   alter default privileges in schema public grant all on functions to anon, authenticated;
   insert into auth.users values ('00000000-0000-0000-0000-00000000000a', '{"full_name":"Existing Person","business_name":"Old Biz"}');
+  -- Supabase Storage's own tables, as far as the rules need them.
+  create schema storage; grant usage on schema storage to anon, authenticated;
+  create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text, owner uuid);
+  alter table storage.objects enable row level security;
+  grant all on storage.objects to authenticated;
+  create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
 `);
 
 await db.exec(migration);
@@ -146,6 +153,43 @@ r = await as(A, { aal: "aal1" }, `insert into public.user_devices (device_hash) 
 check(r.rows?.[0]?.owner_id === A, "devices can be recorded at the first step");
 r = await as(B, {}, "select * from public.user_devices");
 check(r.rows?.length === 0, "B can't see A's devices");
+
+// Device details (0002): a description and rough place; people can forget their own.
+r = await as(A, { aal: "aal1" }, `insert into public.user_devices (device_hash, label, place) values ($1, 'Chrome on Mac', 'Houston, Texas') returning label`, ["y".repeat(43)]);
+check(r.rows?.[0]?.label === "Chrome on Mac", "a device can be saved with its description and place");
+r = await as(B, {}, `delete from public.user_devices where device_hash = $1 returning owner_id`, ["y".repeat(43)]);
+check(!r.error && r.rows.length === 0, "B can't forget A's device");
+r = await as(A, {}, `delete from public.user_devices where device_hash = $1 returning owner_id`, ["y".repeat(43)]);
+check(r.rows?.length === 1, "A can forget A's own device");
+r = await as(A, {}, `update public.user_devices set owner_id = $1`, [B]);
+check(Boolean(r.error), "a device can't be moved to someone else's account");
+
+// Pictures (0003): private bucket, own folder only, up to 300, two-step rule.
+const bucket = (await db.query("select public, file_size_limit from storage.buckets where id = 'media'")).rows[0];
+check(bucket && bucket.public === false && Number(bucket.file_size_limit) === 5242880, "the media bucket is private and capped at 5 MB a file");
+r = await as(B, {}, `insert into storage.objects (bucket_id, name) values ('media', $1) returning id`, [`${B}/pic-1`]);
+check(r.rows?.length === 1, "B can store a picture in B's own folder");
+r = await as(B, {}, `insert into storage.objects (bucket_id, name) values ('media', $1)`, [`${A}/sneaky`]);
+check(Boolean(r.error), "B can't put a file in A's folder");
+r = await as(A, { aal: "aal2" }, `select name from storage.objects where bucket_id = 'media'`);
+check(r.rows?.length === 0, "A can't see B's picture files");
+r = await as(A, { aal: "aal2" }, `delete from storage.objects where name = $1 returning id`, [`${B}/pic-1`]);
+check(!r.error && r.rows.length === 0, "A can't delete B's picture file");
+const pic = "dddddddd-0000-0000-0000-000000000001";
+r = await as(B, {}, `insert into public.media (id, path, name, type, width, height, size) values ($1, $2, 'shop.webp', 'image/webp', 800, 600, 50000) returning id`, [pic, `${B}/${pic}`]);
+check(r.rows?.length === 1, "B can list B's picture in the Media library");
+r = await as(B, {}, `insert into public.media (id, path, name, type, width, height, size) values (gen_random_uuid(), $1, 'x.webp', 'image/webp', 1, 1, 1)`, [`${A}/x`]);
+check(Boolean(r.error), "a picture's listed file must be in its owner's own folder");
+r = await as(B, {}, `insert into public.media (id, path, name, type, width, height, size) values (gen_random_uuid(), $1, 'x.svg', 'image/svg+xml', 1, 1, 1)`, [`${B}/y`]);
+check(Boolean(r.error), "only JPG, PNG, WebP and GIF are accepted");
+r = await as(A, { aal: "aal2" }, "select id from public.media");
+check(r.rows?.length === 0, "A can't see B's Media library");
+r = await as(A, { aal: "aal1" }, `insert into storage.objects (bucket_id, name) values ('media', $1)`, [`${A}/x`]);
+check(Boolean(r.error), "A with an app, one step only, can't upload");
+await db.query(`insert into public.media (id, owner_id, path, name, type, width, height, size)
+  select gen_random_uuid(), $1::uuid, $1::text || '/' || g, 'p.webp', 'image/webp', 1, 1, 1 from generate_series(1, 299) g`, [B]);
+r = await as(B, {}, `insert into public.media (id, path, name, type, width, height, size) values (gen_random_uuid(), $1, 'one-too-many.webp', 'image/webp', 1, 1, 1)`, [`${B}/extra`]);
+check(Boolean(r.error), "the 301st picture is refused (300 per account)");
 
 assert.deepEqual(failures, [], "these database promises were broken");
 await db.close();

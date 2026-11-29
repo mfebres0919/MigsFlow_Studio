@@ -3,7 +3,9 @@
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import SettingsForm, { type SettingsField } from "@/components/dashboard/SettingsForm";
+import DevicesCard from "@/components/dashboard/DevicesCard";
 import TwoStepCard from "@/components/dashboard/TwoStepCard";
+import type { Device } from "@/lib/data/devices";
 import type { Customer } from "@/lib/types";
 import { saveProfile } from "@/lib/data/profile";
 import { validateName } from "@/lib/validation";
@@ -27,7 +29,7 @@ const businessFields: SettingsField[] = [
   { name: "businessPhone", label: "Business phone", type: "tel", autoComplete: "tel" },
 ];
 
-export default function SettingsContent({ customer }: { customer: Customer }) {
+export default function SettingsContent({ customer, devices }: { customer: Customer; devices: Device[] }) {
   return (
     // Two columns on wide screens (Miguelle, 2026-11-29): details on the left
     // and right, then signing-in and two-step side by side. One column on phones.
@@ -73,6 +75,11 @@ export default function SettingsContent({ customer }: { customer: Customer }) {
       </Card>
 
       <TwoStepCard required={customer.isAdmin} />
+
+      {/* Full width under the two columns: a list reads better wide. */}
+      <div className="lg:col-span-2">
+        <DevicesCard devices={devices} />
+      </div>
     </div>
   );
 }

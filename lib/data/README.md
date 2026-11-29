@@ -16,6 +16,6 @@ Nothing outside this folder imports from `lib/mock/` or `lib/server/`.
 | `publishing.ts` | Publish history | browser |
 | `billing.ts` | Purchases (empty until Phase 4) | browser |
 | `domains.ts` | Add, check (simulated) and remove a custom domain | browser |
-| `media.ts` | Uploaded pictures (still kept in the browser's IndexedDB until Milestone 3.4) | browser |
+| `media.ts` | Uploaded pictures: Supabase Storage (private folder per account) + the `media` table; shown through `/media/<id>` | browser |
 | `templates.ts` | The template catalog (in code: `lib/mock/templates.ts`) | either |
 | `rows.ts` | (internal) translates database rows into the app's shapes | either |

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import MediaContent from "@/components/dashboard/MediaContent";
-import DemoLabel from "@/components/ui/DemoLabel";
 import PageHeader from "@/components/ui/PageHeader";
 
 // "/dashboard/media": the Media Library.
@@ -11,8 +10,7 @@ export default function MediaPage() {
     <>
       <PageHeader
         title="Media library"
-        description="Your logos and photos, ready to use on any of your websites."
-        actions={<DemoLabel>Kept in this browser only</DemoLabel>}
+        description="Your logos and photos, ready to use on any of your websites. Private to your account: up to 300 pictures, 5 MB each."
       />
       <MediaContent />
     </>

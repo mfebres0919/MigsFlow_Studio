@@ -4,6 +4,7 @@ import SettingsContent from "@/components/dashboard/SettingsContent";
 import LoadingState from "@/components/ui/LoadingState";
 import PageHeader from "@/components/ui/PageHeader";
 import { getCurrentCustomer } from "@/lib/data/customer";
+import { getDevices } from "@/lib/data/devices";
 
 // "/dashboard/settings": the customer's own details and how they sign in.
 // The signed-in customer is read on the server and handed to the forms.
@@ -21,6 +22,6 @@ export default function SettingsPage() {
 }
 
 async function Settings() {
-  const customer = await getCurrentCustomer();
-  return <SettingsContent customer={customer} />;
+  const [customer, devices] = await Promise.all([getCurrentCustomer(), getDevices()]);
+  return <SettingsContent customer={customer} devices={devices} />;
 }

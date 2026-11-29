@@ -1,98 +1,96 @@
 import type { MediaItem } from "@/lib/types";
 import { fileNameFor, prepareImage } from "@/lib/media/prepare-image";
+import { createClient } from "@/lib/supabase/client";
 
 // The doorway for uploaded pictures (see lib/data/README.md).
 //
-// Phase 1: pictures are kept in this browser, in IndexedDB. That is a small
-// database built into every browser. It is used here instead of localStorage
-// (where the rest of the demo data lives) because localStorage holds only
-// about 5 MB of text, and one photo can be most of that.
-// Phase 3: these functions upload to Supabase Storage instead, and the rest
-// of the app does not change.
+// Since Milestone 3.4 pictures are kept in Supabase Storage, in a private
+// folder per account ("media/<account id>/<picture id>"), and listed in the
+// "media" table (supabase/migrations/0003_media.sql). The database's rules
+// let each person reach only their own pictures. They're shown through
+// Studio's own address /media/<id> (app/media/[id]/route.ts).
+// (Before 3.4 they lived in this browser's IndexedDB, on one computer only.)
 
-const DATABASE = "migsflow-studio-media";
-const STORE = "images";
+const BUCKET = "media";
 
-// What is kept for each picture: its details plus the picture's raw bytes.
-// The bytes are stored as an ArrayBuffer rather than as a Blob (a file-like
-// object), because Safari refuses to store Blobs in private windows.
-// "blob" is only there to read pictures saved by an earlier version.
-type StoredImage = MediaItem & { data?: ArrayBuffer; blob?: Blob };
+type MediaRow = { id: string; name: string; type: string; width: number; height: number; size: number; created_at: string };
 
-// IndexedDB's own functions report back through events. These two helpers
-// wrap them in promises so the rest of the file can use "await".
-function openDatabase(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DATABASE, 1);
-    // Runs once, the first time, to create the place the pictures are kept.
-    request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: "id" });
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(new Error("This browser would not open its picture storage."));
-  });
+const fromRow = (row: MediaRow): MediaItem => ({
+  id: row.id,
+  name: row.name,
+  type: row.type,
+  width: row.width,
+  height: row.height,
+  size: row.size,
+  createdAt: row.created_at,
+});
+
+/** Who is signed in: their id names their folder. */
+async function myId(): Promise<string> {
+  const { data } = await createClient().auth.getUser();
+  if (!data.user) throw new Error("You're signed out. Sign in again to upload pictures.");
+  return data.user.id;
 }
 
-async function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-  const database = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const transaction = database.transaction(STORE, mode);
-    const request = work(transaction.objectStore(STORE));
-    const fail = () =>
-      reject(new Error("The picture could not be stored. Your browser's storage may be full or switched off."));
-    // Wait for "complete", not just the request's own success: only then is a
-    // saved picture certain to be readable by the preview, which is a separate page.
-    transaction.oncomplete = () => resolve(request.result);
-    transaction.onerror = fail;
-    transaction.onabort = fail;
-  });
+/** Turns a storage or database refusal into words a person can act on. */
+function uploadProblem(message: string | undefined): Error {
+  if (message && /row-level security|violates|policy/i.test(message)) {
+    return new Error("You've reached the limit of 300 pictures. Delete some you don't use, then try again.");
+  }
+  if (message && /exceeded|too large|size/i.test(message)) return new Error("That picture is too large. The limit is 5 MB.");
+  return new Error("The picture couldn't be uploaded. Check your connection and try again.");
 }
 
-/** Checks, shrinks and stores a picture the customer chose. Returns its details. */
+/** Checks, shrinks and uploads a picture the customer chose. Returns its details. */
 export async function uploadImage(file: File): Promise<MediaItem> {
   const prepared = await prepareImage(file);
-  const item: MediaItem = {
-    id: crypto.randomUUID(),
-    name: fileNameFor(file.name, prepared.type),
-    type: prepared.type,
-    width: prepared.width,
-    height: prepared.height,
-    size: prepared.blob.size,
-    createdAt: new Date().toISOString(),
-  };
-  const data = await prepared.blob.arrayBuffer();
-  await run("readwrite", (store) => store.put({ ...item, data } satisfies StoredImage));
-  return item;
-}
+  const supabase = createClient();
+  const id = crypto.randomUUID();
+  const path = `${await myId()}/${id}`;
 
-/** Every picture the customer has uploaded, newest first (without the picture data itself). */
-export async function listMedia(): Promise<MediaItem[]> {
-  const stored = await run<StoredImage[]>("readonly", (store) => store.getAll());
-  return stored
-    .map((image) => {
-      const item: MediaItem = {
-        id: image.id,
-        name: image.name,
-        type: image.type,
-        width: image.width,
-        height: image.height,
-        size: image.size,
-        createdAt: image.createdAt,
-      };
-      return item;
+  const { error: uploadError } = await supabase.storage
+    .from(BUCKET)
+    .upload(path, prepared.blob, { contentType: prepared.type, upsert: false });
+  if (uploadError) throw uploadProblem(uploadError.message);
+
+  const { data, error } = await supabase
+    .from("media")
+    .insert({
+      id,
+      path,
+      name: fileNameFor(file.name, prepared.type),
+      type: prepared.type,
+      width: prepared.width,
+      height: prepared.height,
+      size: prepared.blob.size,
     })
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    .select("id, name, type, width, height, size, created_at")
+    .single();
+  if (error) {
+    // Don't leave a file behind that the library doesn't list.
+    await supabase.storage.from(BUCKET).remove([path]);
+    throw uploadProblem(error.message);
+  }
+  return fromRow(data as MediaRow);
 }
 
-/** The picture data for one upload, or null if it no longer exists. */
-export async function getMediaBlob(id: string): Promise<Blob | null> {
-  const stored = await run<StoredImage | undefined>("readonly", (store) => store.get(id));
-  if (!stored) return null;
-  // Turn the stored bytes back into a picture the browser can show.
-  return stored.data ? new Blob([stored.data], { type: stored.type }) : (stored.blob ?? null);
+/** Every picture the customer has uploaded, newest first. */
+export async function listMedia(): Promise<MediaItem[]> {
+  const { data, error } = await createClient()
+    .from("media")
+    .select("id, name, type, width, height, size, created_at")
+    .order("created_at", { ascending: false });
+  if (error) throw new Error("We couldn't load your pictures just now.");
+  return (data as MediaRow[]).map(fromRow);
 }
 
 /** Deletes an uploaded picture for good. Anywhere it was used will show an empty space. */
 export async function deleteMedia(id: string): Promise<void> {
-  await run("readwrite", (store) => store.delete(id));
+  const supabase = createClient();
+  const path = `${await myId()}/${id}`;
+  const { error } = await supabase.from("media").delete().eq("id", id);
+  if (error) throw new Error("The picture couldn't be deleted just now. Try again.");
+  await supabase.storage.from(BUCKET).remove([path]);
 }
 
 /**
@@ -101,16 +99,27 @@ export async function deleteMedia(id: string): Promise<void> {
  */
 export async function replaceImage(id: string, file: File): Promise<MediaItem> {
   const prepared = await prepareImage(file);
-  const item: MediaItem = {
-    id,
-    name: fileNameFor(file.name, prepared.type),
-    type: prepared.type,
-    width: prepared.width,
-    height: prepared.height,
-    size: prepared.blob.size,
-    createdAt: new Date().toISOString(),
-  };
-  const data = await prepared.blob.arrayBuffer();
-  await run("readwrite", (store) => store.put({ ...item, data } satisfies StoredImage));
-  return item;
+  const supabase = createClient();
+  const path = `${await myId()}/${id}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from(BUCKET)
+    .upload(path, prepared.blob, { contentType: prepared.type, upsert: true });
+  if (uploadError) throw uploadProblem(uploadError.message);
+
+  const { data, error } = await supabase
+    .from("media")
+    .update({
+      name: fileNameFor(file.name, prepared.type),
+      type: prepared.type,
+      width: prepared.width,
+      height: prepared.height,
+      size: prepared.blob.size,
+      created_at: new Date().toISOString(),
+    })
+    .eq("id", id)
+    .select("id, name, type, width, height, size, created_at")
+    .single();
+  if (error) throw uploadProblem(error.message);
+  return fromRow(data as MediaRow);
 }

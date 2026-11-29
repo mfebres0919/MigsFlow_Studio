@@ -143,7 +143,7 @@ export default function MediaContent() {
         <EmptyState
           icon={Images}
           title="No photos yet"
-          description="Photos you add here, or while editing a website, are kept in this browser and can be used on any of your websites."
+          description="Photos you add here, or while editing a website, are saved to your account and can be used on any of your websites, from any computer."
         />
       ) : (
         <ul role="list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

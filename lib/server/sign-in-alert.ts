@@ -39,9 +39,19 @@ export async function noteSignIn({
     httpOnly: true, // the page's JavaScript can't read it
     secure: request.nextUrl.protocol === "https:",
     sameSite: "lax",
-    path: "/auth", // only sent to the sign-in steps, nowhere else
+    // The whole site (since 2026-11-29, was "/auth"), so Account settings can
+    // mark "This device" in the list of signed-in devices. Still httpOnly:
+    // only Studio's server ever reads it.
+    path: "/",
     maxAge: DEVICE_SECONDS,
   });
+  // The older copy, limited to /auth, is no longer needed.
+  if (request.cookies.get(DEVICE_COOKIE)) response.cookies.delete({ name: DEVICE_COOKIE, path: "/auth" });
+
+  // What the list in Account settings shows for this device.
+  const place = readPlace(request.headers.get("x-nf-geo"));
+  const label = describeDevice(request.headers.get("user-agent"));
+  const details = { label, place: place.label ?? "" };
 
   const deviceHash = fingerprint(tag, "base64url");
   // The account's known devices live in the user_devices table (Milestone
@@ -57,15 +67,18 @@ export async function noteSignIn({
   if (isKnownDevice(known, deviceHash)) {
     // Seen before: note when. An old-style entry is copied into the table.
     if (rows.some((row) => row.device_hash === deviceHash)) {
-      await supabase.from("user_devices").update({ last_seen: new Date().toISOString() }).eq("device_hash", deviceHash);
+      await supabase
+        .from("user_devices")
+        .update({ last_seen: new Date().toISOString(), ...details })
+        .eq("device_hash", deviceHash);
     } else {
-      await supabase.from("user_devices").insert({ device_hash: deviceHash });
+      await supabase.from("user_devices").insert({ device_hash: deviceHash, ...details });
     }
     return;
   }
 
   const remember = async () => {
-    const { error } = await supabase.from("user_devices").insert({ device_hash: deviceHash });
+    const { error } = await supabase.from("user_devices").insert({ device_hash: deviceHash, ...details });
     if (error) console.warn(`[sign-in alert] couldn't remember this device: ${error.code ?? ""} ${error.message}`);
   };
 
@@ -73,12 +86,11 @@ export async function noteSignIn({
   const firstEver = known.length === 0;
   if (firstEver || !user.email) return remember();
 
-  const place = readPlace(request.headers.get("x-nf-geo"));
   const ip = request.headers.get("x-nf-client-connection-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
   const email = alertEmail({
     email: user.email,
     when: formatWhen(new Date(), place.timeZone),
-    device: describeDevice(request.headers.get("user-agent")),
+    device: label,
     place: place.label,
     ip,
     method,

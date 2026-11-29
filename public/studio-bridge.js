@@ -39,8 +39,6 @@
     const editing = new URLSearchParams(window.location.search).get("studio") === "edit";
 
     let content = null;          // the newest content sent by Studio
-    const pictureUrls = {};      // uploaded pictures already read from the browser's storage
-    const waitingFor = {};       // uploaded pictures being read right now
 
     function tellStudio(message) {
         window.parent.postMessage(message, ORIGIN);
@@ -68,46 +66,14 @@
         return typeof value === "object" ? (value.label || "") : String(value);
     }
 
-    /* ---------- Uploaded pictures ----------
-       A picture the customer uploaded is stored in the browser (IndexedDB) and
-       appears in the content as "media:<id>". It has to be read from storage
-       and turned into an address an <img> can show. */
+    /* ---------- Uploaded pictures ---------- */
 
-    function readPicture(id) {
-        return new Promise(function (resolve) {
-            const request = indexedDB.open("migsflow-studio-media");
-            request.onerror = function () { resolve(null); };
-            request.onsuccess = function () {
-                const database = request.result;
-                if (!database.objectStoreNames.contains("images")) return resolve(null);
-                const get = database.transaction("images").objectStore("images").get(id);
-                get.onerror = function () { resolve(null); };
-                get.onsuccess = function () {
-                    const stored = get.result;
-                    if (!stored) return resolve(null);
-                    resolve(stored.data ? new Blob([stored.data], { type: stored.type }) : (stored.blob || null));
-                };
-            };
-        });
-    }
-
-    // Gives back a showable address straight away if it can; otherwise reads
-    // the picture and re-applies the content once it is ready.
+    // Since Milestone 3.4 an uploaded picture ("media:<id>") has its own
+    // address on Studio's site, /media/<id>, which checks who is asking and
+    // then shows the private file. So nothing needs reading here any more.
     function showable(src) {
         if (!src || src.indexOf("media:") !== 0) return src;
-        const id = src.slice(6);
-        if (pictureUrls[id]) return pictureUrls[id];
-        if (!waitingFor[id]) {
-            waitingFor[id] = true;
-            readPicture(id).then(function (blob) {
-                delete waitingFor[id];
-                if (blob) {
-                    pictureUrls[id] = URL.createObjectURL(blob);
-                    apply();
-                }
-            });
-        }
-        return "";
+        return "/media/" + encodeURIComponent(src.slice(6));
     }
 
     /* ---------- Pictures ----------
