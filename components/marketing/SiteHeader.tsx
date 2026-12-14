@@ -15,10 +15,10 @@ import { site } from "@/lib/site";
 // (Miguelle, 2026-11-27: "consolidate it"). The links live in MarketingNavLinks.tsx;
 // below 1024px they move into MobileMenu.tsx (a menu like migsflow.com's, 2026-11-29).
 
-// The main call to action: solid brand blue with a soft glow, and an arrow
-// that slides forward on hover.
+// The main call to action: neon cyan with navy text (redesign 2026-12-14),
+// and an arrow that slides forward on hover.
 const cta =
-  "group inline-flex h-10 items-center justify-center gap-2 rounded-full bg-accent px-4 text-sm font-medium text-white shadow-lg shadow-accent/30 transition-colors hover:bg-accent-hover";
+  "group inline-flex h-10 items-center justify-center gap-2 rounded-full bg-pop px-4 text-sm font-semibold text-pop-ink shadow-[0_8px_24px_-8px_rgb(24_201_255/0.7)] transition-transform hover:-translate-y-px motion-reduce:transition-none";
 
 export default function SiteHeader() {
   return (
@@ -26,7 +26,10 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6">
       {/* The bar itself: nearly solid. No blur behind it: blurring the page on
           every frame of a scroll is what made the page lag (2026-11-23). */}
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-panel/90 py-2 pr-2 pl-4 shadow-lg shadow-accent/5">
+      {/* Redesign (Miguelle, 2026-12-14: match the rest of the site): white
+          in light mode and deep navy in dark mode, like the hero it floats on,
+          with a faint cyan edge and a cyan "Get started". */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-panel/95 dark:bg-band/95 py-2 pr-2 pl-4 shadow-[0_12px_40px_-12px_rgb(7_11_31/0.6)] ring-1 ring-pop/10">
         <Link href="/" className="flex items-center gap-2.5 rounded-full pr-2">
           <Image src={mark} alt="" width={30} height={30} />
           <span className="font-display text-sm font-semibold tracking-wide sm:text-base">{site.name}</span>

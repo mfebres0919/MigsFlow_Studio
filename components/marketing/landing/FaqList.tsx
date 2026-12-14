@@ -19,7 +19,9 @@ function FaqEntry({ item, open, onToggle }: { item: FaqItem; open: boolean; onTo
   return (
     <li
       className={`rounded-2xl border bg-panel transition-[border-color,box-shadow] duration-300 motion-reduce:transition-none ${
-        open ? "border-signal/40 shadow-lg shadow-accent/10" : "border-line hover:border-line-strong"
+        open
+          ? "border-accent shadow-[inset_4px_0_0_var(--color-accent),0_18px_40px_-16px_rgb(11_60_255/0.35)]"
+          : "border-line hover:border-line-strong"
       }`}
     >
       <h3>
@@ -31,11 +33,11 @@ function FaqEntry({ item, open, onToggle }: { item: FaqItem; open: boolean; onTo
           className="flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-lg font-semibold"
         >
           {item.q}
-          {/* The plus turns into a cross, and its circle fills with blue, when open. */}
+          {/* The plus turns into a cross, and its circle fills with cyan (like the buttons), when open. */}
           <span
             aria-hidden="true"
             className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
-              open ? "bg-brand-gradient border-transparent text-white" : "border-line text-signal"
+              open ? "border-transparent bg-pop text-pop-ink" : "border-line text-signal"
             }`}
           >
             <Plus

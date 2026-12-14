@@ -12,6 +12,16 @@ export type IndustryInfo = {
   description: string;
 };
 
+/**
+ * Show the template categories (industry) to visitors? Off for now
+ * (Miguelle, 2026-12-14: "i dont know what the categories will be"), so
+ * every list just shows all templates: no category tabs, no category links
+ * in the header, footer or Templates hero, no category on the cards, and no
+ * category pages in the sitemap. The category pages still exist at their
+ * addresses. Turn this back on once the categories are decided.
+ */
+export const showTemplateCategories = false;
+
 export const industries: IndustryInfo[] = [
   {
     slug: "cleaning",

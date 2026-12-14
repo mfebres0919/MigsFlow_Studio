@@ -75,3 +75,28 @@ export function ArcDivider() {
     </div>
   );
 }
+
+/** Miguelle's "intersecting waves" divider (2026-12-14): the band color
+ *  (pale blue in light mode, navy in dark) in two
+ *  overlapping waves, the back one half see-through. Same shape as the SVG
+ *  Miguelle supplied. Used at every edge of a dark navy section (hero,
+ *  "What you get", footer). Default: hangs down from the navy section above.
+ *  flip: rises up into the navy section below (mirrored top to bottom only). */
+export function HeroWave({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1000 100"
+      preserveAspectRatio="none"
+      className={`block h-14 w-full sm:h-20 lg:h-24 ${flip ? "-mb-px -scale-y-100" : "-mt-px"}`}
+    >
+      <g fill="var(--color-band)">
+        <path
+          d="M0 0v99.7C62 69 122.4 48.7 205 66c83.8 17.6 160.5 20.4 240-12 54-22 110-26 173-10a392.2 392.2 0 0 0 222-5c55-17 110.3-36.9 160-27.2V0H0Z"
+          opacity=".5"
+        />
+        <path d="M0 0v74.7C62 44 122.4 28.7 205 46c83.8 17.6 160.5 25.4 240-7 54-22 110-21 173-5 76.5 19.4 146.5 23.3 222 0 55-17 110.3-31.9 160-22.2V0H0Z" />
+      </g>
+    </svg>
+  );
+}

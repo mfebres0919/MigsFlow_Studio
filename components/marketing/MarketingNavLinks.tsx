@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
-import { industries } from "@/lib/industries";
+import { industries, showTemplateCategories } from "@/lib/industries";
 
 // The links in the public header, with the current page marked
 // (Miguelle, 2026-11-27: "consolidate it"): "All templates", which opens a
@@ -28,6 +28,7 @@ export const templateLinks: NavLink[] = [
 export const otherLinks: NavLink[] = [
   { href: "/pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const linkClass =
@@ -155,7 +156,18 @@ export function NavLinkList({ pathname = null }: NavProps) {
   return (
     <ul role="list" className="flex items-center gap-1">
       <li>
-        <TemplatesMenu pathname={pathname} />
+        {/* With categories hidden, "Templates" is a plain link (no menu). */}
+        {showTemplateCategories ? (
+          <TemplatesMenu pathname={pathname} />
+        ) : (
+          <Link
+            href="/templates"
+            aria-current={pathname?.startsWith("/templates") ? "page" : undefined}
+            className={`${linkClass} rounded-full`}
+          >
+            Templates
+          </Link>
+        )}
       </li>
       {otherLinks.map((item) => (
         <li key={item.href}>

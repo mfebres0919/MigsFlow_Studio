@@ -9,6 +9,7 @@ import {
   otherLinks,
   templateLinks,
 } from "@/components/marketing/MarketingNavLinks";
+import { showTemplateCategories } from "@/lib/industries";
 
 // The menu on phones and tablets (below 1024px), working like migsflow.com's
 // (Miguelle, 2026-11-29):
@@ -131,66 +132,80 @@ export default function MobileMenu() {
       >
         <ul role="list" className="grid gap-2.5">
           <li className={rowMotion(0)}>
-            <button
-              type="button"
-              aria-expanded={templatesOpen}
-              aria-controls={templatesId}
-              onClick={() => setTemplatesOpen((current) => !current)}
-              data-current={inTemplates || undefined}
-              className={`${row} data-current:border-signal/40 data-current:bg-signal/10 data-current:text-fg`}
-            >
-              All templates
-              <ChevronDown
-                aria-hidden="true"
-                className={`size-5 transition-transform duration-300 motion-reduce:transition-none ${templatesOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-            {/* The list under it: grid rows from 0 to its full height, so it slides open. */}
-            <div
-              id={templatesId}
-              className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 motion-reduce:transition-none ${
-                templatesOpen
-                  ? "visible grid-rows-[1fr] opacity-100"
-                  : "invisible grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              {/* overflow-hidden on the outer box lets the grid row close fully;
-                  the inner box is the soft panel the links sit in. */}
-              <div className="overflow-hidden">
-                <ul
-                  role="list"
-                  className="mt-2 grid gap-0.5 rounded-2xl border border-line bg-raised/40 p-1.5"
+            {/* With categories hidden, "Templates" is a plain link (no list). */}
+            {!showTemplateCategories ? (
+              <Link
+                href="/templates"
+                onClick={close}
+                aria-current={inTemplates ? "page" : undefined}
+                className={row}
+              >
+                Templates
+              </Link>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  aria-expanded={templatesOpen}
+                  aria-controls={templatesId}
+                  onClick={() => setTemplatesOpen((current) => !current)}
+                  data-current={inTemplates || undefined}
+                  className={`${row} data-current:border-signal/40 data-current:bg-signal/10 data-current:text-fg`}
                 >
-                  {templateLinks.map((item, index) => {
-                    const current = isCurrent(item.href, pathname);
-                    return (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          onClick={close}
-                          aria-current={current ? "page" : undefined}
-                          className="group flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-base text-fg-muted transition-colors hover:bg-panel hover:text-fg aria-[current=page]:bg-panel aria-[current=page]:font-medium aria-[current=page]:text-fg aria-[current=page]:shadow-sm"
-                        >
-                          {/* A small dot: brand blue for the page you're on. */}
-                          <span
-                            aria-hidden="true"
-                            className={`size-1.5 shrink-0 rounded-full ${current ? "bg-signal" : "bg-line-strong"}`}
-                          />
-                          {/* The first link repeats the button's words, so it says "See all" instead. */}
-                          <span className="flex-1">
-                            {index === 0 ? "See all templates" : item.label}
-                          </span>
-                          <ChevronRight
-                            aria-hidden="true"
-                            className="size-4 text-fg-muted/60 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
-                          />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
+                  All templates
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`size-5 transition-transform duration-300 motion-reduce:transition-none ${templatesOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {/* The list under it: grid rows from 0 to its full height, so it slides open. */}
+                <div
+                  id={templatesId}
+                  className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 motion-reduce:transition-none ${
+                    templatesOpen
+                      ? "visible grid-rows-[1fr] opacity-100"
+                      : "invisible grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  {/* overflow-hidden on the outer box lets the grid row close fully;
+                  the inner box is the soft panel the links sit in. */}
+                  <div className="overflow-hidden">
+                    <ul
+                      role="list"
+                      className="mt-2 grid gap-0.5 rounded-2xl border border-line bg-raised/40 p-1.5"
+                    >
+                      {templateLinks.map((item, index) => {
+                        const current = isCurrent(item.href, pathname);
+                        return (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={close}
+                              aria-current={current ? "page" : undefined}
+                              className="group flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-base text-fg-muted transition-colors hover:bg-panel hover:text-fg aria-[current=page]:bg-panel aria-[current=page]:font-medium aria-[current=page]:text-fg aria-[current=page]:shadow-sm"
+                            >
+                              {/* A small dot: brand blue for the page you're on. */}
+                              <span
+                                aria-hidden="true"
+                                className={`size-1.5 shrink-0 rounded-full ${current ? "bg-signal" : "bg-line-strong"}`}
+                              />
+                              {/* The first link repeats the button's words, so it says "See all" instead. */}
+                              <span className="flex-1">
+                                {index === 0 ? "See all templates" : item.label}
+                              </span>
+                              <ChevronRight
+                                aria-hidden="true"
+                                className="size-4 text-fg-muted/60 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                              />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              </>
+            )}
           </li>
 
           {[...otherLinks, { href: "/login", label: "Log in" }].map(

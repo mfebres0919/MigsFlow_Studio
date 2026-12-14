@@ -21,9 +21,13 @@ const poppins = localFont({
   variable: "--font-poppins",
 });
 
-// Only the brand name and page titles use Orbitron, always at weight 600.
+// Only the brand name and page titles use Orbitron: 600 for most, 800 for the
+// big homepage headings (Miguelle, 2026-12-14: "make it more bold").
 const orbitron = localFont({
-  src: [{ path: "./fonts/orbitron-v35-latin-600.woff2", weight: "600", style: "normal" }],
+  src: [
+    { path: "./fonts/orbitron-v35-latin-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/orbitron-v35-latin-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-orbitron",
 });
 

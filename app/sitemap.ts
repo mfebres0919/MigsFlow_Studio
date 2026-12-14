@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getTemplates } from "@/lib/data/templates";
-import { industries } from "@/lib/industries";
+import { industries, showTemplateCategories } from "@/lib/industries";
 import { site } from "@/lib/site";
 
 // Builds /sitemap.xml: the list of public pages for search engines
@@ -11,13 +11,13 @@ import { site } from "@/lib/site";
 // Left out on purpose: Log in and Create an account (they are "noindex"), and
 // everything behind the dashboard, the editor and the previews.
 
-const pages = ["", "/templates", "/pricing", "/privacy"];
+const pages = ["", "/templates", "/pricing", "/contact", "/privacy"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const templates = await getTemplates();
   const paths = [
     ...pages,
-    ...industries.map((industry) => `/templates/industry/${industry.slug}`),
+    ...(showTemplateCategories ? industries.map((industry) => `/templates/industry/${industry.slug}`) : []),
     ...templates.map((template) => `/templates/${template.id}`),
   ];
   return paths.map((path) => ({ url: `${site.url}${path}`, changeFrequency: "monthly" }));

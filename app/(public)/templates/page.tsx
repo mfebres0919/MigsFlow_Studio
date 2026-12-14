@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowDown, BadgeDollarSign, PenLine, Smartphone } from "lucide-react";
 import IndustryFilter from "@/components/marketing/IndustryFilter";
-import PageHero from "@/components/marketing/PageHero";
+import { HeroWave } from "@/components/marketing/landing/Dividers";
 import TemplateGrid from "@/components/marketing/TemplateGrid";
-import TemplateShowcase from "@/components/marketing/TemplateShowcase";
+import TemplatesHero from "@/components/marketing/templates/TemplatesHero";
+import { showTemplateCategories } from "@/lib/industries";
 import { getTemplates } from "@/lib/data/templates";
 
 // "/templates": the marketplace, showing every template.
@@ -18,52 +18,32 @@ export const metadata: Metadata = {
     "Professionally designed website templates for cleaning companies, movers and nonprofits. Buy once, edit it yourself, no coding needed.",
 };
 
-// Three true things about every template, shown under the heading.
-const facts = [
-  { icon: BadgeDollarSign, text: "One price, paid once" },
-  { icon: PenLine, text: "Edit the words and photos yourself" },
-  { icon: Smartphone, text: "Looks right on phones" },
-];
-
 export default async function TemplatesPage() {
   const templates = await getTemplates();
 
   return (
     <>
-      <PageHero
-        eyebrow="Templates"
-        title="Templates made to fit any business"
-        text="Every template has the sections most websites need. Make it yours: change the words, photos, colors and sections yourself. No code."
-        aside={<TemplateShowcase templates={templates} />}
-      >
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          {/* A plain link to the grid further down this page. */}
-          <a
-            href="#browse"
-            className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 font-medium text-white shadow-lg shadow-accent/30 transition-colors hover:bg-accent-hover"
-          >
-            Browse templates
-            <ArrowDown aria-hidden="true" className="size-4 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" />
-          </a>
-        </div>
-
-        <ul role="list" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
-          {facts.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-center gap-2">
-              <Icon aria-hidden="true" className="size-5 text-signal" />
-              {text}
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+      {/* The hero (redesigned 2026-12-14): full width from the top of the
+          page, under the floating header, then Miguelle's wave. */}
+      <div className="-mt-21">
+        <TemplatesHero templates={templates} />
+        <HeroWave />
+      </div>
 
       {/* scroll-mt-24 leaves room for the floating header when "Browse templates" jumps here. */}
-      <section id="browse" aria-labelledby="browse-title" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16">
+      <section id="browse" aria-labelledby="browse-title" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <h2 id="browse-title" className="font-display text-2xl font-semibold tracking-wide sm:text-3xl">
-            All templates
-          </h2>
-          <IndustryFilter current={null} />
+          <div>
+            <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.16em] text-signal uppercase">
+              <span aria-hidden="true" className="size-2 rounded-full bg-signal" />
+              Browse
+            </p>
+            <h2 id="browse-title" className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+              All <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">templates</span>
+            </h2>
+          </div>
+          {/* Category tabs: hidden until the categories are decided (lib/industries.ts). */}
+          {showTemplateCategories && <IndustryFilter current={null} />}
         </div>
 
         <div className="mt-8">

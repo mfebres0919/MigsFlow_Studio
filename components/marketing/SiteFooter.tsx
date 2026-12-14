@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import mark from "@/public/images/brand/migsflow-mark.svg";
 import CurrentYear from "@/components/marketing/CurrentYear";
+import { HeroWave } from "@/components/marketing/landing/Dividers";
 import DemoLabel from "@/components/ui/DemoLabel";
-import { industries } from "@/lib/industries";
+import { industries, showTemplateCategories } from "@/lib/industries";
 import { site } from "@/lib/site";
 
 // The footer on every public page. It follows the footer of migsflow.com
@@ -20,7 +21,9 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: "Templates",
     links: [
       { href: "/templates", label: "All templates" },
-      ...industries.map((industry) => ({ href: `/templates/industry/${industry.slug}`, label: industry.label })),
+      ...(showTemplateCategories
+        ? industries.map((industry) => ({ href: `/templates/industry/${industry.slug}`, label: industry.label }))
+        : []),
     ],
   },
   {
@@ -28,6 +31,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { href: "/", label: "Home" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/contact", label: "Contact" },
       { href: "/login", label: "Log in" },
       { href: "/signup", label: "Create an account" },
       { href: "/privacy", label: "Privacy policy" },
@@ -44,7 +48,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
 ];
 
 // The same two accounts as the main site's footer. The icons are the main site's own drawings.
-const socials = [
+export const socials = [
   {
     href: "https://www.instagram.com/migsflow.web/",
     label: "Instagram",
@@ -72,9 +76,19 @@ const linkClass =
 
 export default function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-clip px-4 pt-20 pb-8 sm:px-6 sm:pt-24">
-      {/* A thin line of light across the top, fading out at both ends. */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-signal/40 to-transparent" />
+    // Redesign (Miguelle, 2026-12-14): a brand band, pale blue in light mode
+    // and deep navy in dark mode (".scheme-night"), with a huge faded
+    // "STUDIO" behind it, so the page ends on a strong brand block.
+    // Miguelle's wave rises into the footer on every public page (2026-12-14).
+    <>
+    <HeroWave flip />
+    <footer className="scheme-night night-band relative isolate overflow-clip px-4 pt-14 pb-8 sm:px-6 sm:pt-16">
+      <p
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -bottom-[0.18em] -z-10 text-center font-display text-[22vw] leading-none font-extrabold tracking-tight text-fg/[0.05] select-none"
+      >
+        STUDIO
+      </p>
 
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_auto]">
@@ -84,8 +98,8 @@ export default function SiteFooter() {
               <span className="font-display text-lg font-semibold tracking-wide">{site.name}</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-fg-muted">
-              Professionally designed website templates for small businesses. Pick one, make it yours, and publish it.
-              From the team at MigsFlow Web Design.
+              Ready-made one-page websites for small business owners. Pick a design, add your details, and publish.
+              Made by MigsFlow Web Design.
             </p>
             <ul role="list" className="mt-5 flex gap-3">
               {socials.map((social) => (
@@ -160,13 +174,13 @@ export default function SiteFooter() {
         <div className="relative mt-16 grid place-items-center py-8 sm:mt-20 sm:py-14">
           <p
             aria-hidden="true"
-            className="text-center font-display text-[clamp(2.4rem,9vw,5.25rem)] leading-none font-medium tracking-tight uppercase sm:whitespace-nowrap"
+            className="text-center font-display text-[clamp(2.4rem,9vw,5.25rem)] leading-none font-extrabold tracking-tight uppercase sm:whitespace-nowrap"
           >
             Let&rsquo;s build yours
           </p>
           <Link
             href="/templates"
-            className="bg-brand-gradient mt-8 grid size-36 place-items-center rounded-full border border-white/20 text-center font-display text-sm tracking-wide text-white uppercase shadow-[0_24px_50px_rgb(30_64_175/0.3),0_0_60px_rgb(24_201_255/0.2)] transition-transform hover:-translate-y-2 hover:scale-[1.02] motion-reduce:transition-none sm:absolute sm:top-1/2 sm:left-1/2 sm:mt-0 sm:size-[clamp(9.5rem,17vw,13rem)] sm:-translate-1/2 sm:text-base sm:hover:translate-y-[-60%] dark:shadow-[0_30px_70px_rgb(0_0_0/0.55),0_0_70px_rgb(24_201_255/0.18)]"
+            className="bg-pop mt-8 grid size-36 place-items-center rounded-full text-center font-display text-sm tracking-wide font-extrabold text-pop-ink uppercase shadow-[0_24px_60px_-10px_rgb(24_201_255/0.45)] transition-transform hover:-translate-y-2 hover:scale-[1.02] motion-reduce:transition-none sm:absolute sm:top-1/2 sm:left-1/2 sm:mt-0 sm:size-[clamp(9.5rem,17vw,13rem)] sm:-translate-1/2 sm:text-base sm:hover:translate-y-[-60%]"
           >
             Browse
             <br />
@@ -182,5 +196,6 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

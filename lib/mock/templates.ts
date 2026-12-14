@@ -17,7 +17,7 @@ export const templates: Template[] = [
     id: "cleaning-fresh",
     name: "Fresh Start",
     industry: "cleaning",
-    summary: "A light, friendly three-page site with before-and-after photos and reviews.",
+    summary: "A light, friendly one-page site with before-and-after photos and reviews.",
     description:
       "Built for home and office cleaners. A welcoming home page, a services page with prices, and a contact page with a quote form, in a clean style that suits the work.",
     features: [

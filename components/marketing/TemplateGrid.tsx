@@ -10,9 +10,11 @@ type TemplateGridProps = {
   /** What to say when the list is empty. */
   emptyTitle: string;
   emptyText: string;
+  /** Put each card on its own panel (for a colored background, like the homepage's blue panel). */
+  boxed?: boolean;
 };
 
-export default function TemplateGrid({ templates, emptyTitle, emptyText }: TemplateGridProps) {
+export default function TemplateGrid({ templates, emptyTitle, emptyText, boxed = false }: TemplateGridProps) {
   if (templates.length === 0) {
     return <EmptyState icon={LayoutTemplate} title={emptyTitle} description={emptyText} />;
   }
@@ -21,7 +23,7 @@ export default function TemplateGrid({ templates, emptyTitle, emptyText }: Templ
     <ul role="list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {templates.map((template, index) => (
         <li key={template.id}>
-          <TemplateCard template={template} first={index === 0} />
+          <TemplateCard template={template} first={index === 0} boxed={boxed} />
         </li>
       ))}
     </ul>

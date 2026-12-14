@@ -60,7 +60,7 @@ Browser ──> app/ pages + components/ ──> lib/data/ ──> Supabase (dat
 | `proxy.ts` | Runs before matching pages: refreshes the sign-in, sends signed-out people to Log in and people mid two-step to `/verify` (Next.js 16's name for middleware) | Server |
 | `app/auth/` | Route handlers: Google sign-in (`google/`, `google/callback/`), after sign-in (device note, new-sign-in email), sign out | Server |
 | `app/media/[id]/route.ts` | Serves an uploaded picture only to its owner (downloads from Storage as the signed-in person; no shareable links) | Server |
-| `lib/server/` | Server-only code that may use secrets: `email.ts` (Brevo), `google.ts`, `sign-in-alert.ts`. Marked `server-only`, so importing it into browser code fails the build | Server |
+| `lib/server/` | Server-only code that may use secrets: `email.ts` (Brevo; also sends the `/contact` form from `app/(public)/contact/actions.ts` to `CONTACT_TO`), `google.ts`, `sign-in-alert.ts`. Marked `server-only`, so importing it into browser code fails the build | Server |
 | `lib/supabase/` | Supabase connections: `server.ts` (server), `client.ts` (browser, sign-in forms only), `config.ts` (the two public settings) | Both |
 | `lib/auth/` | Sign-in helpers with no secrets: Google OAuth steps, safe redirect check (also used by the sign-in forms), new-device detection | Both |
 | `next.config.ts` | Security headers (Content Security Policy, HSTS) | Server |

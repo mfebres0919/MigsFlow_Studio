@@ -1,7 +1,8 @@
 import "server-only"; // stops the build if a browser-side file ever imports this one
 
 // Sends an email through Brevo (the same service that sends the sign-in
-// codes). Used for the "New sign-in" alert (Milestone 3.2).
+// codes). Used for the "New sign-in" alert (Milestone 3.2) and the
+// Contact page form (2026-12-14).
 //
 // The sign-in codes go Supabase → Brevo by SMTP (set up in Supabase). Emails
 // that Studio itself sends use Brevo's web API instead, with two private
@@ -12,7 +13,14 @@ import "server-only"; // stops the build if a browser-side file ever imports thi
 //                    (Brevo > Senders, Domains & Dedicated IPs).
 // If either is missing, nothing is sent and the server log says so.
 
-type Email = { to: string; subject: string; html: string; text: string };
+type Email = {
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+  /** Where "Reply" goes (the contact form uses the visitor's email). */
+  replyTo?: { email: string; name?: string };
+};
 
 export async function sendEmail(email: Email): Promise<boolean> {
   const apiKey = process.env.BREVO_API_KEY;
@@ -31,6 +39,7 @@ export async function sendEmail(email: Email): Promise<boolean> {
         subject: email.subject,
         htmlContent: email.html,
         textContent: email.text,
+        ...(email.replyTo ? { replyTo: email.replyTo } : {}),
       }),
       cache: "no-store",
       // Never hold up someone's sign-in for long because the email service is slow.

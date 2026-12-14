@@ -38,6 +38,45 @@
   /* Corners: bigger things get rounder corners */
   --radius-control: 0.625rem;  /* buttons, inputs */
   --radius-panel: 1rem;        /* cards, the sidebar's blocks */
+
+  /* Redesign (Miguelle, 2026-12-14: "more personality, more branding").
+     POP is the neon cyan from the MigsFlow logo (it replaced a lime the same
+     day: "it doesn't match any of my branding"). It is a FILL color, or text
+     on navy only: navy text on it is 10:1, but cyan text on white (1.9:1)
+     or on the brand blue (4.3:1) fails, so never use text-pop there.
+     NIGHT is the deep navy used by the brand bands in dark mode. */
+  --color-pop: #18c9ff;
+  --color-pop-ink: #0b1020;
+  /* The full-width brand bands (hero, "What you get", footer) and the wave
+     dividers into them. Light mode: a pale brand blue. Dark mode: deep navy
+     (set in the dark theme below). (Miguelle, 2026-12-14: those sections
+     must follow light and dark mode.) */
+  --color-band: #e3ebff;
+  --color-night: #070b1f;
+}
+
+/* A full-width brand band (homepage hero, "What you get", the footer).
+   Light mode: pale brand blue with the normal light colors. Dark mode
+   (2026-12-14, Miguelle: these must follow the theme): deep navy, and it
+   re-points the color tokens inside it so everything in it draws itself for
+   navy. In the components layer, so a utility class on the same element wins. */
+@layer components {
+  .scheme-night {
+    background-color: var(--color-band);
+    color: var(--color-fg);
+  }
+
+  [data-theme="dark"] .scheme-night {
+    --color-ink: #070b1f;
+    --color-panel: #121936;
+    --color-raised: #1b2347;
+    --color-line: #2a3462;
+    --color-line-strong: #8792bd;
+    --color-fg: #f4f6fc;
+    --color-fg-muted: #b8c0dc;
+    --color-signal: #18c9ff;
+    color-scheme: dark;
+  }
 }
 
 /* DARK THEME (the MigsFlow brand look): the same token names with dark
@@ -47,14 +86,19 @@
    on white they would not be, which is why the light theme has deeper ones.
    Every text color in both themes keeps at least 4.5:1 contrast. */
 [data-theme="dark"] {
-  /* Dark grays, not black (Miguelle, 2026-11-22). A faint blue tint keeps
-     them in the same family as the brand blues. */
-  --color-ink: #1a1c22;
-  --color-panel: #23262e;
-  --color-raised: #2e323c;
+  /* BLACK (Miguelle, 2026-12-14: "the gray looks really bad"; this replaces
+     the dark grays chosen 2026-11-22). Panels are near-black with a faint
+     blue tint, so they stay in the brand family. */
+  --color-ink: #000000;
+  --color-panel: #0c0e14;
+  --color-raised: #161922;
 
-  --color-line: #3b404d;
-  --color-line-strong: #8088a0;
+  --color-line: #252a38;
+  --color-line-strong: #7f88a3;
+
+  /* The full-width brand bands (hero, "What you get", footer) and the wave
+     dividers that lead into them: deep navy in dark mode. */
+  --color-band: #070b1f;
 
   --color-fg: #f1f3f8;
   --color-fg-muted: #b9bfcd;
@@ -164,6 +208,21 @@ html[data-theme-wipe]::view-transition-new(root) {
   from {
     opacity: 0;
     transform: translateY(2rem);
+  }
+}
+
+/* The homepage "How it works" timer bar: fills across the lit card in the
+   3.5 seconds before the next step (components/marketing/landing/HowItWorks.tsx). */
+@theme {
+  --animate-step-progress: step-progress 3.5s linear both;
+}
+
+@keyframes step-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -365,6 +424,132 @@ html[data-theme-wipe]::view-transition-new(root) {
       linear-gradient(160deg, #0e1330 0%, #0a0c18 55%, #0c1024 100%);
   }
 
+  /* The homepage hero, full width (2026-12-14): brand-blue light from the
+     top, a faint dot grid that fades out toward the bottom, and plain navy
+     at the very bottom so Miguelle's wave divider joins it without a seam. */
+  .hero-full {
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgb(11 60 255 / 0.16), transparent 70%),
+      radial-gradient(30% 35% at 0% 40%, rgb(24 201 255 / 0.2), transparent 70%),
+      radial-gradient(30% 35% at 100% 45%, rgb(11 60 255 / 0.12), transparent 70%),
+      linear-gradient(180deg, #f4f7ff 0%, var(--color-band) 100%);
+  }
+
+  [data-theme="dark"] .hero-full {
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgb(11 60 255 / 0.55), transparent 70%),
+      radial-gradient(30% 35% at 0% 40%, rgb(24 201 255 / 0.14), transparent 70%),
+      radial-gradient(30% 35% at 100% 45%, rgb(11 60 255 / 0.3), transparent 70%),
+      var(--color-band);
+  }
+
+  .hero-full::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle, rgb(11 60 255 / 0.16) 1px, transparent 1.5px) 0 0 / 22px 22px;
+    mask-image: linear-gradient(to bottom, black 55%, transparent 95%);
+  }
+
+  [data-theme="dark"] .hero-full::before {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.09) 1px, transparent 1.5px);
+  }
+
+  /* A patch of brand-blue dots that fades out at its edges (decoration
+     behind "How it works" and the FAQ). */
+  .dot-patch {
+    background: radial-gradient(circle, rgb(11 60 255 / 0.35) 1.5px, transparent 2px) 0 0 / 18px 18px;
+    mask-image: radial-gradient(closest-side, black 30%, transparent);
+  }
+
+  [data-theme="dark"] .dot-patch {
+    background-image: radial-gradient(circle, rgb(24 201 255 / 0.3) 1.5px, transparent 2px);
+  }
+
+  /* The FAQ panel: pale blue with a little light from the top left.
+     Dark mode: a lifted navy-gray. */
+  .faq-panel {
+    background:
+      radial-gradient(50% 60% at 0% 0%, rgb(24 201 255 / 0.14), transparent 70%),
+      linear-gradient(160deg, #e4edff 0%, #d4e2ff 100%);
+  }
+
+  [data-theme="dark"] .faq-panel {
+    background:
+      radial-gradient(50% 60% at 0% 0%, rgb(24 201 255 / 0.1), transparent 70%),
+      linear-gradient(160deg, #0b1024 0%, #070a16 100%);
+  }
+
+  /* A full-width dark navy band ("What you get", the footer). The light
+     sits in the middle and the dots fade out toward both edges, so the top
+     and bottom are plain navy and Miguelle's wave dividers join without a
+     seam. Light and dark versions. */
+  .night-band {
+    background:
+      radial-gradient(50% 45% at 50% 35%, rgb(255 255 255 / 0.6), transparent 70%),
+      radial-gradient(30% 35% at 0% 60%, rgb(24 201 255 / 0.16), transparent 70%),
+      radial-gradient(30% 35% at 100% 55%, rgb(11 60 255 / 0.1), transparent 70%),
+      var(--color-band);
+  }
+
+  [data-theme="dark"] .night-band {
+    background:
+      radial-gradient(50% 45% at 50% 35%, rgb(11 60 255 / 0.35), transparent 70%),
+      radial-gradient(30% 35% at 0% 60%, rgb(24 201 255 / 0.12), transparent 70%),
+      radial-gradient(30% 35% at 100% 55%, rgb(11 60 255 / 0.25), transparent 70%),
+      var(--color-band);
+  }
+
+  .night-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle, rgb(11 60 255 / 0.14) 1px, transparent 1.5px) 0 0 / 22px 22px;
+    mask-image: linear-gradient(to bottom, transparent 2%, black 20%, black 80%, transparent 98%);
+  }
+
+  [data-theme="dark"] .night-band::before {
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.08) 1px, transparent 1.5px);
+  }
+
+  /* Studio Essential's frame on the Pricing page: pale brand blue in light
+     mode; in dark mode a deep navy-to-blue glow, so it isn't one black block
+     (Miguelle, 2026-12-14). */
+  .essential-frame {
+    background: linear-gradient(160deg, #eef3ff 0%, var(--color-band) 100%);
+  }
+
+  [data-theme="dark"] .essential-frame {
+    background:
+      radial-gradient(70% 60% at 0% 0%, rgb(24 201 255 / 0.18), transparent 70%),
+      radial-gradient(circle, rgb(255 255 255 / 0.06) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      linear-gradient(160deg, #142372 0%, #0a1240 60%, #070b1f 100%);
+  }
+
+  /* The Pricing hero (Miguelle, 2026-12-14, after a pricing page she liked):
+     brand blue, deeper at the top and a little lighter at the bottom where
+     the plan cards overlap it, with a cyan glow and faint dots. Same in both
+     themes. The lightest blue (#2d63ff) still passes 4.8:1 behind white text. */
+  .pricing-hero {
+    background:
+      radial-gradient(45% 55% at 50% 0%, rgb(24 201 255 / 0.3), transparent 70%),
+      radial-gradient(circle, rgb(255 255 255 / 0.09) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      linear-gradient(180deg, #0a2fd0 0%, #0b3cff 50%, #2d63ff 100%);
+  }
+
+  /* The solid brand-blue panel (homepage templates section), with a soft
+     lighter blue in one corner so it isn't flat. Same in both themes. */
+  .blue-panel {
+    background:
+      radial-gradient(50% 70% at 100% 0%, rgb(24 201 255 / 0.35), transparent 70%),
+      radial-gradient(circle, rgb(255 255 255 / 0.08) 1px, transparent 1.5px) 0 0 / 22px 22px,
+      #0b3cff;
+  }
+
   /* The flowing line art behind a section, from migsflow.com's services
      section (images/vectors/vectors.svg, copied to public/images/decor/). */
   .flow-lines-bg {
@@ -400,7 +585,7 @@ html[data-theme-wipe]::view-transition-new(root) {
   }
 
   [data-theme="dark"] .tint-card {
-    background: linear-gradient(160deg, #2a2f3b 0%, #22252d 100%);
+    background: linear-gradient(160deg, #10131c 0%, #0b0d13 100%);
     box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.55);
   }
 

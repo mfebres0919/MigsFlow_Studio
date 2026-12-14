@@ -8,7 +8,7 @@ import PageHero from "@/components/marketing/PageHero";
 // changes (payments in Phase 4, publishing and contact forms in Phase 5),
 // update this page and LAST_UPDATED in the same change.
 
-const LAST_UPDATED = "November 29, 2026";
+const LAST_UPDATED = "December 14, 2026";
 const CONTACT_EMAIL = "miguelle@migsflow.com";
 
 export const metadata: Metadata = {
@@ -121,6 +121,11 @@ export default function PrivacyPage() {
               </li>
             </ul>
             <p>
+              <strong>Messages you send us.</strong> If you use the form on our{" "}
+              <Link href="/contact">Contact page</Link>: your name, your email address, the topic you pick and your
+              message. You don&apos;t need an account to send one.
+            </p>
+            <p>
               <strong>Technical information.</strong> Like most websites, our host automatically records basic information
               when you visit, such as your IP address, browser type and the pages you request, to keep Studio running and
               secure.
@@ -163,7 +168,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Brevo</strong>: sends Studio&apos;s emails (your sign-in codes and security alerts), so it receives
-                your email address and the contents of those emails.
+                your email address and the contents of those emails. It also delivers the messages you send through our
+                Contact page to our inbox.
               </li>
               <li>
                 <strong>Cloudflare Turnstile</strong>: the quick security check on Log in and Create account that keeps out
@@ -204,7 +210,8 @@ export default function PrivacyPage() {
             <p>
               We keep your account, websites and photos for as long as you have an account. If you ask us to delete your
               account, we delete it along with your websites, photos and device list. Sign-in records and technical logs are
-              kept for a limited time by our providers under their own policies. If you&apos;d like something deleted sooner,
+              kept for a limited time by our providers under their own policies. Messages from the Contact page stay in our
+              email for as long as we need them to help you. If you&apos;d like something deleted sooner,
               just ask.
             </p>
           </Section>
