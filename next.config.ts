@@ -13,6 +13,8 @@ import type { NextConfig } from "next";
 //     pictures come from Studio's own /media/<id>, so they're 'self'.)
 //   - Cloudflare's challenges.cloudflare.com: the Turnstile bot check on
 //     Log in and Create account (its script and its small frame).
+//   - Stripe's checkout.stripe.com, as a form's destination only: buying a
+//     template sends the customer to Stripe's own payment page.
 //
 // Two looser settings, on purpose:
 //   - 'unsafe-inline' scripts: Next.js puts small scripts in the page. The
@@ -41,7 +43,9 @@ const contentSecurityPolicy = [
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  // Forms post only to Studio, except "Continue to secure payment", which
+  // goes on to Stripe's checkout page (Phase 4).
+  "form-action 'self' https://checkout.stripe.com",
   // On Netlify (always https), anything asked for over http is fetched over
   // https. Not on a computer, where the site itself runs on plain http.
   // (Netlify sets CONTEXT while it builds the site.)

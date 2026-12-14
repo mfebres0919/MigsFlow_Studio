@@ -26,8 +26,8 @@ export default function QuickActions() {
             href={href}
             className="group flex gap-3 rounded-2xl border border-line bg-raised/40 p-4 transition-colors hover:border-accent hover:bg-accent hover:text-white sm:flex-col"
           >
-            {/* Blue icon tile; it flips to cyan when the tile turns blue. */}
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors group-hover:bg-pop group-hover:text-pop-ink">
+            {/* Blue icon tile; it flips to white when the tile turns blue. */}
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors group-hover:bg-white group-hover:text-accent">
               <Icon aria-hidden="true" className="size-5" />
             </span>
             <span>

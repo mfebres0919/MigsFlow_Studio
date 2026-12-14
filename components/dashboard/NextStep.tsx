@@ -21,12 +21,16 @@ export default function NextStep({ websites }: { websites: Website[] }) {
     icon = Rocket;
     title = `${waiting.name} has changes that are not live yet`;
     text = "Visitors still see the last version you published. Publish when you are happy with your edits.";
-    action = <Button href="/dashboard/publishing">Review and publish</Button>;
+    action = <Button href="/dashboard/publishing" variant="light">
+        Review and publish
+      </Button>;
   } else if (draft) {
     icon = PenLine;
     title = `${draft.name} is still a draft`;
     text = "Nobody can see it yet. Finish your edits, then publish it.";
-    action = <Button href={editHref(draft)}>Continue editing</Button>;
+    action = <Button href={editHref(draft)} variant="light">
+        Continue editing
+      </Button>;
   }
 
   const Icon = icon;

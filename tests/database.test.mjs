@@ -197,6 +197,27 @@ check(r.rows?.length === 1, "B can mark B's tour as done");
 r = await as(B, {}, `update public.profiles set tour_done_at = now() where id = $1 returning id`, [A]);
 check(!r.error && r.rows.length === 0, "B can't touch A's tour mark");
 
+// Payments (0005). A has an authenticator app by now, so A reads at aal2.
+// Only the server's secret key can turn a payment into a website.
+const fulfill = `select public.fulfill_purchase($1, 'cleaning-slate', 'Slate', 'cs_test_abc123', 45000, '{"site":{}}'::jsonb, '#123456') as site`;
+r = await as(A, {}, fulfill, [A]);
+check(Boolean(r.error), "A can't call fulfill_purchase (only the server)");
+r = await as(null, {}, fulfill, [A]);
+check(Boolean(r.error), "a signed-out visitor can't call fulfill_purchase");
+await db.exec("set role service_role");
+const first = (await db.query(fulfill, [A])).rows[0].site;
+const again = (await db.query(fulfill, [A])).rows[0].site;
+await db.exec("reset role");
+check(Boolean(first) && first === again, "the same payment twice makes one website, not two");
+r = await as(A, { aal: "aal2" }, `select template_id, amount_cents from public.purchases where website_id = $1`, [first]);
+check(r.rows?.length === 1 && r.rows[0].amount_cents === 45000, "A sees A's purchase");
+r = await as(B, {}, `select id from public.purchases where website_id = $1`, [first]);
+check(!r.error && r.rows.length === 0, "B can't see A's purchase");
+r = await as(A, { aal: "aal2" }, `select id from public.websites where id = $1`, [first]);
+check(r.rows?.length === 1, "A can open the website A bought");
+r = await as(A, { aal: "aal2" }, `select kind from public.activity where website_id = $1`, [first]);
+check(r.rows?.some((row) => row.kind === "purchased"), "the purchase shows in A's activity");
+
 assert.deepEqual(failures, [], "these database promises were broken");
 await db.close();
 });

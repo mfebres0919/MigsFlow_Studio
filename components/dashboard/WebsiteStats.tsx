@@ -51,7 +51,7 @@ export default function WebsiteStats({ websites }: { websites: Website[] }) {
                 <span
                   className={
                     featured
-                      ? "grid size-9 shrink-0 place-items-center rounded-xl bg-pop text-pop-ink"
+                      ? "grid size-9 shrink-0 place-items-center rounded-xl bg-white/15 text-white"
                       : "grid size-9 shrink-0 place-items-center rounded-xl bg-accent text-white"
                   }
                 >

@@ -37,7 +37,8 @@ export default function OverviewContent() {
       <EmptyState
         icon={PanelsTopLeft}
         title="You have no websites yet"
-        description="When you buy a template it appears here, ready to edit. The template marketplace is coming in a later phase."
+        description="When you buy a template it appears here, ready to edit."
+        action={<Button href="/templates">Browse templates</Button>}
       />
     );
   }

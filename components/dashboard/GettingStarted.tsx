@@ -138,7 +138,7 @@ export default function GettingStarted({ websites }: { websites: Website[] }) {
             <li
               key={step.title}
               className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border px-4 py-3 ${
-                isNext ? "border-accent/40 bg-accent/5 dark:border-pop/40 dark:bg-pop/5" : "border-line"
+                isNext ? "border-accent/40 bg-accent/5 dark:bg-accent/10" : "border-line"
               }`}
             >
               <span
@@ -169,7 +169,7 @@ export default function GettingStarted({ websites }: { websites: Website[] }) {
                   href={step.href}
                   className={`group inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
                     isNext
-                      ? "bg-pop text-pop-ink shadow-[0_10px_28px_-12px_rgb(24_201_255/0.7)]"
+                      ? "bg-accent text-white shadow-[0_10px_28px_-12px_rgb(11_60_255/0.7)] hover:bg-accent-hover"
                       : "text-signal hover:bg-raised"
                   }`}
                 >

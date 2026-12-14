@@ -21,7 +21,7 @@ Project guide and change log for **MigsFlow Studio — Self-Service Website Plat
 
 ### Where things stand (2026-11-28) — read this first
 **Latest (2026-12-14), read first:**
-- **Dashboard redesign built 2026-12-14 (Overview, then the other pages; not committed):** see change log. Next: Miguelle checks it signed in.
+- **Dashboard redesign pushed 2026-12-14 (`baea177`).** **Phase 4.1 (Stripe, test mode) pushed 2026-12-14:** test purchase worked locally; `STRIPE_SECRET_KEY` (test) and `SUPABASE_SECRET_KEY` are in Netlify, **Production only** (Miguelle's choice: deploy previews run unreviewed code, so they get no secrets; Buy shows an error on preview links). At launch: replace the Production `STRIPE_SECRET_KEY` with `sk_live_…`. Next: Stripe webhook.
 - **Redesign pushed 2026-12-14 (`0f2158e`):** homepage, Pricing, Contact, Templates hero and cards. Still old look: the template detail pages, the industry pages (hidden for now), privacy, log in / sign up. **Two-account test passed 2026-12-14.** **Next (Miguelle):** set `CONTACT_TO` on Netlify if wanted and send a real message through /contact; then Phase 4 (payments).
 - **Next: a redesign of Studio's own pages.** Miguelle isn't happy with the UX and will describe what they want. Do this **before any other phase** (Phase 4 payments waits). Ask about anything unclear; don't start redesigning before their description.
 - **Redesign (Miguelle builds it section by section with Claude; first pass of the homepage built 2026-12-14, see change log):**
@@ -221,6 +221,22 @@ Folders now: `app/` (root layout, `globals.css`, `robots.ts`, `not-found.tsx`, `
 ## 5. Change log
 
 Newest first.
+
+### 2026-12-14: test purchase worked; thank-you page, blue buttons, Browse templates (not committed)
+- **Miguelle ran 0005, added `SUPABASE_SECRET_KEY` to `.env.local` and made a test purchase: it worked.**
+- **No more cyan with black text in the dashboard** (Miguelle: doesn't like that light blue "at all"): `Button` primary is now brand blue `bg-accent` with white text (6.8:1); new `light` variant (white) for buttons on a blue panel (`NextStep`, thank-you page). Also blue: the current page in the sidebar, the checklist's next-step button, "Choose photos", "Continue to secure payment"; icon chips on blue panels are `bg-white/15`; the settings initials tile is white with blue letters; Quick action icons turn white on hover. The **public pages' cyan buttons and cyan word highlights are unchanged** (not asked).
+- **Thank-you page redesigned** (`components/dashboard/ThankYou.tsx`): blue banner ("Payment received", "Thank you! <template> is yours", Start editing / My websites, the template's picture tilted on wide screens), "What's next" (edit, publish, domain, each with a button) and "Your receipt" (template, plan, receipt number, date, amount, test-payment label). `completeCheckout` now also returns template id, amount, receipt number and date.
+- **"Browse templates"** button on My websites (header), and on the empty states of My websites and Overview (their text no longer says the marketplace is "coming in a later phase").
+- Checked: tsc, eslint, npm test, screenshots of the thank-you page (1280 light, 390) and the blue buttons through a temporary page (deleted).
+
+### 2026-12-14: Phase 4.1, buying a template with Stripe, test mode (not committed)
+- Dashboard redesign pushed first (`baea177`). Miguelle chose Stripe's **prebuilt (hosted) Checkout** and **test keys**. Prices for testing (Miguelle): **every template $450** (`priceCents: 45000`), **hosting $50/month** (`hostingMonthlyCents = 5000`, was $25). Miguelle is thinking about a monthly price instead of the flat $450, "later".
+- Package `stripe` 23.3.0 added (Miguelle approved). Secrets, server only: `STRIPE_SECRET_KEY` (in Miguelle's `.env.local`, checked: test mode) and **`SUPABASE_SECRET_KEY` (not set yet)**; both in `.env.example`. Neither is in Netlify yet, so **don't push until they are**.
+- Flow: template page "Buy this template" → `/dashboard/buy/<id>` (order summary, Test mode card with the 4242 card; signed-out visitors log in first via proxy.ts) → `startCheckout` server action (`app/(dashboard)/dashboard/buy/[id]/actions.ts`; price from Studio's list, never the form; `client_reference_id` = the account) → Stripe's checkout page → `/dashboard/buy/complete?session_id=…`, which asks Stripe itself (`lib/server/purchases.ts` `completeCheckout`: same account, `kind=template`, complete and paid) and calls `fulfill_purchase` with the secret key (`lib/server/supabase-admin.ts`). Cancel returns to the order page with "Nothing was charged".
+- `supabase/migrations/0005_payments.sql` (**Miguelle must run it in Supabase**): `purchases.stripe_session_id` (unique) and `fulfill_purchase()` (service_role only): makes the website from the template's starter content, records the purchase (`MF-` + end of the checkout id), adds "You bought…" to activity; the same payment twice returns the same website. Database test: 7 more promises.
+- CSP `form-action` now allows `https://checkout.stripe.com`. Billing label: "Test mode: test payments only". Template page's "Buying is not built yet" label removed.
+- Checked: tsc, eslint, `npm test` (20 pass), `npm run build`. **Not checked:** a real test purchase (needs the migration and `SUPABASE_SECRET_KEY`, and a signed-in browser).
+- Next: Stripe's payment notifications (webhook), so a customer who closes the tab before returning still gets the template; then Studio Plus ($450 + $50/month subscription); then Stripe Tax; privacy page still says buying isn't available.
 
 ### 2026-12-14: Account settings page redesigned (not committed)
 - Miguelle: "just a bunch of text in cards but it doesnt look nice". `SettingsContent.tsx` now has: a **blue profile banner** (initials tile, name, business, email, chips for "Admin account" when it is and the number of signed-in devices, all real data); the cards in two labeled groups, **"Your details"** (Personal, Business) and **"Security"** (Signing in, Two-step, Devices); **Signing in** shows the two ways in as small tiles (Email code with the address, Google), the sign-out buttons, and the dashboard tour as its own row.

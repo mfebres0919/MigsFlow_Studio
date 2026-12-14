@@ -130,7 +130,7 @@ export default function MediaContent() {
         />
         <label
           htmlFor={uploadId}
-          className="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-pop px-6 font-semibold text-pop-ink shadow-[0_10px_28px_-12px_rgb(24_201_255/0.7)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal peer-disabled:cursor-not-allowed peer-disabled:opacity-50 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+          className="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-accent px-6 font-semibold text-white shadow-[0_10px_28px_-12px_rgb(11_60_255/0.7)] hover:bg-accent-hover peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal peer-disabled:cursor-not-allowed peer-disabled:opacity-50 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
         >
           {busy ? "Working" : "Choose photos from this device"}
         </label>

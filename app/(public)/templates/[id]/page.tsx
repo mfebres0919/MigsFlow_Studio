@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { Check, ChevronLeft, Eye } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
-import DemoLabel from "@/components/ui/DemoLabel";
 import { getTemplate, getTemplates } from "@/lib/data/templates";
 import { formatMoney } from "@/lib/format";
 import { getIndustry } from "@/lib/industries";
@@ -142,13 +141,13 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[id
               <Eye aria-hidden="true" className="size-5" />
               Live preview
             </Button>
-            <Button disabled>Buy this template</Button>
+            {/* Opens the order summary; signed-out visitors log in first (Phase 4, 2026-12-14). */}
+            <Button href={`/dashboard/buy/${template.id}`} variant="secondary">
+              Buy this template
+            </Button>
             <Button href="/signup" variant="secondary">
               Create an account to try it
             </Button>
-          </div>
-          <div className="mt-4">
-            <DemoLabel>Buying is not built yet</DemoLabel>
           </div>
         </div>
       </div>

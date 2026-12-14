@@ -162,7 +162,7 @@ function ProfileBanner({ customer, deviceCount }: { customer: Customer; deviceCo
       <div className="relative flex flex-wrap items-center gap-5">
         <span
           aria-hidden="true"
-          className="grid size-16 shrink-0 -rotate-3 place-items-center rounded-2xl bg-pop font-display text-xl font-extrabold text-pop-ink shadow-[0_12px_30px_-10px_rgb(24_201_255/0.8)] sm:size-20 sm:text-2xl"
+          className="grid size-16 shrink-0 -rotate-3 place-items-center rounded-2xl bg-white font-display text-xl font-extrabold text-accent shadow-[0_12px_30px_-10px_rgb(0_0_0/0.4)] sm:size-20 sm:text-2xl"
         >
           {initials(name) || "?"}
         </span>

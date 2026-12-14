@@ -34,7 +34,7 @@ export default function NavList({ pathname, items = navItems }: NavListProps) {
               // Redesign (2026-12-14): pills; the page you're on is the site's cyan pill.
               className={`relative flex min-h-11 items-center gap-3 rounded-full px-4 font-medium transition-colors ${
                 current
-                  ? "bg-pop font-semibold text-pop-ink shadow-[0_10px_28px_-14px_rgb(24_201_255/0.8)]"
+                  ? "bg-accent font-semibold text-white shadow-[0_10px_28px_-14px_rgb(11_60_255/0.8)]"
                   : "text-fg-muted hover:bg-raised hover:text-fg"
               }`}
             >

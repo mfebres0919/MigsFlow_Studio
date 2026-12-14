@@ -4,7 +4,7 @@ import Link from "next/link";
 // the classes stay in here, so every button looks and behaves the same.
 // In the plain CSS version this was a .btn class with .btn--primary modifiers.
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "light";
 type Size = "md" | "sm";
 
 // The props (inputs) this component accepts. The "?" marks one as optional.
@@ -19,15 +19,16 @@ type ButtonProps = {
 
 // Tailwind finds classes by reading files as text, so each class is written
 // out in full here. Building names in pieces (`bg-${color}`) would not work.
-// Redesign (Miguelle, 2026-12-14): full pills, and the main button is the
-// site's cyan (navy text on it is 10:1), like "Browse templates" and
-// "Get started" on the public pages.
+// Redesign (Miguelle, 2026-12-14): full pills. The main button is the brand
+// blue with white text (6.8:1); Miguelle didn't like the cyan with black
+// text. "light" is a white button for use ON a blue panel.
 const variants: Record<Variant, string> = {
   primary:
-    "bg-pop font-semibold text-pop-ink shadow-[0_10px_28px_-12px_rgb(24_201_255/0.7)] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
+    "bg-accent font-semibold text-white shadow-[0_10px_28px_-12px_rgb(11_60_255/0.7)] hover:-translate-y-0.5 hover:bg-accent-hover motion-reduce:hover:translate-y-0",
   secondary: "border border-line-strong font-semibold text-fg hover:border-accent hover:bg-raised",
   ghost: "font-medium text-fg-muted hover:bg-raised hover:text-fg",
   danger: "border border-danger font-semibold text-danger hover:bg-danger hover:text-ink",
+  light: "bg-white font-semibold text-[#0b1020] shadow-[0_10px_28px_-12px_rgb(0_0_0/0.4)] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
 };
 
 const sizes: Record<Size, string> = {

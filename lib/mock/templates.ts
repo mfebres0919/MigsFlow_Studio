@@ -5,12 +5,13 @@ import type { Template } from "@/lib/types";
 // list comes from the database and Stripe.
 //
 // Prices are whole cents (45000 = $450.00). Templates start at $450
-// (Miguelle, 2026-11-27; it was $300–$500 before). The exact price of each
-// one is Claude's pick, $450 or $500. The five basic templates added
+// (Miguelle, 2026-11-27; it was $300–$500 before). Since 2026-12-14 every
+// template is $450 while Stripe payments are tested (Miguelle: "We can just
+// do $450"); a monthly plan instead of the flat price is being considered. The five basic templates added
 // 2026-11-23 are Claude's placeholders (Miguelle: "make them as basic as possible").
 
-/** Optional hosting through MigsFlow, per month (Miguelle, 2026-11-22: $25/mo). */
-export const hostingMonthlyCents = 2500;
+/** Optional hosting through MigsFlow, per month (Miguelle: $25/mo on 2026-11-22, $50/mo from 2026-12-14). */
+export const hostingMonthlyCents = 5000;
 
 export const templates: Template[] = [
   {
@@ -28,7 +29,7 @@ export const templates: Template[] = [
       "Quote request form",
       "Twelve font pairs to choose from",
     ],
-    priceCents: 50000,
+    priceCents: 45000,
   },
   {
     id: "cleaning-slate",
@@ -58,7 +59,7 @@ export const templates: Template[] = [
     description:
       "A bold but simple one-page site for moving and hauling companies: a full-width photo with your main message, your services, an about section and a contact form.",
     features: ["One page: top section, services, About and Contact", "Contact form and tap-to-call phone number", "Your brand color and twelve font pairs", "Looks right on phones"],
-    priceCents: 50000,
+    priceCents: 45000,
   },
   {
     id: "nonprofit-door",
@@ -78,6 +79,6 @@ export const templates: Template[] = [
     description:
       "A one-page site for nonprofits: a full-width photo with your mission, your programs, why your work matters, and a way to get in touch.",
     features: ["One page: top section, programs, About and Contact", "Contact form and tap-to-call phone number", "Your brand color and twelve font pairs", "Looks right on phones"],
-    priceCents: 50000,
+    priceCents: 45000,
   },
 ];

@@ -40,7 +40,7 @@ export default function SidebarContent() {
           Studio contact page, with the promised reply time. */}
       <div className="blue-panel relative overflow-hidden rounded-3xl p-4 text-white">
         <span aria-hidden="true" className="absolute -top-6 -right-6 size-20 rounded-full border-8 border-white/10" />
-        <span className="grid size-9 place-items-center rounded-xl bg-pop text-pop-ink">
+        <span className="grid size-9 place-items-center rounded-xl bg-white/15 text-white">
           <LifeBuoy aria-hidden="true" className="size-5" />
         </span>
         <p className="mt-3 font-display font-extrabold tracking-tight">Need a hand?</p>

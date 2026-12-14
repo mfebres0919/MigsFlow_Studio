@@ -1,6 +1,7 @@
 "use client"; // loads data stored in the browser, so it runs in the browser
 
 import { PanelsTopLeft } from "lucide-react";
+import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
 import ErrorState from "@/components/ui/ErrorState";
 import LoadingState from "@/components/ui/LoadingState";
@@ -31,7 +32,8 @@ export default function WebsitesContent() {
       <EmptyState
         icon={PanelsTopLeft}
         title="You have no websites yet"
-        description="When you buy a template it appears here, ready to edit. The template marketplace is coming in a later phase."
+        description="When you buy a template it appears here, ready to edit."
+        action={<Button href="/templates">Browse templates</Button>}
       />
     );
   }
