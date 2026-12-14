@@ -169,90 +169,142 @@ export type FontPair = {
 };
 
 // The ids are saved inside customers' websites, so never rename one.
+// heading and body are "getters": the font is only looked up when a page
+// is drawn. Stripe's webhook (app/api/stripe/webhook) loads the templates to
+// copy their starting text, and Next.js's fonts don't exist outside a page,
+// so reading them as the file loads broke the build (2026-12-14).
 export const fontPairs: FontPair[] = [
   {
     id: "friendly",
     label: "Friendly",
     description: "Rounded and approachable (Nunito)",
-    heading: nunito.style.fontFamily,
-    body: nunito.style.fontFamily,
+    get heading() {
+      return nunito.style.fontFamily;
+    },
+    get body() {
+      return nunito.style.fontFamily;
+    },
   },
   {
     id: "modern",
     label: "Modern",
     description: "Crisp and geometric (Manrope)",
-    heading: manrope.style.fontFamily,
-    body: manrope.style.fontFamily,
+    get heading() {
+      return manrope.style.fontFamily;
+    },
+    get body() {
+      return manrope.style.fontFamily;
+    },
   },
   {
     id: "classic",
     label: "Classic",
     description: "Elegant headings, easy-reading text (Lora with Source Sans)",
-    heading: lora.style.fontFamily,
-    body: sourceSans.style.fontFamily,
+    get heading() {
+      return lora.style.fontFamily;
+    },
+    get body() {
+      return sourceSans.style.fontFamily;
+    },
   },
   {
     id: "clean",
     label: "Clean",
     description: "Neutral and very readable (Inter)",
-    heading: inter.style.fontFamily,
-    body: inter.style.fontFamily,
+    get heading() {
+      return inter.style.fontFamily;
+    },
+    get body() {
+      return inter.style.fontFamily;
+    },
   },
   {
     id: "confident",
     label: "Confident",
     description: "Strong headings, plain text (Montserrat with Open Sans)",
-    heading: montserrat.style.fontFamily,
-    body: openSans.style.fontFamily,
+    get heading() {
+      return montserrat.style.fontFamily;
+    },
+    get body() {
+      return openSans.style.fontFamily;
+    },
   },
   {
     id: "elegant",
     label: "Elegant",
     description: "Refined, high-contrast headings (Playfair Display with Lato)",
-    heading: playfair.style.fontFamily,
-    body: lato.style.fontFamily,
+    get heading() {
+      return playfair.style.fontFamily;
+    },
+    get body() {
+      return lato.style.fontFamily;
+    },
   },
   {
     id: "warm",
     label: "Warm",
     description: "Sturdy, friendly serif headings (Bitter with Source Sans)",
-    heading: bitter.style.fontFamily,
-    body: sourceSans.style.fontFamily,
+    get heading() {
+      return bitter.style.fontFamily;
+    },
+    get body() {
+      return sourceSans.style.fontFamily;
+    },
   },
   {
     id: "geometric",
     label: "Geometric",
     description: "Round and even (Poppins)",
-    heading: poppins.style.fontFamily,
-    body: poppins.style.fontFamily,
+    get heading() {
+      return poppins.style.fontFamily;
+    },
+    get body() {
+      return poppins.style.fontFamily;
+    },
   },
   {
     id: "editorial",
     label: "Editorial",
     description: "Bookish headings, relaxed text (Libre Baskerville with Karla)",
-    heading: baskerville.style.fontFamily,
-    body: karla.style.fontFamily,
+    get heading() {
+      return baskerville.style.fontFamily;
+    },
+    get body() {
+      return karla.style.fontFamily;
+    },
   },
   {
     id: "sturdy",
     label: "Sturdy",
     description: "Soft corners, solid feel (Rubik)",
-    heading: rubik.style.fontFamily,
-    body: rubik.style.fontFamily,
+    get heading() {
+      return rubik.style.fontFamily;
+    },
+    get body() {
+      return rubik.style.fontFamily;
+    },
   },
   {
     id: "fresh",
     label: "Fresh",
     description: "Light and contemporary (Plus Jakarta Sans)",
-    heading: jakarta.style.fontFamily,
-    body: jakarta.style.fontFamily,
+    get heading() {
+      return jakarta.style.fontFamily;
+    },
+    get body() {
+      return jakarta.style.fontFamily;
+    },
   },
   {
     id: "trusted",
     label: "Trusted",
     description: "Dependable slab headings (Roboto Slab with Roboto)",
-    heading: robotoSlab.style.fontFamily,
-    body: roboto.style.fontFamily,
+    get heading() {
+      return robotoSlab.style.fontFamily;
+    },
+    get body() {
+      return roboto.style.fontFamily;
+    },
   },
 ];
 

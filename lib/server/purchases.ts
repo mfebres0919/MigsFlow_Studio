@@ -49,10 +49,31 @@ export async function completeCheckout(sessionId: string, customerId: string): P
   if (session.client_reference_id !== customerId || session.metadata?.kind !== "template") return { status: "not-found" };
   if (session.status !== "complete" || session.payment_status !== "paid") return { status: "unpaid" };
 
+  const { websiteId, template } = await fulfillSession(session);
+  return {
+    status: "paid",
+    websiteId,
+    templateId: template.id,
+    templateName: template.name,
+    amountCents: session.amount_total ?? template.priceCents,
+    receiptNumber: `MF-${session.id.slice(-12).toUpperCase()}`,
+    paidAt: new Date(session.created * 1000).toISOString(),
+  };
+}
+
+/**
+ * Hands over a PAID template checkout: makes the website, records the
+ * purchase and the activity line. Used by the thank-you page (after its own
+ * checks) and by Stripe's notification (app/api/stripe/webhook/route.ts).
+ * Safe to call any number of times: one payment, one website.
+ */
+export async function fulfillSession(session: Stripe.Checkout.Session) {
+  const customerId = session.client_reference_id;
+  if (!customerId) throw new UnusableCheckout(`Checkout ${session.id} has no Studio account on it.`);
   const templateId = session.metadata?.template_id ?? "";
   const template = await getTemplate(templateId);
   const definition = getTemplateDefinition(templateId);
-  if (!template || !definition) throw new Error(`Paid checkout ${session.id} names an unknown template "${templateId}".`);
+  if (!template || !definition) throw new UnusableCheckout(`Paid checkout ${session.id} names an unknown template "${templateId}".`);
 
   const content = structuredClone(definition.starterContent);
   const brand = (content.site as { brand?: { color?: unknown } }).brand;
@@ -66,14 +87,12 @@ export async function completeCheckout(sessionId: string, customerId: string): P
     p_color: typeof brand?.color === "string" ? brand.color : "#0b3cff",
   });
   if (error || typeof data !== "string") throw new Error(`Saving the purchase for ${session.id} failed: ${error?.message ?? "no website"}`);
-
-  return {
-    status: "paid",
-    websiteId: data,
-    templateId: template.id,
-    templateName: template.name,
-    amountCents: session.amount_total ?? template.priceCents,
-    receiptNumber: `MF-${session.id.slice(-12).toUpperCase()}`,
-    paidAt: new Date(session.created * 1000).toISOString(),
-  };
+  return { websiteId: data, template };
 }
+
+/**
+ * A paid checkout that can never be handed over automatically (no account on
+ * it, or a template that no longer exists). The webhook logs these instead
+ * of asking Stripe to retry, because retrying won't fix them.
+ */
+export class UnusableCheckout extends Error {}

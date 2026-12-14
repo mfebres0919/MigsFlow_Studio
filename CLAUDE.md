@@ -222,6 +222,14 @@ Folders now: `app/` (root layout, `globals.css`, `robots.ts`, `not-found.tsx`, `
 
 Newest first.
 
+### 2026-12-14: Phase 4.2, Stripe webhook (pushed)
+- Miguelle's live test purchase worked after `a55c902`.
+- `app/api/stripe/webhook/route.ts`: Stripe calls it when a checkout is paid, so a customer who closes the tab still gets the template. Checks Stripe's signature with **`STRIPE_WEBHOOK_SECRET`** (`whsec_…`, new secret, server only; in `.env.example`) before reading anything; handles `checkout.session.completed` and `checkout.session.async_payment_succeeded` for paid `kind=template` checkouts; ignores everything else (200). Answers 500 on our own failures so Stripe retries (up to 3 days); a checkout that can never be handed over (no account, unknown template, `UnusableCheckout`) is logged and answered 200.
+- `lib/server/purchases.ts`: new `fulfillSession(session)` shared by the thank-you page and the webhook (one payment, one website, whichever comes first).
+- `templates/fonts.ts`: the font pairs' `heading`/`body` are now getters. The webhook loads the templates for their starter text, and next/font objects don't exist in a route handler, so reading `.style` when the file loaded broke the build ("Cannot read properties of undefined (reading 'style')").
+- Checked: tsc, eslint, npm test, `npm run build`; the built site on port 3100 with a throwaway secret: no signature → 400, wrong secret → 400, other events → 200 ignored, unpaid / not a template → 200 nothing done, paid with no account → 200 logged; template preview fonts unchanged. **Not checked:** a real Stripe delivery (needs Miguelle's endpoint and secret).
+- **Done by Miguelle:** Stripe sandbox destination "Studio template purchases" → `https://migsflow.studio/api/stripe/webhook` (the two events), `STRIPE_WEBHOOK_SECRET` in Netlify (Production only). "Payment failed" event not needed for cards; Studio Plus will need `invoice.payment_failed`. At launch, the live-mode destination has a different secret. **To check:** a live test purchase shows `checkout.session.completed` → 200 OK under the destination's Event deliveries.
+
 ### 2026-12-14: test purchase worked; thank-you page, blue buttons, Browse templates (not committed)
 - **Miguelle ran 0005, added `SUPABASE_SECRET_KEY` to `.env.local` and made a test purchase: it worked.**
 - **No more cyan with black text in the dashboard** (Miguelle: doesn't like that light blue "at all"): `Button` primary is now brand blue `bg-accent` with white text (6.8:1); new `light` variant (white) for buttons on a blue panel (`NextStep`, thank-you page). Also blue: the current page in the sidebar, the checklist's next-step button, "Choose photos", "Continue to secure payment"; icon chips on blue panels are `bg-white/15`; the settings initials tile is white with blue letters; Quick action icons turn white on hover. The **public pages' cyan buttons and cyan word highlights are unchanged** (not asked).
