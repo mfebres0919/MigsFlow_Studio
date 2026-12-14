@@ -20,6 +20,11 @@ Project guide and change log for **MigsFlow Studio — Self-Service Website Plat
 ## 2. Current state
 
 ### Where things stand (2026-11-28) — read this first
+**Latest (2026-12-14), read first:**
+- **Next: a redesign of Studio's own pages.** Miguelle isn't happy with the UX and will describe what they want. Do this **before any other phase** (Phase 4 payments waits). Ask about anything unclear; don't start redesigning before their description.
+- **A developer collaborator now has access to the repo.** `documentation/developer-guide.md` maps every folder as frontend / backend / the `lib/data/` doorway. Keep it current when folders or server code change.
+- Slow `npm run dev` that day was the Mac, not the project (change log, Section 5). Details of the rest of the work: the bullets below.
+
 **Stopping point: Milestone 3.1 (accounts) is built and works for real (8-digit email code through Brevo, Google on Studio's own address), not committed. Turnstile (the bot check) is the last part of 3.1, once Miguelle has a Cloudflare Turnstile widget.**
 
 - **Design direction (Miguelle, 2026-11-23):** Studio's public pages should have "the same vibe and feeling" as Miguelle's main website (`../MigsFlow_Website`, live at migsflow.com): "professional, serious, but also tech, not overwhelming". Reuse the pieces already brought over: `site-backdrop`, `HeroRings`, `text-brand-gradient`, `bg-brand-gradient`, `DeviceShowcase`. **No looping decoration** (Miguelle, 2026-11-28, accessibility): no floating rings or bobbing elements. Exception (2026-11-29): the homepage hero stars twinkle gently and stop after about 4 seconds.
@@ -197,6 +202,7 @@ Decided by Miguelle on 2026-11-21. These apply to Studio only; the handbook itse
 | `CLAUDE.md` | This file: project guide and change log |
 | `handbook/CLAUDE.md` | Copy of the MigsFlow handbook v3.1 (Next.js + Tailwind). The master is `../MigsFlow Handbook/v3.0-nextjs-tailwind/CLAUDE.md`; when a rule changes, change both and add a row to the handbook's Section 23 |
 | `documentation/project-brief.md` | The scope, as written by Miguelle |
+| `documentation/developer-guide.md` | For developers joining the project: every folder sorted into frontend / backend, settings, tests, how to work together (2026-12-14) |
 | `documentation/project-checklist.md` | Launch checklist, from the v3.1 template (written for client projects; client-only items are N/A) |
 
 Planned once the app exists (Milestone 1 onward): `app/` (routes, in two groups plus the preview route), `components/` (`ui/`, `dashboard/`, `editor/`), `templates/` (one folder per template: schema, sample content, sections), `lib/` (`types.ts`, `data/`, `mock/`, `site.ts`).
@@ -210,6 +216,25 @@ Folders now: `app/` (root layout, `globals.css`, `robots.ts`, `not-found.tsx`, `
 ## 5. Change log
 
 Newest first.
+
+### 2026-12-14: developer guide (frontend/backend map); redesign is next
+- **Miguelle's request:** a developer collaborator has access to the repo; organize the project as frontend and backend so they can cross-check the work.
+- **No files moved.** Top-level `frontend/` and `backend/` folders aren't possible in Next.js (`app/`, `public/`, `proxy.ts` and the config must stay at the root) and were ruled out on 2026-11-22 (Section 4). Instead: new `documentation/developer-guide.md` (stack, why no frontend/backend folders, a diagram, tables sorting every folder into Frontend, Doorway and Backend with where each runs, settings and secrets, tests and CI, run commands, how to work together: branches and pull requests, numbered migrations, data only through `lib/data/`, secrets only server-side). `README.md` brought up to date (it still said "Phase 1 prototype" and "sample data in your browser") and points to the guide; `lib/server/README.md` no longer says "empty until Phase 3".
+- Noticed, not changed: `app/favicon 2.ico` is a tracked duplicate (a Finder copy; it differs from `favicon.ico`). Ask Miguelle before deleting.
+- **Next (Miguelle):** a redesign of Studio's own pages before any other phase; Miguelle will describe it.
+
+### 2026-12-14, after the restart: still slow, then fixed (no code change)
+- Miguelle asked whether something else was on port 3000 or a hidden terminal from another project was running. **No:** only Studio's own `next dev` was listening on 3000, and no other dev servers were running.
+- Right after the restart the Mac was swamped: load average about 450, about 80 processes waiting to run, the disk doing 5,000+ reads a second. Cause: **System Settings > Storage was open** (it scans the whole disk; `ApplicationsStorageExtension` at 90% CPU), on top of Spotlight and iCloud indexing after boot. Memory was fine (swap empty). The Studio server sat at under 1% CPU, waiting on the disk; the homepage timed out at 60 s.
+- After Miguelle quit System Settings: load fell to about 28, the homepage answered in 0.1 s, never-built pages (`/pricing`, `/templates`) in about 2 s, `/login` 0.2 s. Back to normal.
+- Miguelle asked whether this affects the launched site or means the Mac is too small: **no.** Netlify builds and serves the live site; `npm run dev` is a slow, build-on-demand mode; judge speed on the live site (PageSpeed) or `npm run build && npm start`. The project is about 1 GB on disk (122 GB free) and the dev server uses about 250 MB of 16 GB.
+- **If it's slow again:** check Activity Monitor (Memory and CPU) before touching the project; quit System Settings; restart every week or two. If the Mac is calm and it's still slow, delete `.next` (569 MB build cache; rebuilds itself).
+
+### 2026-12-14: `npm run dev` very slow; Miguelle restarting the Mac (no code change)
+- **What happened:** Miguelle asked how to open Studio in the terminal (`cd` into this folder, `npm run dev`, then http://localhost:3000; `cd ~/Documents/Documents*/New\ Web\ Design\ Folder/MigsFlow_Studio` gets past the curly apostrophe in "Miguelle’s"). Claude also started a dev server a few seconds after Miguelle had started one in their own terminal; Claude stopped its copy (two dev servers in one folder get in each other's way).
+- **The server took about 5 minutes to open port 3000, and the homepage still hadn't loaded after more than 3½ minutes.** Not a code problem. The Mac was out of memory: 16 GB RAM, 14.5 of 15 GB swap used, up 27 days, about 680 processes (Firefox with 39 tab processes, Chrome, Teams, Notion, Wispr Flow, the Claude app, VS Code, DisplayLink). The dev server was mostly pushed out to swap, so each file read in `node_modules` crawled. Ruled out: disk space (122 GB free), iCloud (sync is off for this folder), the project files.
+- **Fix:** Miguelle is restarting the Mac. **Next time:** run `npm run dev`; it should say "Ready" within seconds and the homepage should load. If it's slow again, check memory first (Activity Monitor → Memory, or `sysctl vm.swapusage`). Side note: VS Code runs from a temporary "AppTranslocation" location (opened from Downloads); moving it to Applications lets it update properly.
+- **Work status is unchanged** from Section 2: last commit `7afc39a` (2026-11-29); Miguelle was to redo the two-account test steps 4–5, then Phase 4 (payments).
 
 ### 2026-11-22: marketplace redesigned; theme switch moved to the header; stopping point
 - **Miguelle's feedback:** the marketplace's top section and navigation looked very plain; nothing in Studio should look basic; put the light/dark switch in the header as a sun and moon icon with a good color transition; show the price on the card on a green background. Then: taking a break, log the stopping point, commit and push.
