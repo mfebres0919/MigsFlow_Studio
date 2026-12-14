@@ -11,7 +11,7 @@ export default function PageHeader({ title, description, actions }: PageHeaderPr
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
-        <h1 className="font-display text-2xl font-semibold tracking-wide sm:text-3xl">{title}</h1>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{title}</h1>
         {description && <p className="mt-2 text-fg-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-3">{actions}</div>}

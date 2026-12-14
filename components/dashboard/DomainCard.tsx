@@ -126,7 +126,7 @@ export default function DomainCard({ website, onChange }: DomainCardProps) {
 
       {website.customDomain && website.domainStatus === "pending" && (
         <div className="mt-6 border-t border-line pt-6">
-          <h3 className="font-semibold">Connect {website.customDomain}</h3>
+          <h3 className="font-display font-extrabold tracking-tight">Connect {website.customDomain}</h3>
           <ol className="mt-2 grid list-decimal gap-1 pl-5 text-fg-muted">
             <li>Sign in where you bought your domain (for example GoDaddy or Namecheap) and open its DNS settings.</li>
             <li>Add the two records below. Leave every other record alone, especially the ones for email (MX and TXT).</li>

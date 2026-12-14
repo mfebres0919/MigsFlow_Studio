@@ -21,6 +21,8 @@ Project guide and change log for **MigsFlow Studio — Self-Service Website Plat
 
 ### Where things stand (2026-11-28) — read this first
 **Latest (2026-12-14), read first:**
+- **Dashboard redesign built 2026-12-14 (Overview, then the other pages; not committed):** see change log. Next: Miguelle checks it signed in.
+- **Redesign pushed 2026-12-14 (`0f2158e`):** homepage, Pricing, Contact, Templates hero and cards. Still old look: the template detail pages, the industry pages (hidden for now), privacy, log in / sign up. **Two-account test passed 2026-12-14.** **Next (Miguelle):** set `CONTACT_TO` on Netlify if wanted and send a real message through /contact; then Phase 4 (payments).
 - **Next: a redesign of Studio's own pages.** Miguelle isn't happy with the UX and will describe what they want. Do this **before any other phase** (Phase 4 payments waits). Ask about anything unclear; don't start redesigning before their description.
 - **Redesign (Miguelle builds it section by section with Claude; first pass of the homepage built 2026-12-14, see change log):**
   - *Goal:* "more personality"; Miguelle doesn't feel the current UX.
@@ -219,6 +221,36 @@ Folders now: `app/` (root layout, `globals.css`, `robots.ts`, `not-found.tsx`, `
 ## 5. Change log
 
 Newest first.
+
+### 2026-12-14: Account settings page redesigned (not committed)
+- Miguelle: "just a bunch of text in cards but it doesnt look nice". `SettingsContent.tsx` now has: a **blue profile banner** (initials tile, name, business, email, chips for "Admin account" when it is and the number of signed-in devices, all real data); the cards in two labeled groups, **"Your details"** (Personal, Business) and **"Security"** (Signing in, Two-step, Devices); **Signing in** shows the two ways in as small tiles (Email code with the address, Google), the sign-out buttons, and the dashboard tour as its own row.
+- `Card` has a new optional `icon` prop: a blue icon tile beside the title (used by all five settings cards; `SettingsForm` passes it through). Settings fields are taller and rounder, with a blue border on hover and focus; the read-only email is shaded. Device rows use soft icon tiles.
+- Checked: tsc and eslint clean; screenshots at 1280 (light and dark), 768 and 390 through a temporary sample-data page (deleted), no sideways scroll. **Not checked:** signed in for real (the preview had no session, so two-step showed its "couldn't load" message), axe.
+
+### 2026-12-14: dashboard redesign, the other pages (not committed)
+- Miguelle: "now do the other dashboard pages too". The shared Card, Button and PageHeader changes already reached every page; this pass restyles what's specific to each one:
+  - **My websites** (`WebsiteCard`, `WebsiteThumbnail`): rounder card with the brand shadow, the picture in a pale blue well (like the /templates cards), Orbitron name, facts in a soft panel.
+  - **Media library** (`MediaContent`): drop area with a blue icon tile, Orbitron line and a cyan "Choose photos" pill; photo cards have the shadow; Replace is a pill.
+  - **Billing / Publishing / Domains** (`DataTable`): rounder tables with a pale blue header row; Orbitron subheadings ("Publishing history", "Connect …").
+  - **Activity and Devices** lists: blue icon tiles instead of grey circles.
+  - **Shared states:** `EmptyState` (blue icon tile, Orbitron title), `ErrorState` (red icon tile), `LoadingState` (bordered placeholders), `ConfirmDialog` (rounder, Orbitron title).
+  - **Phone menu** (`MobileNav`): drawer has a rounded right edge; menu and close buttons are round.
+- Checked: tsc and eslint clean; screenshots of all these pieces at 1280 in light and dark through a temporary sample-data page (deleted), no sideways scroll. **Not checked:** the real signed-in pages, phone widths for these pages, the phone menu open, the two-step setup steps, axe.
+
+### 2026-12-14: dashboard redesign, first pass (not committed)
+- Miguelle agreed to restyle the dashboard's shared pieces to match the redesigned public pages, leaving the layout and the editor alone; three example dashboards as loose inspiration.
+- **Shared pieces** (so every dashboard page changes): `Button` is a full pill, primary = cyan `bg-pop` with navy text, secondary = outlined pill; `Card` has a soft blue shadow and an Orbitron extrabold title; `PageHeader` h1 is Orbitron extrabold; `NavList` current page is a cyan pill; `ThemeToggle` and Sign out are pills. Radius tokens: `--radius-control: 0.75rem`, `--radius-panel: 1.5rem`.
+- **Layout** (`app/(dashboard)/layout.tsx`): `.dash-canvas` background (pale blue with glows; black with a navy glow in dark mode), the sidebar is a floating rounded panel, content width `max-w-6xl`.
+- **Sidebar** (`SidebarContent.tsx`): "Need a hand?" blue card linking to /contact (24 to 48 business hours), account card on `bg-raised` with a blue initials circle.
+- **Overview:** `NextStep` is a brand-blue banner; new `components/dashboard/WebsiteStats.tsx` (Websites, Live, Drafts, Waiting to publish, all counted from the customer's real websites; the first card is blue); `QuickActions` tiles have blue icon tiles and turn blue on hover; `GettingStarted` has rounder rows and a cyan pill for the next step.
+- Checked: tsc and eslint clean; screenshots at 1440 (light and dark) and 390 through a temporary sample-data page (deleted). **Not checked:** the real signed-in dashboard, the other dashboard pages (My websites, Media, Domains, Publishing, Billing, Settings) with the new buttons and cards, the phone menu drawer, axe.
+
+### 2026-12-14: two-account test passed (no code change)
+- After restoring the paused Supabase project, Miguelle redid steps 4–5 on the live site: B pasting A's `/media/<id>` address gets "Not found"; Overview, My websites, Media library and Billing show only each account's own things. **The two-account test passes in full.** Run it again before launch and after big changes (`documentation/security.md`, step 3).
+
+### 2026-12-14: sign-in broken because the Supabase project is paused (no code change)
+- Miguelle: Google sign-in ended at `/login?error=google` and email codes said "We couldn't send the code just now". Cause: the Supabase project's address (`<project>.supabase.co`, from `NEXT_PUBLIC_SUPABASE_URL`) no longer exists in DNS (NXDOMAIN, while supabase.com resolves). Free Supabase projects are paused after about a week with no activity (last use 2026-11-29), and a paused project's address stops working, so every sign-in fails. Not caused by the redesign push.
+- Fix (Miguelle): Supabase dashboard → the project → **Restore project**, wait a few minutes, try again. To stop it happening: use it at least weekly while on the free plan; moving to Pro (already planned before launch for backups) ends pausing.
 
 ### 2026-12-14: template categories hidden (not committed)
 - Miguelle: show all templates, no Cleaning / Moving / Nonprofits tabs, "i dont know what the categories will be". One switch, `showTemplateCategories = false` in `lib/industries.ts`, hides: the category tabs on `/templates`, the "All templates" dropdown (now a plain "Templates" link in the header and the phone menu), the category links in the footer and the Templates hero, the category name on the cards, and the category pages in the sitemap. The category pages still work at their addresses. Set it to `true` to bring everything back once categories are decided.

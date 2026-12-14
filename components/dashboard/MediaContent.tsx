@@ -107,10 +107,12 @@ export default function MediaContent() {
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={handleDrop}
-        className={`relative rounded-panel border-2 border-dashed p-6 text-center ${dragging ? "border-signal bg-raised" : "border-line-strong"}`}
+        className={`relative rounded-panel border-2 border-dashed p-6 text-center transition-colors sm:p-10 ${dragging ? "border-accent bg-accent/6" : "border-line-strong bg-panel/60"}`}
       >
-        <ImageUp aria-hidden="true" className="mx-auto size-8 text-signal" />
-        <p className="mt-2 font-medium">Drag photos or your logo here</p>
+        <span className="mx-auto grid shrink-0 place-items-center rounded-xl bg-accent text-white size-14 rounded-2xl">
+          <ImageUp aria-hidden="true" className="size-7" />
+        </span>
+        <p className="mt-3 font-display text-lg font-extrabold tracking-tight">Drag photos or your logo here</p>
         <p className="mt-1 text-sm text-fg-muted">JPG, PNG, WebP or GIF. Large photos are made smaller automatically.</p>
         {/* The real file input is hidden and its <label> is drawn as the button.
             "multiple" allows several photos at once. On a phone it offers the camera and photo library. */}
@@ -128,7 +130,7 @@ export default function MediaContent() {
         />
         <label
           htmlFor={uploadId}
-          className="mt-4 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control bg-accent px-5 font-medium text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal peer-disabled:cursor-not-allowed peer-disabled:opacity-50 hover:bg-accent-hover"
+          className="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-pop px-6 font-semibold text-pop-ink shadow-[0_10px_28px_-12px_rgb(24_201_255/0.7)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal peer-disabled:cursor-not-allowed peer-disabled:opacity-50 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
         >
           {busy ? "Working" : "Choose photos from this device"}
         </label>
@@ -150,7 +152,7 @@ export default function MediaContent() {
           {items.map((item) => {
             const uses = usedOn(item.id);
             return (
-              <li key={item.id} className="flex flex-col overflow-hidden rounded-panel border border-line bg-panel">
+              <li key={item.id} className="flex flex-col overflow-hidden rounded-panel border border-line bg-panel shadow-[0_18px_50px_-34px_rgb(11_60_255/0.35)]">
                 {/* The customer's own upload, so a plain <img> (see CLAUDE.md, handbook exceptions). */}
                 <img
                   src={resolve(mediaSrc(item.id)) || undefined}
@@ -159,7 +161,7 @@ export default function MediaContent() {
                 />
                 <div className="flex flex-1 flex-col gap-3 p-4">
                   <div>
-                    <h2 className="font-medium break-all">{item.name}</h2>
+                    <h2 className="font-semibold break-all">{item.name}</h2>
                     <p className="mt-1 text-sm text-fg-muted">
                       {item.width} × {item.height} pixels, {formatFileSize(item.size)}, added {formatDate(item.createdAt)}
                     </p>
@@ -181,7 +183,7 @@ export default function MediaContent() {
                     />
                     <label
                       htmlFor={`replace-${item.id}`}
-                      className="inline-flex h-9 cursor-pointer items-center justify-center rounded-control border border-line-strong px-3.5 text-sm font-medium peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal peer-disabled:cursor-not-allowed peer-disabled:opacity-50 hover:bg-raised"
+                      className="inline-flex h-9 cursor-pointer items-center justify-center rounded-full border border-line-strong px-3.5 text-sm font-semibold hover:border-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal peer-disabled:cursor-not-allowed peer-disabled:opacity-50 hover:bg-raised"
                     >
                       Replace<span className="sr-only"> {item.name}</span>
                     </label>

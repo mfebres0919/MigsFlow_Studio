@@ -13,7 +13,7 @@ type WebsiteThumbnailProps = {
   website: Website;
 };
 
-const frame = "aspect-16/10 overflow-hidden rounded-control border border-line";
+const frame = "aspect-16/10 overflow-hidden rounded-2xl border border-line shadow-[0_14px_30px_-20px_rgb(11_16_32/0.5)]";
 
 export default function WebsiteThumbnail({ website }: WebsiteThumbnailProps) {
   const hero = heroImageOf(website);

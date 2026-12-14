@@ -11,6 +11,7 @@ import ActivityList from "@/components/dashboard/ActivityList";
 import GettingStarted from "@/components/dashboard/GettingStarted";
 import NextStep from "@/components/dashboard/NextStep";
 import QuickActions from "@/components/dashboard/QuickActions";
+import WebsiteStats from "@/components/dashboard/WebsiteStats";
 import WebsiteRow from "@/components/dashboard/WebsiteRow";
 import { useLoad } from "@/hooks/useLoad";
 import { getRecentActivity } from "@/lib/data/activity";
@@ -46,6 +47,7 @@ export default function OverviewContent() {
       {/* The steps from a new account to a finished website (Milestone 3.5). Gone once all are done. */}
       <GettingStarted websites={websites} />
       <NextStep websites={websites} />
+      <WebsiteStats websites={websites} />
 
       {/* Left: the websites, then the shortcuts. Right: recent activity. Putting
           the shortcuts under the websites keeps the two columns close to the

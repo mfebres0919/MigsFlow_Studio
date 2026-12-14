@@ -1,7 +1,7 @@
 "use client"; // "Forget" changes the list on the spot
 
 import { useState } from "react";
-import { Monitor, Smartphone, Tablet } from "lucide-react";
+import { Monitor, MonitorSmartphone, Smartphone, Tablet } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -42,6 +42,7 @@ export default function DevicesCard({ devices: initial }: { devices: Device[] })
 
   return (
     <Card
+      icon={MonitorSmartphone}
       title="Signed-in devices"
       description="The browsers and devices that have signed in to your account. Don't recognize one? Use “Sign out of all devices”, then turn on two-step verification."
     >
@@ -53,7 +54,7 @@ export default function DevicesCard({ devices: initial }: { devices: Device[] })
             const Icon = iconFor(device.label);
             return (
               <li key={device.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-raised text-signal">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent dark:bg-raised dark:text-signal">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <div className="min-w-40 flex-1">

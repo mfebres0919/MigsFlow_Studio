@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import type { LucideIcon } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 
@@ -25,6 +26,7 @@ export type SettingsField = {
 type SettingsFormProps = {
   title: string;
   description: string;
+  icon?: LucideIcon;
   fields: SettingsField[];
   /** The starting values, by field name. */
   initial: Record<string, string>;
@@ -32,7 +34,7 @@ type SettingsFormProps = {
   onSave: (values: Record<string, string>) => Promise<void>;
 };
 
-export default function SettingsForm({ title, description, fields, initial, onSave }: SettingsFormProps) {
+export default function SettingsForm({ title, description, icon, fields, initial, onSave }: SettingsFormProps) {
   const id = useId();
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -67,15 +69,15 @@ export default function SettingsForm({ title, description, fields, initial, onSa
   }
 
   return (
-    <Card title={title} description={description}>
+    <Card title={title} description={description} icon={icon}>
       {/* noValidate: our own messages are used instead of the browser's pop-up bubbles. */}
-      <form onSubmit={handleSubmit} noValidate className="grid max-w-xl gap-5">
+      <form onSubmit={handleSubmit} noValidate className="grid gap-5">
         {fields.map((field) => {
           const inputId = `${id}-${field.name}`;
           const error = errors[field.name];
           return (
             <div key={field.name}>
-              <label htmlFor={inputId} className="block font-medium">
+              <label htmlFor={inputId} className="block text-sm font-semibold">
                 {field.label}
               </label>
               <input
@@ -92,7 +94,7 @@ export default function SettingsForm({ title, description, fields, initial, onSa
                 }}
                 // These two tie the error message to the input for screen readers.
                 aria-invalid={error ? "true" : undefined}
-                className="mt-1.5 block min-h-11 w-full rounded-control border border-line-strong bg-ink px-3 py-2 text-fg read-only:cursor-default read-only:border-line read-only:text-fg-muted"
+                className="mt-1.5 block min-h-12 w-full rounded-2xl border border-line-strong bg-panel px-4 py-2 text-fg transition-colors hover:border-accent focus:border-accent read-only:cursor-default read-only:border-line read-only:bg-raised read-only:text-fg-muted read-only:hover:border-line aria-invalid:border-danger"
               />
               {field.hint && !error && (
                 <p id={`${inputId}-hint`} className="mt-1.5 text-sm text-fg-muted">
@@ -108,7 +110,7 @@ export default function SettingsForm({ title, description, fields, initial, onSa
           );
         })}
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 border-t border-line pt-5">
           <Button type="submit" disabled={busy}>
             {busy ? "Saving…" : "Save changes"}
           </Button>

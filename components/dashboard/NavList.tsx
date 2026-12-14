@@ -31,13 +31,14 @@ export default function NavList({ pathname, items = navItems }: NavListProps) {
               // aria-current tells screen readers which page is open.
               aria-current={current ? "page" : undefined}
               data-tour={tour}
-              className={`relative flex min-h-11 items-center gap-3 rounded-control px-3 font-medium transition-colors ${
+              // Redesign (2026-12-14): pills; the page you're on is the site's cyan pill.
+              className={`relative flex min-h-11 items-center gap-3 rounded-full px-4 font-medium transition-colors ${
                 current
-                  ? "bg-raised text-fg before:absolute before:inset-y-2.5 before:left-0 before:w-1 before:rounded-full before:bg-linear-to-b before:from-signal before:to-accent"
+                  ? "bg-pop font-semibold text-pop-ink shadow-[0_10px_28px_-14px_rgb(24_201_255/0.8)]"
                   : "text-fg-muted hover:bg-raised hover:text-fg"
               }`}
             >
-              <Icon aria-hidden="true" className={`size-5 shrink-0 ${current ? "text-signal" : ""}`} />
+              <Icon aria-hidden="true" className="size-5 shrink-0" />
               {label}
             </Link>
           </li>

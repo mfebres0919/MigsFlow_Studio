@@ -25,13 +25,13 @@ export default function DataTable<Row>({ caption, columns, rows, rowKey }: DataT
     // page itself never does. tabIndex lets keyboard users scroll it too.
     // "relative" keeps visually hidden text inside the cells (e.g. the extra
     // words on a Download button) from escaping the box and widening the page.
-    <div role="region" aria-label={caption} tabIndex={0} className="relative overflow-x-auto rounded-control border border-line">
+    <div role="region" aria-label={caption} tabIndex={0} className="relative overflow-x-auto rounded-2xl border border-line">
       <table className="w-full min-w-96 border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="bg-raised">
+          <tr className="bg-accent/6 dark:bg-raised">
             {columns.map((column) => (
-              <th key={column.header} scope="col" className={`px-4 py-2.5 font-medium ${column.alignRight ? "text-right" : ""}`}>
+              <th key={column.header} scope="col" className={`px-4 py-3 font-semibold ${column.alignRight ? "text-right" : ""}`}>
                 {column.header}
               </th>
             ))}

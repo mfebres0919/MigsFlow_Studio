@@ -24,12 +24,15 @@ export default function QuickActions() {
         <li key={href} className="grid">
           <Link
             href={href}
-            className="flex gap-3 rounded-control border border-line p-4 transition-colors hover:border-line-strong hover:bg-raised sm:flex-col"
+            className="group flex gap-3 rounded-2xl border border-line bg-raised/40 p-4 transition-colors hover:border-accent hover:bg-accent hover:text-white sm:flex-col"
           >
-            <Icon aria-hidden="true" className="size-6 shrink-0 text-signal" />
+            {/* Blue icon tile; it flips to cyan when the tile turns blue. */}
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-white transition-colors group-hover:bg-pop group-hover:text-pop-ink">
+              <Icon aria-hidden="true" className="size-5" />
+            </span>
             <span>
-              <span className="block font-medium">{label}</span>
-              <span className="mt-0.5 block text-sm text-fg-muted">{hint}</span>
+              <span className="block font-semibold">{label}</span>
+              <span className="mt-0.5 block text-sm text-fg-muted group-hover:text-white/90">{hint}</span>
             </span>
           </Link>
         </li>

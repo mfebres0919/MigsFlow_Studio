@@ -34,9 +34,9 @@ export default function ConfirmDialog({ open, title, children, confirmLabel, bus
       ref={dialog}
       onClose={onCancel}
       aria-labelledby="confirm-title"
-      className="m-auto w-full max-w-lg rounded-panel border border-line bg-panel p-6 text-center text-fg backdrop:bg-black/60 sm:p-8"
+      className="m-auto w-full max-w-lg rounded-4xl border border-line bg-panel p-6 text-center text-fg shadow-2xl backdrop:bg-black/60 sm:p-8"
     >
-      <h2 id="confirm-title" className="font-display text-xl font-semibold tracking-wide">
+      <h2 id="confirm-title" className="font-display text-xl font-extrabold tracking-tight">
         {title}
       </h2>
       <div className="mx-auto mt-3 max-w-md text-fg-muted">{children}</div>

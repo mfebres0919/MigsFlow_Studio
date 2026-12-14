@@ -36,8 +36,8 @@
   --color-danger: #b3261e;
 
   /* Corners: bigger things get rounder corners */
-  --radius-control: 0.625rem;  /* buttons, inputs */
-  --radius-panel: 1rem;        /* cards, the sidebar's blocks */
+  --radius-control: 0.75rem;   /* inputs (buttons are full pills, see Button.tsx) */
+  --radius-panel: 1.5rem;      /* cards, the sidebar's blocks (rounder since the 2026-12-14 redesign) */
 
   /* Redesign (Miguelle, 2026-12-14: "more personality, more branding").
      POP is the neon cyan from the MigsFlow logo (it replaced a lime the same
@@ -528,6 +528,23 @@ html[data-theme-wipe]::view-transition-new(root) {
       radial-gradient(70% 60% at 0% 0%, rgb(24 201 255 / 0.18), transparent 70%),
       radial-gradient(circle, rgb(255 255 255 / 0.06) 1px, transparent 1.5px) 0 0 / 22px 22px,
       linear-gradient(160deg, #142372 0%, #0a1240 60%, #070b1f 100%);
+  }
+
+  /* The dashboard's background (Miguelle, 2026-12-14, dashboard redesign):
+     a soft blue-gray canvas so the white cards stand out, with a faint brand
+     glow at the top. Dark mode: black with a navy glow. */
+  .dash-canvas {
+    background:
+      radial-gradient(60% 40% at 70% 0%, rgb(11 60 255 / 0.08), transparent 70%),
+      radial-gradient(40% 30% at 0% 0%, rgb(24 201 255 / 0.1), transparent 70%),
+      #eef2fb;
+  }
+
+  [data-theme="dark"] .dash-canvas {
+    background:
+      radial-gradient(60% 40% at 70% 0%, rgb(11 60 255 / 0.22), transparent 70%),
+      radial-gradient(40% 30% at 0% 0%, rgb(24 201 255 / 0.08), transparent 70%),
+      #000;
   }
 
   /* The Pricing hero (Miguelle, 2026-12-14, after a pricing page she liked):

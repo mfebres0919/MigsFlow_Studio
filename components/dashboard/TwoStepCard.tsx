@@ -157,6 +157,7 @@ export default function TwoStepCard({ required = false }: { required?: boolean }
 
   return (
     <Card
+      icon={ShieldCheck}
       title="Two-step verification"
       description={`${required ? "Required for the admin account." : "Recommended."} After your email code or Google, Studio also asks for a code from an app on your phone. Someone who gets into your email still can't get into Studio.`}
       action={status}
@@ -172,7 +173,7 @@ export default function TwoStepCard({ required = false }: { required?: boolean }
       {state.step === "off" && (
         <div className="grid gap-4">
           {required && (
-            <p role="alert" className="rounded-control border border-warning/50 bg-warning/10 px-4 py-3 font-medium">
+            <p role="alert" className="rounded-2xl border border-warning/50 bg-warning/10 px-4 py-3 font-medium">
               This is the admin account, so two-step verification is required. Until it&apos;s on, your websites and
               details stay locked.
             </p>
@@ -210,7 +211,7 @@ export default function TwoStepCard({ required = false }: { required?: boolean }
                 alt="QR code to add MigsFlow Studio to your authenticator app"
                 width={180}
                 height={180}
-                className="mt-3 rounded-control border border-line bg-white p-2"
+                className="mt-3 rounded-2xl border border-line bg-white p-2"
               />
               <details className="mt-3">
                 <summary className="cursor-pointer font-medium text-signal">Can&apos;t scan it? Type a key instead</summary>
@@ -232,7 +233,7 @@ export default function TwoStepCard({ required = false }: { required?: boolean }
                 onChange={(event) => setCode(event.target.value)}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
-                className="min-h-12 max-w-56 rounded-control border border-line-strong bg-panel px-4 text-center font-mono text-xl tracking-[0.3em] aria-invalid:border-danger"
+                className="min-h-12 max-w-56 rounded-2xl border border-line-strong bg-panel px-4 text-center font-mono text-xl tracking-[0.3em] aria-invalid:border-danger"
               />
             </li>
           </ol>

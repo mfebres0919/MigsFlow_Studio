@@ -32,18 +32,26 @@ export default function NextStep({ websites }: { websites: Website[] }) {
   const Icon = icon;
 
   return (
+    // The brand-blue banner (2026-12-14 redesign), like the blue panels on
+    // the public pages. White text on #0b3cff passes 4.5:1.
     <section
       aria-labelledby="next-step-title"
-      className="relative overflow-hidden rounded-panel border border-line bg-raised p-5 pl-7 before:absolute before:inset-y-0 before:left-0 before:w-1.5 before:bg-linear-to-b before:from-signal before:to-accent sm:p-6 sm:pl-8"
+      className="blue-panel relative overflow-hidden rounded-panel p-5 text-white shadow-[0_24px_60px_-30px_rgb(11_60_255/0.7)] sm:p-7"
     >
-      <div className="flex flex-wrap items-center justify-between gap-5">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -bottom-16 size-48 rounded-full border-[18px] border-white/10"
+      />
+      <div className="relative flex flex-wrap items-center justify-between gap-5">
         <div className="flex max-w-2xl items-start gap-4">
-          <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-signal" />
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/15">
+            <Icon aria-hidden="true" className="size-6 text-white" />
+          </span>
           <div>
-            <h2 id="next-step-title" className="text-lg font-semibold">
+            <h2 id="next-step-title" className="font-display text-lg font-extrabold tracking-tight sm:text-xl">
               {title}
             </h2>
-            <p className="mt-1 text-fg-muted">{text}</p>
+            <p className="mt-1 text-white/90">{text}</p>
           </div>
         </div>
         {action}

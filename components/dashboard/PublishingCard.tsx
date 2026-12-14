@@ -95,7 +95,7 @@ export default function PublishingCard({ website, deployments, onChange }: Publi
         </p>
       )}
 
-      <h3 className="mt-6 mb-3 font-semibold">Publishing history</h3>
+      <h3 className="mt-6 mb-3 font-display font-extrabold tracking-tight">Publishing history</h3>
       {deployments.length === 0 ? (
         <p className="text-fg-muted">This website has not been published yet.</p>
       ) : (

@@ -43,7 +43,7 @@ export default function ThemeToggle({ variant = "row" }: ThemeToggleProps) {
     <button
       type="button"
       onClick={(event) => switchTheme(event.currentTarget)}
-      className="flex min-h-11 items-center gap-3 rounded-control px-3 font-medium text-fg-muted transition-colors hover:bg-raised hover:text-fg"
+      className="flex min-h-11 items-center gap-3 rounded-full px-4 font-medium text-fg-muted transition-colors hover:bg-raised hover:text-fg"
     >
       {/* Light mode (the default) offers the moon; dark mode offers the sun. */}
       <Moon aria-hidden="true" className="size-5 shrink-0 dark:hidden" />

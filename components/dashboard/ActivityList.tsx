@@ -25,7 +25,7 @@ export default function ActivityList({ items }: { items: ActivityItem[] }) {
         const Icon = icons[item.kind];
         return (
           <li key={item.id} className="flex items-start gap-3">
-            <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-raised text-signal">
+            <span className="mt-0.5 grid shrink-0 place-items-center rounded-xl bg-accent text-white size-8 rounded-lg">
               <Icon aria-hidden="true" className="size-4" />
             </span>
             <div>

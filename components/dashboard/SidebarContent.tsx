@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LogOut } from "lucide-react";
+import { ArrowUpRight, LifeBuoy, LogOut } from "lucide-react";
 import mark from "@/public/images/brand/migsflow-mark.svg";
 import ActiveNav from "@/components/dashboard/ActiveNav";
 import NavList from "@/components/dashboard/NavList";
@@ -23,7 +23,7 @@ export default function SidebarContent() {
     <div className="flex h-full flex-col gap-4 p-4">
       <Link href="/dashboard" className="flex items-center gap-3 rounded-control px-2 py-1">
         <Image src={mark} alt="" width={32} height={32} />
-        <span className="font-display text-base font-semibold tracking-wide">{site.name}</span>
+        <span className="font-display text-base font-extrabold tracking-tight">{site.name}</span>
       </Link>
 
       <nav aria-label="Dashboard" className="flex-1 overflow-y-auto">
@@ -35,6 +35,24 @@ export default function SidebarContent() {
           <ActiveNav />
         </Suspense>
       </nav>
+
+      {/* Help, in the spot the examples used for "Upgrade" (2026-12-14): the
+          Studio contact page, with the promised reply time. */}
+      <div className="blue-panel relative overflow-hidden rounded-3xl p-4 text-white">
+        <span aria-hidden="true" className="absolute -top-6 -right-6 size-20 rounded-full border-8 border-white/10" />
+        <span className="grid size-9 place-items-center rounded-xl bg-pop text-pop-ink">
+          <LifeBuoy aria-hidden="true" className="size-5" />
+        </span>
+        <p className="mt-3 font-display font-extrabold tracking-tight">Need a hand?</p>
+        <p className="mt-1 text-sm text-white/90">We reply within 24 to 48 business hours.</p>
+        <Link
+          href="/contact"
+          className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-[#0b1020] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+        >
+          Contact us
+          <ArrowUpRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
 
       {/* The bottom group: Account settings, the light / dark switch and Sign out. */}
       <div className="grid gap-1 border-t border-line pt-3">
@@ -51,7 +69,7 @@ export default function SidebarContent() {
         <form action="/auth/signout" method="post">
           <button
             type="submit"
-            className="flex min-h-11 w-full items-center gap-3 rounded-control px-3 font-medium text-fg-muted transition-colors hover:bg-danger/10 hover:text-danger focus-visible:bg-danger/10 focus-visible:text-danger"
+            className="flex min-h-11 w-full items-center gap-3 rounded-full px-4 font-medium text-fg-muted transition-colors hover:bg-danger/10 hover:text-danger focus-visible:bg-danger/10 focus-visible:text-danger"
           >
             <LogOut aria-hidden="true" className="size-5 shrink-0" />
             Sign out
@@ -59,7 +77,7 @@ export default function SidebarContent() {
         </form>
       </div>
 
-      <Suspense fallback={<div className="h-16 rounded-panel border border-line" />}>
+      <Suspense fallback={<div className="h-16 rounded-2xl bg-raised" />}>
         <AccountCard />
       </Suspense>
     </div>
@@ -70,11 +88,11 @@ export default function SidebarContent() {
 async function AccountCard() {
   const customer = await getCurrentCustomer();
   return (
-    <div className="rounded-panel border border-line p-3">
+    <div className="rounded-2xl bg-raised p-3">
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-raised font-semibold text-signal"
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-accent font-semibold text-white"
         >
           {initials(customer.name)}
         </span>

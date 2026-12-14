@@ -16,11 +16,15 @@ type WebsiteCardProps = {
 
 export default function WebsiteCard({ website, template }: WebsiteCardProps) {
   return (
-    <article className="flex flex-col gap-5 rounded-panel border border-line bg-panel p-5">
-      <WebsiteThumbnail website={website} />
+    // Redesign (2026-12-14): like the template cards on /templates, the
+    // picture sits in a pale blue well inside a rounder card.
+    <article className="flex flex-col gap-5 rounded-4xl border border-line bg-panel p-4 shadow-[0_18px_50px_-34px_rgb(11_60_255/0.35)] sm:p-5">
+      <div className="rounded-3xl bg-band p-3 sm:p-4">
+        <WebsiteThumbnail website={website} />
+      </div>
 
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h2 className="text-lg font-semibold">{website.name}</h2>
+        <h2 className="font-display text-xl font-extrabold tracking-tight">{website.name}</h2>
         <div className="flex flex-wrap gap-2">
           {/* The free practice website every new account gets (Milestone 3.3). */}
           {website.isPractice && <Badge tone="info">Practice</Badge>}
@@ -29,7 +33,7 @@ export default function WebsiteCard({ website, template }: WebsiteCardProps) {
       </div>
 
       {/* <dl> is a "description list": pairs of a label (<dt>) and its value (<dd>). */}
-      <dl className="grid gap-2 text-sm">
+      <dl className="grid gap-2 rounded-2xl bg-raised/60 p-4 text-sm">
         <div className="flex justify-between gap-4">
           <dt className="text-fg-muted">Template</dt>
           <dd>{template ? template.name : "Unknown template"}</dd>

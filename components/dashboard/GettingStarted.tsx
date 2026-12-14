@@ -91,14 +91,14 @@ export default function GettingStarted({ websites }: { websites: Website[] }) {
   return (
     <section
       aria-labelledby="getting-started-title"
-      className="rounded-panel border border-line bg-panel p-5 sm:p-6"
+      className="rounded-panel border border-line bg-panel p-5 shadow-[0_18px_50px_-34px_rgb(11_60_255/0.35)] sm:p-6"
     >
       {/* The tour lights up this heading and the bar (data-tour), not the whole
           list, so its card fits underneath. */}
       <div data-tour="checklist">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="getting-started-title" className="text-lg font-semibold">
+            <h2 id="getting-started-title" className="font-display text-lg font-extrabold tracking-tight">
               Getting started
             </h2>
             <p className="mt-1 text-sm text-fg-muted">
@@ -109,7 +109,7 @@ export default function GettingStarted({ websites }: { websites: Website[] }) {
               .
             </p>
           </div>
-          <p className="text-sm font-medium text-signal">
+          <p className="font-display text-xl font-extrabold text-signal">
             {Math.round((finished / steps.length) * 100)}%
           </p>
         </div>
@@ -137,8 +137,8 @@ export default function GettingStarted({ websites }: { websites: Website[] }) {
           return (
             <li
               key={step.title}
-              className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-control border px-4 py-3 ${
-                isNext ? "border-signal/50 bg-signal/5" : "border-line"
+              className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border px-4 py-3 ${
+                isNext ? "border-accent/40 bg-accent/5 dark:border-pop/40 dark:bg-pop/5" : "border-line"
               }`}
             >
               <span
@@ -167,9 +167,9 @@ export default function GettingStarted({ websites }: { websites: Website[] }) {
               {!step.done && (
                 <Link
                   href={step.href}
-                  className={`group inline-flex min-h-10 items-center gap-1.5 rounded-control px-3 text-sm font-medium transition-colors ${
+                  className={`group inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors ${
                     isNext
-                      ? "bg-accent text-white hover:bg-accent-hover"
+                      ? "bg-pop text-pop-ink shadow-[0_10px_28px_-12px_rgb(24_201_255/0.7)]"
                       : "text-signal hover:bg-raised"
                   }`}
                 >
