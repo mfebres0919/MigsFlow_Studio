@@ -39,7 +39,7 @@ export default async function TemplatesPage() {
               Browse
             </p>
             <h2 id="browse-title" className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-              All <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">templates</span>
+              All <span className="inline-block -rotate-2 rounded-full bg-brand-gradient px-[0.35em] text-white">templates</span>
             </h2>
           </div>
           {/* Category tabs: hidden until the categories are decided (lib/industries.ts). */}

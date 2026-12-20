@@ -32,6 +32,8 @@ The tables and their safety rules are in `supabase/migrations/0001_studio_tables
 
 `npm test` runs the same file in a small in-memory database and checks the rules (`tests/database.test.mjs`).
 
+Later files in `supabase/migrations/` (0002, 0003 …) are run the same way, once each, in number order. **0006_try_and_hide.sql** (2026-12-16) lets "Try it free in the editor" put any template on the practice website, and adds hiding websites on My Websites.
+
 ### Making an account the admin
 
 The admin is set in Supabase only, never by the person themselves (it lives in the account's `app_metadata`, which only Supabase can change). In the SQL Editor, with the admin's real email in place of the placeholder:

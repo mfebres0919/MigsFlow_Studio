@@ -145,8 +145,10 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[id
             <Button href={`/dashboard/buy/${template.id}`} variant="secondary">
               Buy this template
             </Button>
-            <Button href="/signup" variant="secondary">
-              Create an account to try it
+            {/* Puts this template on the free practice website and opens the editor.
+                Signed-out visitors make an account first and land there after (2026-12-16). */}
+            <Button href={`/signup?next=${encodeURIComponent(`/dashboard/try/${template.id}`)}`} variant="secondary">
+              Try it free in the editor
             </Button>
           </div>
         </div>

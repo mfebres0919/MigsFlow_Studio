@@ -3,8 +3,11 @@
 
 A hand-written template (public/site-templates/<id>/index.html) already contains
 its example text and pictures. This reads every element marked for Studio
-(data-edit, data-mirror, data-edit-image, data-edit-content) and writes the
-matching sample-content.json, so the page and its content can never disagree.
+(data-edit, data-mirror, data-edit-image, data-edit-content, data-edit-href,
+data-edit-attr, data-edit-map-embed) and writes the matching
+sample-content.json, so the page and its content can never disagree. A
+template with more pages (privacy-policy/index.html …) has every page read,
+the home page first.
 
 Run it again whenever the page's default wording or pictures change:
 
@@ -15,6 +18,8 @@ the existing sample-content.json if there is one.
 """
 import json, os, re, sys
 from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 if len(sys.argv) != 2:
     sys.exit("Usage: python3 tools/sample-content-from-html.py <template-id>")
@@ -41,11 +46,26 @@ class Reader(HTMLParser):
             full = re.sub(r"-m(\.\w+)$", r"\1", src)
             if not os.path.exists(base + full):
                 full = src
-            values[a["data-edit-image"]] = {"src": f"/site-templates/{template}/{full}", "alt": a.get("alt", "")}
+            # An <img> with no picture yet (an optional logo) starts empty.
+            values[a["data-edit-image"]] = {"src": f"/site-templates/{template}/{full}" if src else "", "alt": a.get("alt", "")}
             order.append(a["data-edit-image"])
         if "data-edit-content" in a and a["data-edit-content"] not in values:
             values[a["data-edit-content"]] = a.get("content", "")
             order.append(a["data-edit-content"])
+        if "data-edit-href" in a and a["data-edit-href"] not in values:
+            values[a["data-edit-href"]] = a.get("href", "")
+            order.append(a["data-edit-href"])
+        for pair in (a.get("data-edit-attr") or "").split(","):
+            name, _, address = pair.partition(":")
+            address = address.strip()
+            if address and address not in values:
+                values[address] = a.get(name.strip(), "")
+                order.append(address)
+        if "data-edit-map-embed" in a and a["data-edit-map-embed"] not in values:
+            # The place the map shows: the "q" part of its address ("Houston, TX").
+            query = parse_qs(urlparse(a.get("data-map-src", "")).query)
+            values[a["data-edit-map-embed"]] = (query.get("q") or [""])[0]
+            order.append(a["data-edit-map-embed"])
         if tag not in VOID:
             self.open.append([tag, a.get("data-edit") or a.get("data-mirror"), ""])
 
@@ -65,7 +85,9 @@ class Reader(HTMLParser):
             self.open[-1][2] += data
 
 
-Reader().feed(open(base + "index.html", encoding="utf-8").read())
+pages = sorted(Path(base).glob("**/index.html"), key=lambda path: (len(path.parts), str(path)))
+for page in pages:
+    Reader().feed(page.read_text(encoding="utf-8"))
 
 content = {"site": {}, "pages": {}}
 for address in order:
@@ -89,13 +111,17 @@ for where in [content["site"], *content["pages"].values()]:
             if isinstance(value, list):
                 value.sort(key=lambda item: int(re.sub(r"\D", "", item["id"]) or 0))
 
-# Keep the sections the page cannot show at all (colors, social links) from
-# the previous file. Sections that do appear on the page are rebuilt from it.
+# Keep what the page cannot show at all (colors, social links) from the
+# previous file. Values the page does show are rebuilt from it; a section
+# only partly on the page (brand: its dark-mode switch) keeps its other values.
 if os.path.exists(target):
     old = json.load(open(target, encoding="utf-8"))
     for key, section in old.get("site", {}).items():
         if key not in content["site"]:
             content["site"][key] = section
+        elif isinstance(section, dict):
+            for field, value in section.items():
+                content["site"][key].setdefault(field, value)
 
 json.dump(content, open(target, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 print(f"Wrote {target}: {len(order)} values from {base}index.html")

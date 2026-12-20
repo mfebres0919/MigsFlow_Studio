@@ -180,7 +180,7 @@ export default function SiteFooter() {
           </p>
           <Link
             href="/templates"
-            className="bg-pop mt-8 grid size-36 place-items-center rounded-full text-center font-display text-sm tracking-wide font-extrabold text-pop-ink uppercase shadow-[0_24px_60px_-10px_rgb(24_201_255/0.45)] transition-transform hover:-translate-y-2 hover:scale-[1.02] motion-reduce:transition-none sm:absolute sm:top-1/2 sm:left-1/2 sm:mt-0 sm:size-[clamp(9.5rem,17vw,13rem)] sm:-translate-1/2 sm:text-base sm:hover:translate-y-[-60%]"
+            className="bg-brand-gradient mt-8 grid size-36 place-items-center rounded-full text-center font-display text-sm tracking-wide font-extrabold text-white uppercase shadow-[0_24px_60px_-10px_rgb(11_60_255/0.4)] transition-transform hover:-translate-y-2 hover:scale-[1.02] motion-reduce:transition-none sm:absolute sm:top-1/2 sm:left-1/2 sm:mt-0 sm:size-[clamp(9.5rem,17vw,13rem)] sm:-translate-1/2 sm:text-base sm:hover:translate-y-[-60%]"
           >
             Browse
             <br />

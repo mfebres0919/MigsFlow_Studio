@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" data-studio-colors="--color-primary:site/brand/primary, --color-accent:site/brand/accent, --color-navy:site/brand/navy" data-dark-mode="on" data-edit-attr="data-dark-mode:site/brand/darkMode" data-studio-textures="--texture-curves:images/decor/shadow-curves-brand.svg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-edit="home/seo/title">Bright Haven Cleaning | Home &amp; Office Cleaning</title>
+    <meta name="description" data-edit-content="home/seo/description" content="Bright Haven Cleaning delivers professional home and office cleaning with trained, trusted cleaners and plans built around your budget.">
+
+    <link rel="preload" href="fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/poppins-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" type="image/webp" href="images/hero/hero-1-m.webp" media="(max-width: 47.99rem)">
+    <link rel="preload" as="image" type="image/webp" href="images/hero/hero-1.webp" media="(min-width: 48rem)">
+
+    <!-- Tiny, not deferred: applies a saved dark mode before the page draws -->
+    <script src="javascript/theme-init.js"></script>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Lenis 1.1.13 (smooth scrolling), self-hosted. Started in global.js -->
+    <script src="javascript/vendor/lenis.min.js" defer></script>
+    <script src="javascript/global.js" defer></script>
+    <script src="javascript/script.js" defer></script>
+    <!-- MigsFlow Studio: fills in the customer's content inside the editor; does nothing on its own -->
+    <script src="/studio-bridge.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============================== Top bar ============================== -->
+    <aside class="top-bar" aria-label="Hours and contact" data-edit-section="home/topBar">
+        <div class="top-bar-inner">
+            <ul class="top-bar-info">
+                <li class="top-bar-item">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span data-mirror="site/contact/hours">Mon – Sat: 8:00 am – 6:00 pm</span>
+                </li>
+                <li class="top-bar-item">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    <a href="tel:+15550100155" data-edit-tel="site/contact/phone" data-mirror="site/contact/phone">(555) 010-0155</a>
+                </li>
+                <li class="top-bar-item top-bar-item-email">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    <a href="mailto:hello@brighthaven.example" data-edit-mailto="site/contact/email" data-mirror="site/contact/email">hello@brighthaven.example</a>
+                </li>
+            </ul>
+
+            <ul class="top-bar-social">
+                <li>
+                    <a href="#" data-edit-href="home/topBar/facebook">
+                        <span class="visually-hidden">Facebook</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-edit-href="home/topBar/instagram">
+                        <span class="visually-hidden">Instagram</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-edit-href="home/topBar/tiktok">
+                        <span class="visually-hidden">TikTok</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.05A5.66 5.66 0 0 0 4.2 15.3 5.66 5.66 0 0 0 9.86 21a5.66 5.66 0 0 0 5.67-5.66V9.01a7.3 7.3 0 0 0 4.27 1.37V7.3a4.27 4.27 0 0 1-3.2-1.48Z"/></svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- ============================== Header ============================== -->
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="logo" href="#top">
+                <img class="logo-image" data-edit-image="site/business/logo" data-edit-show="site/business/logo" alt="" width="176" height="48" decoding="async" hidden>
+                <svg class="logo-mark" data-edit-hide="site/business/logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="23" fill="url(#logo-gradient)"/>
+                    <path d="M24 11c3.5 4 5.5 7.5 5.5 11a5.5 5.5 0 0 1-11 0c0-3.5 2-7 5.5-11Z" fill="#ffffff"/>
+                    <path d="M14 30c2.5 4.5 6 7 10 7s7.5-2.5 10-7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="m35 12 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="#ffffff"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                            <stop class="logo-stop-start"/>
+                            <stop class="logo-stop-end" offset="1"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text"><span data-edit="site/business/logoName">Bright Haven</span><small data-edit="site/business/tagline">Cleaning Services</small></span>
+            </a>
+
+            <!-- Light / dark mode switch (javascript/global.js) -->
+                <div class="header-actions">
+                    <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+                        <span class="visually-hidden">Dark mode</span>
+                        <svg class="theme-toggle-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                        <svg class="theme-toggle-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <span class="visually-hidden">Menu</span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                </div>
+
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="#services">Services</a></li>
+                    <li><a class="nav-link" href="#results" data-edit-section="home/gallery">Gallery</a></li>
+                    <li><a class="nav-link" href="#about">About</a></li>
+                    <li><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <a class="button nav-cta" href="#contact" data-edit-href="site/menu/buttonTarget" data-quote-link>
+                    <span data-edit="site/menu/button">Get a Free Quote</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ============================== Hero ============================== -->
+        <section class="hero" aria-labelledby="hero-title" data-hide-mobile-bar>
+            <!-- Slides: add or remove <picture class="hero-slide"> freely; the dots follow. The first one stays eager (it is the main hero image). -->
+            <div class="hero-slides" aria-hidden="true" data-edit-list="home/hero/slides">
+                <picture class="hero-slide is-active" data-edit-item="h1">
+                    <source media="(max-width: 47.99rem)" srcset="images/hero/hero-1-m.webp" type="image/webp">
+                    <source media="(max-width: 47.99rem)" srcset="images/hero/hero-1-m.jpg" type="image/jpeg">
+                    <source srcset="images/hero/hero-1.webp" type="image/webp">
+                    <img data-edit-image="home/hero/slides/h1/image" src="images/hero/hero-1.jpg" alt="" width="1672" height="941" decoding="async" fetchpriority="high">
+                </picture>
+                <picture class="hero-slide" data-edit-item="h2">
+                    <source media="(max-width: 47.99rem)" srcset="images/hero/hero-2-m.webp" type="image/webp">
+                    <source media="(max-width: 47.99rem)" srcset="images/hero/hero-2-m.jpg" type="image/jpeg">
+                    <source srcset="images/hero/hero-2.webp" type="image/webp">
+                    <img data-edit-image="home/hero/slides/h2/image" src="images/hero/hero-2.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
+                </picture>
+                <picture class="hero-slide" data-edit-item="h3">
+                    <source media="(max-width: 47.99rem)" srcset="images/hero/hero-3-m.webp" type="image/webp">
+                    <source media="(max-width: 47.99rem)" srcset="images/hero/hero-3-m.jpg" type="image/jpeg">
+                    <source srcset="images/hero/hero-3.webp" type="image/webp">
+                    <img data-edit-image="home/hero/slides/h3/image" src="images/hero/hero-3.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
+                </picture>
+                <picture class="hero-slide" data-edit-item="h4">
+                    <source media="(max-width: 47.99rem)" srcset="images/hero/hero-4-m.webp" type="image/webp">
+                    <source media="(max-width: 47.99rem)" srcset="images/hero/hero-4-m.jpg" type="image/jpeg">
+                    <source srcset="images/hero/hero-4.webp" type="image/webp">
+                    <img data-edit-image="home/hero/slides/h4/image" src="images/hero/hero-4.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
+                </picture>
+            </div>
+
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <p class="eyebrow eyebrow-center" data-edit="home/hero/eyebrow">Welcome to Bright Haven Cleaning</p>
+                    <h1 class="hero-title" id="hero-title">
+                        <span data-edit="home/hero/heading">Professional Cleaning</span> <span class="text-gradient" data-edit="home/hero/headingAccent">You Can Count On</span>
+                    </h1>
+                    <p class="hero-text" data-edit="home/hero/text">
+                        Creating cleaner homes, healthier workplaces, and more time for what matters most &mdash; with trained, trusted cleaners and plans built around your budget.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button" href="#contact" data-quote-link data-edit-href="home/hero/primaryTarget">
+                            <span data-edit="home/hero/primaryButton">Book a Cleaning</span>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                        <a class="button button-ghost" href="#services" data-edit-href="home/hero/secondaryTarget"><span data-edit="home/hero/secondaryButton">Our Services</span></a>
+                    </div>
+
+                    <ul class="hero-trust" data-edit-list="home/hero/trust">
+                        <li class="hero-trust-item" data-edit-item="t1">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span data-edit="home/hero/trust/t1/text">Insured &amp; background-checked</span>
+                        </li>
+                        <li class="hero-trust-item" data-edit-item="t2">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                            <span data-edit="home/hero/trust/t2/text">Trusted by hundreds of local families</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Decorative wave into the next section -->
+            <svg class="divider divider-bottom divider-from-surface" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="divider-back" d="M500 80.7C358 68 0 4 0 4V0h1000v84.7c-216 23.3-358 8.6-500-4Z"/><path class="divider-mid" d="M500 65.7C358 53 0 4 0 4V0h1000v62.7c-216 23.3-358 15.6-500 3Z"/><path class="divider-front" d="M500 50.7C358 38 0 4 0 4V0h1000v40.7C784 64 642 63.3 500 50.7Z"/></svg>
+
+            <div class="hero-controls">
+                <button class="hero-arrow" type="button" data-hero-prev aria-label="Previous image">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <!-- Dots are built by javascript/script.js, one per slide. data-dot-label + the number is each dot's name. -->
+                <div class="hero-dots" data-dot-label="Show image"></div>
+                <button class="hero-arrow" type="button" data-hero-next aria-label="Next image">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <!-- Pause / play (WCAG 2.2.2): pressed = paused -->
+                <button class="hero-arrow motion-toggle" type="button" data-hero-pause aria-pressed="false">
+                    <span class="visually-hidden">Pause slideshow</span>
+                    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5Z"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================== Services ============================== -->
+        <!-- Tabs: pick a service on the left, its card shows on the right (javascript/script.js).
+             Each service is a tab (in .services-tablist) plus a card (in .services-panels), kept in the same order. Up to 8.
+             Tab numbers come from a CSS counter.
+             Without JavaScript every card shows, one after another. -->
+        <section class="section services" id="services" aria-labelledby="services-title">
+            <div class="section-inner">
+                <header class="services-header">
+                    <div>
+                        <p class="services-eyebrow" data-edit="home/services/eyebrow">Our Services</p>
+                        <h2 class="services-title" id="services-title" data-edit="home/services/heading">Everything your space needs to feel brand new.</h2>
+                    </div>
+                    <div class="services-header-actions">
+                        <a class="line-link" href="#contact" data-quote-link data-edit="home/services/quoteLink" data-edit-href="home/services/quoteTarget">Get a Free Quote</a>
+                    </div>
+                </header>
+
+                <div class="services-tabs">
+                    <div class="services-tablist" role="tablist" aria-label="Cleaning services" data-services-tablist hidden data-edit-list="home/services/items">
+                        <button class="services-tab is-active" type="button" role="tab" id="services-tab-standard" aria-controls="services-panel-standard" aria-selected="true" data-edit-item="standard">
+                            <span class="services-tab-number" aria-hidden="true"></span>
+                            <span class="services-tab-name" data-edit="home/services/items/standard/name">Standard Cleaning</span>
+                        </button>
+                        <button class="services-tab" type="button" role="tab" id="services-tab-deep" aria-controls="services-panel-deep" aria-selected="false" tabindex="-1" data-edit-item="deep">
+                            <span class="services-tab-number" aria-hidden="true"></span>
+                            <span class="services-tab-name" data-edit="home/services/items/deep/name">Deep Cleaning</span>
+                        </button>
+                        <button class="services-tab" type="button" role="tab" id="services-tab-move" aria-controls="services-panel-move" aria-selected="false" tabindex="-1" data-edit-item="move">
+                            <span class="services-tab-number" aria-hidden="true"></span>
+                            <span class="services-tab-name" data-edit="home/services/items/move/name">Move-In / Move-Out</span>
+                        </button>
+                        <button class="services-tab" type="button" role="tab" id="services-tab-construction" aria-controls="services-panel-construction" aria-selected="false" tabindex="-1" data-edit-item="construction">
+                            <span class="services-tab-number" aria-hidden="true"></span>
+                            <span class="services-tab-name" data-edit="home/services/items/construction/name">Post-Construction</span>
+                        </button>
+                        <button class="services-tab" type="button" role="tab" id="services-tab-office" aria-controls="services-panel-office" aria-selected="false" tabindex="-1" data-edit-item="office">
+                            <span class="services-tab-number" aria-hidden="true"></span>
+                            <span class="services-tab-name" data-edit="home/services/items/office/name">Office &amp; Commercial</span>
+                        </button>
+                    </div>
+
+                    <div class="services-panels" data-edit-list="home/services/items">
+                    <div class="services-panel" id="services-panel-standard" data-edit-item="standard" role="tabpanel" aria-labelledby="services-tab-standard" tabindex="0">
+                        <div class="services-panel-media">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/services/services-general-areas-m.webp" type="image/webp">
+                                <source media="(max-width: 47.99rem)" srcset="images/services/services-general-areas-m.jpg" type="image/jpeg">
+                                <source srcset="images/services/services-general-areas.webp" type="image/webp">
+                                <img data-edit-image="home/services/items/standard/image" src="images/services/services-general-areas.jpg" alt="Two cleaners mopping and dusting a living room" width="800" height="600" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="services-panel-tag" aria-hidden="true" data-edit="home/services/items/standard/tag">#WeeklyReset</span>
+                        </div>
+                        <div class="services-panel-body">
+                            <h3 class="services-panel-title" data-edit="home/services/items/standard/title">Come home to a fresh, tidy house, every single visit.</h3>
+                            <p class="services-panel-text" data-edit="home/services/items/standard/text">Our core clean for busy households: every room dusted, wiped, vacuumed and mopped, with kitchens and bathrooms done right.</p>
+                            <ul class="services-panel-chips" aria-label="What&rsquo;s included"><li data-edit="home/services/items/standard/chip1">Dusting &amp; Surfaces</li><li data-edit="home/services/items/standard/chip2">Floors &amp; Vacuuming</li><li data-edit="home/services/items/standard/chip3">Kitchens &amp; Baths</li><li data-edit="home/services/items/standard/chip4">Beds Made</li><li data-edit="home/services/items/standard/chip5"></li><li data-edit="home/services/items/standard/chip6"></li></ul>
+                            <a class="line-link services-panel-link" href="#contact" data-edit="home/services/items/standard/link">Get a Standard Cleaning Quote</a>
+                        </div>
+                    </div>
+                    <div class="services-panel" id="services-panel-deep" data-edit-item="deep" role="tabpanel" aria-labelledby="services-tab-deep" tabindex="0">
+                        <div class="services-panel-media">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/services/services-bathrooms-m.webp" type="image/webp">
+                                <source media="(max-width: 47.99rem)" srcset="images/services/services-bathrooms-m.jpg" type="image/jpeg">
+                                <source srcset="images/services/services-bathrooms.webp" type="image/webp">
+                                <img data-edit-image="home/services/items/deep/image" src="images/services/services-bathrooms.jpg" alt="Cleaner wiping a bathroom vanity countertop" width="800" height="600" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="services-panel-tag" aria-hidden="true" data-edit="home/services/items/deep/tag">#DeepClean</span>
+                        </div>
+                        <div class="services-panel-body">
+                            <h3 class="services-panel-title" data-edit="home/services/items/deep/title">The top-to-bottom clean your home&rsquo;s been waiting for.</h3>
+                            <p class="services-panel-text" data-edit="home/services/items/deep/text">Everything in a standard clean plus the buildup: grime, soap scum, baseboards and the spots that get skipped.</p>
+                            <ul class="services-panel-chips" aria-label="What&rsquo;s included"><li data-edit="home/services/items/deep/chip1">Baseboards &amp; Trim</li><li data-edit="home/services/items/deep/chip2">Soap Scum &amp; Grime</li><li data-edit="home/services/items/deep/chip3">Light Fixtures</li><li data-edit="home/services/items/deep/chip4">Doors &amp; Switches</li><li data-edit="home/services/items/deep/chip5"></li><li data-edit="home/services/items/deep/chip6"></li></ul>
+                            <a class="line-link services-panel-link" href="#contact" data-edit="home/services/items/deep/link">Get a Deep Cleaning Quote</a>
+                        </div>
+                    </div>
+                    <div class="services-panel" id="services-panel-move" data-edit-item="move" role="tabpanel" aria-labelledby="services-tab-move" tabindex="0">
+                        <div class="services-panel-media">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/hero/hero-4-m.webp" type="image/webp">
+                                <source media="(max-width: 47.99rem)" srcset="images/hero/hero-4-m.jpg" type="image/jpeg">
+                                <source srcset="images/hero/hero-4.webp" type="image/webp">
+                                <img data-edit-image="home/services/items/move/image" src="images/hero/hero-4.jpg" alt="A spotless kitchen with an island and pendant lights" width="1672" height="941" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="services-panel-tag" aria-hidden="true" data-edit="home/services/items/move/tag">#DepositReady</span>
+                        </div>
+                        <div class="services-panel-body">
+                            <h3 class="services-panel-title" data-edit="home/services/items/move/title">Hand back the keys, or move in, to a spotless empty home.</h3>
+                            <p class="services-panel-text" data-edit="home/services/items/move/text">A detailed empty-home clean that landlords and new owners notice, so you can focus on the move.</p>
+                            <ul class="services-panel-chips" aria-label="What&rsquo;s included"><li data-edit="home/services/items/move/chip1">Inside Appliances</li><li data-edit="home/services/items/move/chip2">Inside Cabinets</li><li data-edit="home/services/items/move/chip3">Closets &amp; Shelves</li><li data-edit="home/services/items/move/chip4">Deposit Ready</li><li data-edit="home/services/items/move/chip5"></li><li data-edit="home/services/items/move/chip6"></li></ul>
+                            <a class="line-link services-panel-link" href="#contact" data-edit="home/services/items/move/link">Get a Move-In / Move-Out Quote</a>
+                        </div>
+                    </div>
+                    <div class="services-panel" id="services-panel-construction" data-edit-item="construction" role="tabpanel" aria-labelledby="services-tab-construction" tabindex="0">
+                        <div class="services-panel-media">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/services/services-kitchen-m.webp" type="image/webp">
+                                <source media="(max-width: 47.99rem)" srcset="images/services/services-kitchen-m.jpg" type="image/jpeg">
+                                <source srcset="images/services/services-kitchen.webp" type="image/webp">
+                                <img data-edit-image="home/services/items/construction/image" src="images/services/services-kitchen.jpg" alt="Cleaner wiping down a stainless steel refrigerator in a kitchen" width="800" height="600" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="services-panel-tag" aria-hidden="true" data-edit="home/services/items/construction/tag">#DustFree</span>
+                        </div>
+                        <div class="services-panel-body">
+                            <h3 class="services-panel-title" data-edit="home/services/items/construction/title">Your remodel is done. The dust is our job.</h3>
+                            <p class="services-panel-text" data-edit="home/services/items/construction/text">We clear the fine dust and debris builders leave behind, from vents and window tracks to every new surface.</p>
+                            <ul class="services-panel-chips" aria-label="What&rsquo;s included"><li data-edit="home/services/items/construction/chip1">Fine Dust Removal</li><li data-edit="home/services/items/construction/chip2">Vents &amp; Window Tracks</li><li data-edit="home/services/items/construction/chip3">Sticker &amp; Residue</li><li data-edit="home/services/items/construction/chip4">Final Detail</li><li data-edit="home/services/items/construction/chip5"></li><li data-edit="home/services/items/construction/chip6"></li></ul>
+                            <a class="line-link services-panel-link" href="#contact" data-edit="home/services/items/construction/link">Get a Post-Construction Quote</a>
+                        </div>
+                    </div>
+                    <div class="services-panel" id="services-panel-office" data-edit-item="office" role="tabpanel" aria-labelledby="services-tab-office" tabindex="0">
+                        <div class="services-panel-media">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/services/services-office-m.webp" type="image/webp">
+                                <source media="(max-width: 47.99rem)" srcset="images/services/services-office-m.jpg" type="image/jpeg">
+                                <source srcset="images/services/services-office.webp" type="image/webp">
+                                <img data-edit-image="home/services/items/office/image" src="images/services/services-office.jpg" alt="Cleaner wiping down an office desk" width="800" height="600" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="services-panel-tag" aria-hidden="true" data-edit="home/services/items/office/tag">#CleanWorkspace</span>
+                        </div>
+                        <div class="services-panel-body">
+                            <h3 class="services-panel-title" data-edit="home/services/items/office/title">A workspace your team and clients notice the moment they walk in.</h3>
+                            <p class="services-panel-text" data-edit="home/services/items/office/text">After-hours cleaning for offices, suites and storefronts, on the schedule that suits your business.</p>
+                            <ul class="services-panel-chips" aria-label="What&rsquo;s included"><li data-edit="home/services/items/office/chip1">After-Hours Service</li><li data-edit="home/services/items/office/chip2">Desks &amp; Common Areas</li><li data-edit="home/services/items/office/chip3">Restrooms &amp; Kitchens</li><li data-edit="home/services/items/office/chip4">Flexible Schedules</li><li data-edit="home/services/items/office/chip5"></li><li data-edit="home/services/items/office/chip6"></li></ul>
+                            <a class="line-link services-panel-link" href="#contact" data-edit="home/services/items/office/link">Get an Office &amp; Commercial Quote</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================== Before & After ============================== -->
+        <section class="section has-divider has-divider-bottom gallery" id="results" data-edit-section="home/gallery" aria-labelledby="gallery-title">
+            <svg class="divider divider-top divider-from-surface" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="divider-back" d="M0 0v99.7C62 69 122.4 48.7 205 66c83.8 17.6 160.5 20.4 240-12 54-22 110-26 173-10a392.2 392.2 0 0 0 222-5c55-17 110.3-36.9 160-27.2V0H0Z"/><path class="divider-front" d="M0 0v74.7C62 44 122.4 28.7 205 46c83.8 17.6 160.5 25.4 240-7 54-22 110-21 173-5 76.5 19.4 146.5 23.3 222 0 55-17 110.3-31.9 160-22.2V0H0Z"/></svg>
+            <div class="section-inner gallery-layout">
+                <div class="gallery-intro">
+                    <p class="eyebrow" data-edit="home/gallery/eyebrow">Before &amp; After</p>
+                    <h2 class="section-title" id="gallery-title"><span data-edit="home/gallery/heading">See the</span> <span class="text-gradient" data-edit="home/gallery/headingAccent">Bright Haven</span> <span data-edit="home/gallery/headingEnd">Difference</span></h2>
+                    <p class="section-intro" data-edit="home/gallery/text">Real rooms, real results. Drag the slider on any photo to see how our team turns everyday mess into a space you&rsquo;ll love coming home to.</p>
+
+                    <div class="gallery-review" data-edit-section="home/review">
+                        <div class="review-meta">
+                            <div class="review-avatars" aria-hidden="true">
+                                <span class="review-avatar" data-edit="home/review/initials1">JM</span>
+                                <span class="review-avatar" data-edit="home/review/initials2">DR</span>
+                            </div>
+                        </div>
+
+                        <figure class="review-quote">
+                            <blockquote>
+                                <p>&ldquo;<span data-edit="home/review/quote">I couldn&rsquo;t have asked for a better cleaning. Every room looked brand new &mdash; I recommend Bright Haven 100%.</span>&rdquo;</p>
+                            </blockquote>
+                            <figcaption><strong data-edit="home/review/name">Jessica M.</strong> &middot; <span data-edit="home/review/role">Homeowner</span></figcaption>
+                        </figure>
+                    </div>
+
+                    <a class="button gallery-cta" data-edit-href="home/gallery/buttonTarget" href="#contact" data-quote-link>
+                        <span data-edit="home/gallery/button">Get a Free Quote</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+
+                <div class="gallery-showcase">
+                    <!-- Filter counts are filled in by javascript/script.js from the photos below. -->
+                    <div class="filter-bar gallery-filters" role="group" aria-label="Filter before and after photos" data-filter-bar="category">
+                        <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true"><span data-edit="home/gallery/filterAll">All</span><span class="filter-pill-count" aria-hidden="true"></span></button>
+                        <span class="filter-bar-divider" aria-hidden="true"></span>
+                        <button class="filter-pill" type="button" data-filter="kitchens" aria-pressed="false"><span data-edit="home/gallery/filterKitchens">Kitchens</span><span class="filter-pill-count" aria-hidden="true"></span></button>
+                        <button class="filter-pill" type="button" data-filter="bathrooms" aria-pressed="false"><span data-edit="home/gallery/filterBathrooms">Bathrooms</span><span class="filter-pill-count" aria-hidden="true"></span></button>
+                        <button class="filter-pill" type="button" data-filter="living" aria-pressed="false"><span data-edit="home/gallery/filterLiving">Living Areas</span><span class="filter-pill-count" aria-hidden="true"></span></button>
+                    </div>
+
+                    <div class="gallery-viewer" aria-live="polite">
+                        <div class="gallery-group" data-edit-list="home/gallery/kitchens">
+                        <figure class="ba-item is-active" data-category="kitchens" data-edit-item="kitchen">
+                            <div class="ba-compare">
+                                <picture class="ba-image ba-after">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-kitchen-after-m.webp" type="image/webp">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-kitchen-after-m.jpg" type="image/jpeg">
+                                    <source srcset="images/gallery/gallery-kitchen-after.webp" type="image/webp">
+                                    <img data-edit-image="home/gallery/kitchens/kitchen/after" src="images/gallery/gallery-kitchen-after.jpg" alt="The kitchen after a Bright Haven cleaning" width="1200" height="900" loading="lazy" decoding="async">
+                                </picture>
+                                <picture class="ba-image ba-before">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-kitchen-before-m.webp" type="image/webp">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-kitchen-before-m.jpg" type="image/jpeg">
+                                    <source srcset="images/gallery/gallery-kitchen-before.webp" type="image/webp">
+                                    <img data-edit-image="home/gallery/kitchens/kitchen/before" src="images/gallery/gallery-kitchen-before.jpg" alt="The kitchen before cleaning" width="1200" height="900" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="ba-label ba-label-before" aria-hidden="true">Before</span>
+                                <span class="ba-label ba-label-after" aria-hidden="true">After</span>
+                                <span class="ba-handle" aria-hidden="true">
+                                    <span class="ba-handle-knob">
+                                        <svg viewBox="0 0 24 24" fill="none"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </span>
+                                </span>
+                                <input class="ba-range" type="range" min="0" max="100" value="50" aria-labelledby="ba-title-kitchen" aria-describedby="gallery-hint">
+                            </div>
+                            <figcaption class="ba-caption">
+                                <span class="ba-category" data-edit="home/gallery/kitchens/kitchen/category">Kitchen</span>
+                                <h3 class="ba-title" data-edit="home/gallery/kitchens/kitchen/title" id="ba-title-kitchen">Kitchen Reset</h3>
+                                <p class="ba-text" data-edit="home/gallery/kitchens/kitchen/text">Piled-up dishes, crumbs and a cluttered floor turned into clear counters, a spotless sink and freshly mopped tile.</p>
+                            </figcaption>
+                        </figure>
+                        </div>
+                        <div class="gallery-group" data-edit-list="home/gallery/bathrooms">
+                        <figure class="ba-item" data-category="bathrooms" data-edit-item="bathroom">
+                            <div class="ba-compare">
+                                <picture class="ba-image ba-after">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-bathroom-after-m.webp" type="image/webp">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-bathroom-after-m.jpg" type="image/jpeg">
+                                    <source srcset="images/gallery/gallery-bathroom-after.webp" type="image/webp">
+                                    <img data-edit-image="home/gallery/bathrooms/bathroom/after" src="images/gallery/gallery-bathroom-after.jpg" alt="The bathroom after a Bright Haven cleaning" width="1200" height="900" loading="lazy" decoding="async">
+                                </picture>
+                                <picture class="ba-image ba-before">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-bathroom-before-m.webp" type="image/webp">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-bathroom-before-m.jpg" type="image/jpeg">
+                                    <source srcset="images/gallery/gallery-bathroom-before.webp" type="image/webp">
+                                    <img data-edit-image="home/gallery/bathrooms/bathroom/before" src="images/gallery/gallery-bathroom-before.jpg" alt="The bathroom before cleaning" width="1200" height="900" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="ba-label ba-label-before" aria-hidden="true">Before</span>
+                                <span class="ba-label ba-label-after" aria-hidden="true">After</span>
+                                <span class="ba-handle" aria-hidden="true">
+                                    <span class="ba-handle-knob">
+                                        <svg viewBox="0 0 24 24" fill="none"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </span>
+                                </span>
+                                <input class="ba-range" type="range" min="0" max="100" value="50" aria-labelledby="ba-title-bathroom" aria-describedby="gallery-hint">
+                            </div>
+                            <figcaption class="ba-caption">
+                                <span class="ba-category" data-edit="home/gallery/bathrooms/bathroom/category">Bathroom</span>
+                                <h3 class="ba-title" data-edit="home/gallery/bathrooms/bathroom/title" id="ba-title-bathroom">Bathroom Deep Clean</h3>
+                                <p class="ba-text" data-edit="home/gallery/bathrooms/bathroom/text">Water-spotted glass, a crowded vanity and dirty floors brought back to a bright, fresh bathroom.</p>
+                            </figcaption>
+                        </figure>
+                        </div>
+                        <div class="gallery-group" data-edit-list="home/gallery/living">
+                        <figure class="ba-item" data-category="living" data-edit-item="living">
+                            <div class="ba-compare">
+                                <picture class="ba-image ba-after">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-living-room-after-m.webp" type="image/webp">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-living-room-after-m.jpg" type="image/jpeg">
+                                    <source srcset="images/gallery/gallery-living-room-after.webp" type="image/webp">
+                                    <img data-edit-image="home/gallery/living/living/after" src="images/gallery/gallery-living-room-after.jpg" alt="The living room after a Bright Haven cleaning" width="1200" height="900" loading="lazy" decoding="async">
+                                </picture>
+                                <picture class="ba-image ba-before">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-living-room-before-m.webp" type="image/webp">
+                                    <source media="(max-width: 47.99rem)" srcset="images/gallery/gallery-living-room-before-m.jpg" type="image/jpeg">
+                                    <source srcset="images/gallery/gallery-living-room-before.webp" type="image/webp">
+                                    <img data-edit-image="home/gallery/living/living/before" src="images/gallery/gallery-living-room-before.jpg" alt="The living room before cleaning" width="1200" height="900" loading="lazy" decoding="async">
+                                </picture>
+                                <span class="ba-label ba-label-before" aria-hidden="true">Before</span>
+                                <span class="ba-label ba-label-after" aria-hidden="true">After</span>
+                                <span class="ba-handle" aria-hidden="true">
+                                    <span class="ba-handle-knob">
+                                        <svg viewBox="0 0 24 24" fill="none"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                    </span>
+                                </span>
+                                <input class="ba-range" type="range" min="0" max="100" value="50" aria-labelledby="ba-title-living" aria-describedby="gallery-hint">
+                            </div>
+                            <figcaption class="ba-caption">
+                                <span class="ba-category" data-edit="home/gallery/living/living/category">Living Areas</span>
+                                <h3 class="ba-title" data-edit="home/gallery/living/living/title" id="ba-title-living">Living Room Refresh</h3>
+                                <p class="ba-text" data-edit="home/gallery/living/living/text">Toys, clutter and dust cleared away, cushions straightened and floors vacuumed &mdash; ready to relax in.</p>
+                            </figcaption>
+                        </figure>
+                        </div>
+                    </div>
+
+                    <div class="gallery-nav">
+                        <p class="gallery-hint" id="gallery-hint">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span data-edit="home/gallery/hint">Drag the divider to compare</span>
+                        </p>
+                        <!-- Shown by javascript/script.js when there are 2 or more photos; it fills in the "1 / 3" numbers -->
+                        <div class="gallery-controls" hidden>
+                            <button class="gallery-arrow" type="button" data-gallery-prev aria-label="Previous before and after">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <span class="gallery-count"><span data-gallery-current></span> / <span data-gallery-total></span></span>
+                            <button class="gallery-arrow" type="button" data-gallery-next aria-label="Next before and after">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Wave into the About section, so the gallery background runs right into it -->
+            <svg class="divider divider-bottom divider-from-surface" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="divider-back" d="M500 80.7C358 68 0 4 0 4V0h1000v84.7c-216 23.3-358 8.6-500-4Z"/><path class="divider-mid" d="M500 65.7C358 53 0 4 0 4V0h1000v62.7c-216 23.3-358 15.6-500 3Z"/><path class="divider-front" d="M500 50.7C358 38 0 4 0 4V0h1000v40.7C784 64 642 63.3 500 50.7Z"/></svg>
+        </section>
+
+        <!-- ============================== About ============================== -->
+        <!-- [SAMPLE] About copy and promises are demo copy. Replace with the client's real story before launch.
+             The two floating cards are a decorative illustration (hidden from screen readers), not real records. -->
+        <section class="section about" id="about" aria-labelledby="about-title">
+            <!-- Decorative floating sparkles -->
+            <div class="sparkles" aria-hidden="true">
+                <span class="sparkle sparkle-1"></span>
+                <span class="sparkle sparkle-2"></span>
+                <span class="sparkle sparkle-3"></span>
+                <span class="sparkle sparkle-4"></span>
+                <span class="sparkle sparkle-5"></span>
+                <span class="sparkle sparkle-6"></span>
+                <span class="sparkle sparkle-7"></span>
+            </div>
+            <!-- Pause / play the floating sparkles (WCAG 2.2.2): pressed = paused -->
+            <button class="motion-toggle sparkles-toggle" type="button" data-sparkles-pause aria-pressed="false">
+                <span class="visually-hidden">Pause sparkle animation</span>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5Z"/></svg>
+            </button>
+            <div class="section-inner about-layout">
+                <div class="about-media">
+                    <picture class="about-photo">
+                        <source media="(max-width: 47.99rem)" srcset="images/about/about-cleaner-m.webp" type="image/webp">
+                        <source media="(max-width: 47.99rem)" srcset="images/about/about-cleaner-m.jpg" type="image/jpeg">
+                        <source srcset="images/about/about-cleaner.webp" type="image/webp">
+                        <img data-edit-image="home/about/image" src="images/about/about-cleaner.jpg" alt="Smiling Bright Haven cleaner holding a caddy of supplies" width="900" height="1200" loading="lazy" decoding="async">
+                    </picture>
+
+                    <div class="about-notice" aria-hidden="true" data-edit-section="home/aboutCards">
+                        <span class="about-notice-avatar">B</span>
+                        <span class="about-notice-text"><strong data-edit="home/aboutCards/noticeTitle">Cleaning complete</strong> <span data-edit="home/aboutCards/noticeText">Photos sent to you &middot; 11:42 am</span></span>
+                        <span class="about-notice-check"><svg viewBox="0 0 24 24" fill="none"><path d="m6 12.5 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+
+                    <div class="about-visit" aria-hidden="true" data-edit-section="home/aboutCards">
+                        <div class="about-visit-top">
+                            <span data-edit="home/aboutCards/visitLabel">Visit #1052</span>
+                            <span class="about-visit-tag" data-edit="home/aboutCards/visitTime">Today, 9 am</span>
+                        </div>
+                        <div class="about-visit-title" data-edit="home/aboutCards/visitHome">The Rivera Home</div>
+                        <ul class="about-visit-list">
+                            <li><span data-edit="home/aboutCards/room1">Kitchen</span><span class="about-visit-done">Done</span></li>
+                            <li><span data-edit="home/aboutCards/room2">Bathrooms (2)</span><span class="about-visit-done">Done</span></li>
+                            <li><span data-edit="home/aboutCards/room3">Living areas</span><span class="about-visit-done">Done</span></li>
+                            <li><span data-edit="home/aboutCards/room4">Inside the oven</span><span class="about-visit-done">Done</span></li>
+                        </ul>
+                        <div class="about-visit-team">
+                            <span data-edit="home/aboutCards/teamLabel">Your team</span>
+                            <strong data-edit="home/aboutCards/teamNames">Ana &amp; Luis</strong>
+                        </div>
+                        <p class="about-visit-bar" data-edit="home/aboutCards/visitBar">Same team every visit</p>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <p class="about-eyebrow" data-edit="home/about/eyebrow">About Bright Haven</p>
+                    <h2 class="about-title" id="about-title">
+                        <span class="about-title-strong" data-edit="home/about/line1">We clean it.</span>
+                        <span class="about-title-strong" data-edit="home/about/line2">You get your</span>
+                        <span class="about-title-light" data-edit="home/about/line3">weekend back.</span>
+                    </h2>
+                    <p class="about-text" data-edit="home/about/text">We&rsquo;re a local, family-run team built on one idea: cleaning should give you time back, not add one more thing to manage.</p>
+
+                    <ul class="about-checks" data-edit-list="home/about/checks">
+                        <li data-edit-item="c1" data-edit="home/about/checks/c1/text">The same trained, background-checked team every visit</li>
+                        <li data-edit-item="c2" data-edit="home/about/checks/c2/text">We bring every supply, all family- and pet-safe</li>
+                        <li data-edit-item="c3" data-edit="home/about/checks/c3/text">A room-by-room checklist so nothing gets missed</li>
+                        <li data-edit-item="c4" data-edit="home/about/checks/c4/text">Missed a spot? We come back free within 24 hours</li>
+                    </ul>
+
+                    <a class="button about-cta" data-edit-href="home/about/buttonTarget" href="#contact" data-quote-link>
+                        <span data-edit="home/about/button">Get a Free Quote</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== Contact ============================== -->
+        <section class="section has-divider contact" id="contact" aria-labelledby="contact-title">
+            <svg class="divider divider-top divider-from-surface" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="divider-back" d="M0 0v99.7C62 69 122.4 48.7 205 66c83.8 17.6 160.5 20.4 240-12 54-22 110-26 173-10a392.2 392.2 0 0 0 222-5c55-17 110.3-36.9 160-27.2V0H0Z"/><path class="divider-front" d="M0 0v74.7C62 44 122.4 28.7 205 46c83.8 17.6 160.5 25.4 240-7 54-22 110-21 173-5 76.5 19.4 146.5 23.3 222 0 55-17 110.3-31.9 160-22.2V0H0Z"/></svg>
+            <div class="section-inner contact-layout">
+                <div class="contact-info">
+                    <p class="eyebrow" data-edit="home/contact/eyebrow">Contact Us</p>
+                    <h2 class="section-title" id="contact-title"><span data-edit="home/contact/heading">Let&rsquo;s Get Your Space</span> <span class="text-gradient" data-edit="home/contact/headingAccent">Sparkling</span></h2>
+                    <p class="section-intro" data-edit="home/contact/text">Have a question, or want a free quote for a cleaning? Call, text or send us a message.</p>
+
+                    <ul class="contact-methods">
+                        <li>
+                            <a class="contact-method" href="tel:+15550100155" data-edit-tel="site/contact/phone">
+                                <span class="contact-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                                <span><span class="contact-method-label" data-edit="home/contact/callLabel">Call us</span> <span data-edit="site/contact/phone">(555) 010-0155</span></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact-method" href="sms:+15550100155" data-edit-sms="site/contact/phone">
+                                <span class="contact-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                                <span><span class="contact-method-label" data-edit="home/contact/textLabel">Text us</span> <span data-mirror="site/contact/phone">(555) 010-0155</span></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact-method" href="mailto:hello@brighthaven.example" data-edit-mailto="site/contact/email">
+                                <span class="contact-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                                <span><span class="contact-method-label" data-edit="home/contact/emailLabel">Email us</span> <span data-edit="site/contact/email">hello@brighthaven.example</span></span>
+                            </a>
+                        </li>
+                        <li>
+                            <p class="contact-method">
+                                <span class="contact-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                                <span><span class="contact-method-label" data-edit="home/contact/hoursLabel">Hours</span> <span data-edit="site/contact/hours">Mon &ndash; Sat: 8:00 am &ndash; 6:00 pm</span></span>
+                            </p>
+                        </li>
+                    </ul>
+
+                    <!-- [SAMPLE] Service area map.
+                         The Google Map is a heavy embed, so it only loads when the visitor scrolls near it (javascript/script.js). -->
+                    <div class="contact-map" id="service-areas" data-edit-section="home/map" data-edit-map-embed="home/map/place" data-map-src="https://www.google.com/maps?q=Houston,+TX&amp;z=9&amp;output=embed">
+                        <iframe title="Map of Houston, Texas, the Bright Haven Cleaning service area" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+                        <div class="contact-map-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                            <span>Map of our service area</span>
+                        </div>
+                        <p class="contact-map-label">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+                            <span data-edit="home/map/label">Serving Houston &amp; surrounding cities</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-card" data-hide-mobile-bar>
+                    <!-- Each heading, label and button has two wordings: one for a question, one for a quote.
+                         CSS shows the right one for the chosen tab (styles.css, "Question or quote"). -->
+                    <h3 class="contact-card-title"><span class="contact-when-question" data-edit="home/form/titleQuestion">Send Us a Message</span><span class="contact-when-quote" data-edit="home/form/titleQuote">Request a Free Quote</span></h3>
+
+                    <!-- Contact form: goes to the owner's email. Not connected to a form service yet. -->
+                    <form class="contact-form" id="contact-form" action="#" method="post" novalidate>
+                        <!-- Tabs: "General Question" is fixed and always first. After it comes one tab per service,
+                             in the same order as the service cards (.contact-topic-services, add and remove with the services). -->
+                        <fieldset class="contact-topics">
+                            <legend class="form-label" data-edit="home/form/topicsLabel">What can we help with?</legend>
+                            <div class="contact-topic-list">
+                                <div class="contact-topic contact-topic-general"><input id="contact-topic-general" type="radio" name="topic" value="General Question" checked data-edit-attr="value:home/form/generalTopic"><label for="contact-topic-general" data-edit="home/form/generalTopic">General Question</label></div>
+                                <div class="contact-topic-services" data-edit-list="home/services/items">
+                                    <div class="contact-topic" data-edit-item="standard"><input id="contact-topic-standard" type="radio" name="topic" value="Standard Cleaning" data-edit-attr="value:home/services/items/standard/name"><label for="contact-topic-standard" data-mirror="home/services/items/standard/name">Standard Cleaning</label></div>
+                                    <div class="contact-topic" data-edit-item="deep"><input id="contact-topic-deep" type="radio" name="topic" value="Deep Cleaning" data-edit-attr="value:home/services/items/deep/name"><label for="contact-topic-deep" data-mirror="home/services/items/deep/name">Deep Cleaning</label></div>
+                                    <div class="contact-topic" data-edit-item="move"><input id="contact-topic-move" type="radio" name="topic" value="Move-In / Move-Out" data-edit-attr="value:home/services/items/move/name"><label for="contact-topic-move" data-mirror="home/services/items/move/name">Move-In / Move-Out</label></div>
+                                    <div class="contact-topic" data-edit-item="construction"><input id="contact-topic-construction" type="radio" name="topic" value="Post-Construction" data-edit-attr="value:home/services/items/construction/name"><label for="contact-topic-construction" data-mirror="home/services/items/construction/name">Post-Construction</label></div>
+                                    <div class="contact-topic" data-edit-item="office"><input id="contact-topic-office" type="radio" name="topic" value="Office &amp; Commercial" data-edit-attr="value:home/services/items/office/name"><label for="contact-topic-office" data-mirror="home/services/items/office/name">Office &amp; Commercial</label></div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="contact-fields">
+                            <div class="form-field">
+                                <label class="form-label" for="contact-name" data-edit="home/form/nameLabel">Your name</label>
+                                <input class="form-input" id="contact-name" name="name" type="text" autocomplete="name" required data-edit-attr="data-error:home/form/nameError" data-error="Please enter your name.">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="contact-phone" data-edit="home/form/phoneLabel">Phone</label>
+                                <input class="form-input" id="contact-phone" name="phone" type="tel" autocomplete="tel" required data-edit-attr="data-error:home/form/phoneError" data-error="Please enter your phone number.">
+                            </div>
+                            <div class="form-field contact-field-full">
+                                <label class="form-label" for="contact-email" data-edit="home/form/emailLabel">Email</label>
+                                <input class="form-input" id="contact-email" name="email" type="email" autocomplete="email" required data-edit-attr="data-error:home/form/emailError" data-error="Please enter a valid email address.">
+                            </div>
+                        </div>
+                        <!-- Quote details: only shown (and only sent) when a cleaning tab is chosen -->
+                        <fieldset class="contact-quote">
+                            <legend class="form-label contact-quote-title" data-edit="home/form/quoteLabel">About the cleaning</legend>
+                            <div class="contact-fields">
+                                <div class="form-field">
+                                    <label class="form-label" for="contact-zip" data-edit="home/form/zipLabel">ZIP code</label>
+                                    <input class="form-input" id="contact-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required data-edit-attr="data-error:home/form/zipError" data-error="Please enter the ZIP code of the place to clean.">
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="contact-size" data-edit="home/form/sizeLabel">Size of the space</label>
+                                    <div class="form-select-wrap">
+                                        <select class="form-input form-select" id="contact-size" name="size" required data-edit-attr="data-error:home/form/sizeError" data-error="Please choose the size of the space.">
+                                            <option value="" data-edit="home/form/sizeChoose">Choose a size</option>
+                                            <option data-edit="home/form/size1">Under 1,000 sq ft</option>
+                                            <option data-edit="home/form/size2">1,000 &ndash; 2,000 sq ft</option>
+                                            <option data-edit="home/form/size3">2,000 &ndash; 3,000 sq ft</option>
+                                            <option data-edit="home/form/size4">Over 3,000 sq ft</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="contact-date"><span data-edit="home/form/dateLabel">Preferred date</span> <span class="form-optional" data-edit="home/form/optional">(optional)</span></label>
+                                    <input class="form-input" id="contact-date" name="date" type="date">
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="contact-frequency" data-edit="home/form/frequencyLabel">How often</label>
+                                    <div class="form-select-wrap">
+                                        <select class="form-input form-select" id="contact-frequency" name="frequency">
+                                            <option data-edit="home/form/often1">One time</option>
+                                            <option data-edit="home/form/often2">Weekly</option>
+                                            <option data-edit="home/form/often3">Every 2 weeks</option>
+                                            <option data-edit="home/form/often4">Monthly</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="form-field">
+                            <label class="form-label" for="contact-message"><span class="contact-when-question" data-edit="home/form/messageQuestion">Your question</span><span class="contact-when-quote"><span data-edit="home/form/messageQuote">Anything else we should know?</span> <span class="form-optional" data-mirror="home/form/optional">(optional)</span></span></label>
+                            <textarea class="form-input form-textarea" id="contact-message" name="message" rows="4" required data-edit-attr="data-error:home/form/messageError" data-error="Please write your question."></textarea>
+                        </div>
+                        <!-- Honeypot: hidden from people, bots fill it in -->
+                        <p class="visually-hidden" aria-hidden="true">
+                            <label for="contact-company-website">Leave this field empty</label> <input id="contact-company-website" type="text" name="company-website" tabindex="-1" autocomplete="off">
+                        </p>
+                        <p class="form-error" id="contact-error" role="alert"></p>
+                        <button class="button button-block" type="submit">
+                            <span class="contact-when-question" data-edit="home/form/buttonQuestion">Send My Question</span><span class="contact-when-quote" data-edit="home/form/buttonQuote">Get My Free Quote</span>
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </form>
+
+                    <div class="contact-success" data-contact-success hidden>
+                        <h4 class="contact-success-title" tabindex="-1"><span class="contact-when-question" data-edit="home/form/successQuestion">Message sent!</span><span class="contact-when-quote" data-edit="home/form/successQuote">Quote request sent!</span></h4>
+                        <p data-edit="home/form/successText">Thanks for reaching out. We&rsquo;ll get back to you within one business day.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================== Footer ============================== -->
+    <footer class="site-footer has-divider">
+            <svg class="divider divider-top divider-from-white" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="divider-back" d="M500 80.7C358 68 0 4 0 4V0h1000v84.7c-216 23.3-358 8.6-500-4Z"/><path class="divider-mid" d="M500 65.7C358 53 0 4 0 4V0h1000v62.7c-216 23.3-358 15.6-500 3Z"/><path class="divider-front" d="M500 50.7C358 38 0 4 0 4V0h1000v40.7C784 64 642 63.3 500 50.7Z"/></svg>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <p class="footer-logo">
+                    <img class="logo-image" data-edit-image="site/business/logo" data-edit-show="site/business/logo" alt="" width="176" height="48" decoding="async" hidden>
+                <svg class="logo-mark" data-edit-hide="site/business/logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <circle cx="24" cy="24" r="23" fill="url(#logo-gradient-footer)"/>
+                        <path d="M24 11c3.5 4 5.5 7.5 5.5 11a5.5 5.5 0 0 1-11 0c0-3.5 2-7 5.5-11Z" fill="#ffffff"/>
+                        <path d="M14 30c2.5 4.5 6 7 10 7s7.5-2.5 10-7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="m35 12 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="#ffffff"/>
+                        <defs>
+                            <linearGradient id="logo-gradient-footer" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop class="logo-stop-start"/>
+                                <stop class="logo-stop-end" offset="1"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text"><span data-mirror="site/business/logoName">Bright Haven</span><small data-mirror="site/business/tagline">Cleaning Services</small></span>
+                </p>
+                <p class="footer-text" data-edit="site/footer/text">Professional home and office cleaning across Houston and the surrounding cities, with trained, trusted cleaners and plans built around your budget.</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer">
+                <h2 class="footer-title">Explore</h2>
+                <ul class="footer-list">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#results" data-edit-section="home/gallery">Gallery</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-contact">
+                <h2 class="footer-title">Get in Touch</h2>
+                <ul class="footer-list">
+                    <li><a href="tel:+15550100155" data-edit-tel="site/contact/phone" data-mirror="site/contact/phone">(555) 010-0155</a></li>
+                    <li><a href="mailto:hello@brighthaven.example" data-edit-mailto="site/contact/email" data-mirror="site/contact/email">hello@brighthaven.example</a></li>
+                    <li data-mirror="site/contact/hours">Mon &ndash; Sat: 8:00 am &ndash; 6:00 pm</li>
+                    <li data-edit="site/contact/area">Houston, TX &amp; surrounding areas</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span data-year>2026</span> <span data-mirror="site/business/name">Bright Haven Cleaning</span>. All rights reserved.</p>
+            <ul class="footer-legal">
+                <li><a href="privacy-policy/">Privacy Policy</a></li>
+                <li><a href="accessibility/">Accessibility</a></li>
+            </ul>
+            <p>Website by <a href="https://migsflow.com/" target="_blank" rel="noopener">MigsFlow</a></p>
+        </div>
+        <a class="back-to-top" href="#top">
+            <span class="visually-hidden">Back to top</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M10 16V4m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </footer>
+
+    <!-- Phone-only quick contact bar. Hidden while the hero or contact form is on screen. -->
+    <nav class="mobile-bar" aria-label="Quick contact" data-mobile-bar>
+        <a class="mobile-bar-link" href="tel:+15550100155" data-edit-tel="site/contact/phone">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span data-edit="site/phoneBar/call">Call</span>
+        </a>
+        <a class="mobile-bar-link" href="sms:+15550100155" data-edit-sms="site/contact/phone">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span data-edit="site/phoneBar/text">Text</span>
+        </a>
+        <a class="mobile-bar-link mobile-bar-quote" data-edit-href="site/phoneBar/buttonTarget" href="#contact" data-quote-link>
+            <span data-edit="site/phoneBar/button">Get a Quote</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </nav>
+
+</body>
+</html>

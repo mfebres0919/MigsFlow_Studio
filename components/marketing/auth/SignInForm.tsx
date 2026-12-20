@@ -26,13 +26,17 @@ type Kind = "login" | "signup";
 const words: Record<Kind, { send: string; intro: string }> = {
   login: {
     send: "Email me a sign-in code",
-    intro: `No password needed: we email you a ${CODE_LENGTH}-digit code each time.`,
+    intro: `No password needed: we email you an ${CODE_LENGTH}-digit code each time.`,
   },
   signup: {
     send: "Create my account",
-    intro: `No password needed: we email you a ${CODE_LENGTH}-digit code to confirm it's you.`,
+    intro: `No password needed: we email you an ${CODE_LENGTH}-digit code.`,
   },
 };
+
+/** After this long without a pass from the bot check, say it's taking too long (Miguelle, 2026-12-20:
+    Firefox's tracking protection can stall it with no error, leaving the page waiting forever). */
+const SLOW_CHECK_MS = 15_000;
 
 /** How long before "Send a new code" works again. Supabase allows one email per minute per address. */
 const RESEND_SECONDS = 60;
@@ -59,8 +63,19 @@ export default function SignInForm({ kind }: { kind: Kind }) {
   const turnstile = useRef<TurnstileHandle>(null);
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [captchaFailed, setCaptchaFailed] = useState(false);
+  const [captchaSlow, setCaptchaSlow] = useState(false);
+  // Cloudflare is showing its "Verify you are human" box: waiting on the visitor, not stuck.
+  const [captchaBox, setCaptchaBox] = useState(false);
   // Ready to send: either the check has given a pass, or no check is set up.
   const ready = !turnstileSiteKey || Boolean(captcha);
+
+  // Waiting on the bot check: after SLOW_CHECK_MS, show the "taking too long" message.
+  // Starts again each time a pass is used up and a new one is needed.
+  useEffect(() => {
+    if (!turnstileSiteKey || ready || captchaFailed) return;
+    const timer = window.setTimeout(() => setCaptchaSlow(true), SLOW_CHECK_MS);
+    return () => window.clearTimeout(timer);
+  }, [ready, captchaFailed]);
 
   // Counts down the "Send a new code" wait, one second at a time.
   useEffect(() => {
@@ -209,8 +224,15 @@ export default function SignInForm({ kind }: { kind: Kind }) {
   const check = (
     <>
       {turnstileSiteKey && !ready && !captchaFailed && (
-        <p role="status" className="text-center text-sm text-fg-muted">
-          Running a quick security check…
+        <p
+          role="status"
+          className={`text-center text-sm ${captchaSlow && !captchaBox ? "font-medium text-warning" : "text-fg-muted"}`}
+        >
+          {captchaBox
+            ? "Tick the box below to continue."
+            : captchaSlow
+              ? "The security check is taking too long. Refresh the page, or try another browser. Strict privacy settings (like Firefox's strict tracking protection) can block it."
+              : "Running a quick security check…"}
         </p>
       )}
       {captchaFailed && (
@@ -223,9 +245,13 @@ export default function SignInForm({ kind }: { kind: Kind }) {
         ref={turnstile}
         onToken={(token) => {
           setCaptcha(token);
-          if (token) setCaptchaFailed(false);
+          if (token) {
+            setCaptchaFailed(false);
+            setCaptchaSlow(false);
+          }
         }}
         onError={() => setCaptchaFailed(true)}
+        onInteractive={setCaptchaBox}
       />
     </>
   );
@@ -242,9 +268,9 @@ export default function SignInForm({ kind }: { kind: Kind }) {
             </span>
             <h2 className="font-display text-xl font-medium">Check your email</h2>
             <p className="text-fg-muted">
-              {kind === "login" ? "If there's an account for " : `We sent a ${CODE_LENGTH}-digit code to `}
+              {kind === "login" ? "If there's an account for " : `We sent an ${CODE_LENGTH}-digit code to `}
               <span className="font-medium break-all text-fg">{values.email.trim()}</span>
-              {kind === "login" ? `, we sent it a ${CODE_LENGTH}-digit code.` : "."} It expires in one hour.
+              {kind === "login" ? `, we sent it an ${CODE_LENGTH}-digit code.` : "."} It expires in one hour.
             </p>
           </div>
 
@@ -323,13 +349,13 @@ export default function SignInForm({ kind }: { kind: Kind }) {
     kind === "signup"
       ? ([
           { name: "name", label: "Your name", type: "text", autoComplete: "name" },
-          { name: "business", label: "Business or organization name", type: "text", autoComplete: "organization" },
+          { name: "business", label: "Business or organization", type: "text", autoComplete: "organization" },
           { name: "email", label: "Email address", type: "email", autoComplete: "email" },
         ] as const)
       : ([{ name: "email", label: "Email address", type: "email", autoComplete: "email" }] as const);
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-5">
       {notice && (
         <p
           role="status"
@@ -366,13 +392,15 @@ export default function SignInForm({ kind }: { kind: Kind }) {
       </div>
 
       {/* noValidate: our own messages replace the browser's, so they read the same everywhere. */}
-      <form ref={form} noValidate onSubmit={handleDetails} className="grid gap-5">
+      {/* On Create account, name and business sit side by side from sm up (a shorter page,
+          Miguelle 2026-12-20); email spans both columns. */}
+      <form ref={form} noValidate onSubmit={handleDetails} className="grid gap-4 sm:grid-cols-2">
         {fields.map((field) => {
           const inputId = `${id}-${field.name}`;
           const errorId = `${inputId}-error`;
           const error = errors[field.name];
           return (
-            <div key={field.name} className="grid gap-1.5">
+            <div key={field.name} className={`grid content-start gap-1.5 ${field.name === "email" ? "sm:col-span-2" : ""}`}>
               <label htmlFor={inputId} className="font-medium">
                 {field.label}
               </label>
@@ -396,24 +424,26 @@ export default function SignInForm({ kind }: { kind: Kind }) {
           );
         })}
 
-        <button type="submit" disabled={busy || !ready} className={`${primaryClass} mt-1`}>
+        <button type="submit" disabled={busy || !ready} className={`${primaryClass} mt-1 sm:col-span-2`}>
           {busy ? "Sending…" : words[kind].send}
           <ArrowRight aria-hidden="true" className="size-4" />
         </button>
         {problem && (
-          <p role="alert" className="text-center text-sm font-medium text-danger">
+          <p role="alert" className="text-center text-sm font-medium text-danger sm:col-span-2">
             {problem}
           </p>
         )}
-        <p className="text-center text-sm text-fg-muted">{words[kind].intro}</p>
-        {kind === "signup" && (
-          <p className="text-center text-sm text-fg-muted">
-            How we handle your details:{" "}
-            <Link href="/privacy" className="font-medium text-signal underline-offset-4 hover:underline">
-              Privacy policy
-            </Link>
-          </p>
-        )}
+        <p className="text-center text-sm text-fg-muted sm:col-span-2">
+          {words[kind].intro}
+          {kind === "signup" && (
+            <>
+              {" "}
+              <Link href="/privacy" className="font-medium text-signal underline-offset-4 hover:underline">
+                Privacy policy
+              </Link>
+            </>
+          )}
+        </p>
       </form>
       {check}
     </div>

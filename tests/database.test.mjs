@@ -218,6 +218,28 @@ check(r.rows?.length === 1, "A can open the website A bought");
 r = await as(A, { aal: "aal2" }, `select kind from public.activity where website_id = $1`, [first]);
 check(r.rows?.some((row) => row.kind === "purchased"), "the purchase shows in A's activity");
 
+// Trying another template on the practice website (0006).
+const sw = `select public.switch_practice_template('cleaning-brighthaven', '{"site":{"x":1}}'::jsonb, '#1d5fd1') as id`;
+r = await as(A, { aal: "aal2" }, sw);
+check(r.rows?.[0]?.id === aSite, "A switches A's practice website to another template " + (r.error ?? ""));
+r = await as(A, { aal: "aal2" }, `select template_id, draft, status, published from public.websites where id = $1`, [aSite]);
+check(r.rows?.[0]?.template_id === "cleaning-brighthaven" && r.rows[0].draft.site.x === 1 && r.rows[0].status === "draft" && r.rows[0].published === null, "the practice website starts over on the new template");
+r = await as(A, { aal: "aal2" }, `select template_id from public.websites where id = $1`, [first]);
+check(r.rows?.[0]?.template_id !== "cleaning-brighthaven", "a bought website is never switched");
+r = await as(null, {}, sw);
+check(Boolean(r.error), "signed-out visitors can't switch templates");
+r = await as(A, { aal: "aal2" }, `update public.websites set template_id = 'x' where id = '${aSite}' returning id`);
+check(Boolean(r.error) || r.rows.length === 0, "customers still can't change template_id directly");
+
+// Hiding a website from the My Websites list (0006).
+const before = (await db.query(`select updated_at from public.websites where id = $1`, [aSite])).rows[0].updated_at;
+r = await as(A, { aal: "aal2" }, `update public.websites set hidden = true where id = $1 returning hidden`, [aSite]);
+check(r.rows?.[0]?.hidden === true, "A can hide A's website " + (r.error ?? ""));
+const after = (await db.query(`select updated_at from public.websites where id = $1`, [aSite])).rows[0].updated_at;
+check(String(before) === String(after), "hiding doesn't change 'Last edited'");
+r = await as(B, {}, `update public.websites set hidden = false where id = $1 returning id`, [aSite]);
+check(!r.error && r.rows.length === 0, "B can't unhide A's website");
+
 assert.deepEqual(failures, [], "these database promises were broken");
 await db.close();
 });

@@ -84,7 +84,7 @@ export default function PricingHero({ lowest, hosting }: PricingHeroProps) {
             className="mt-7 font-display text-[2.3rem] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-6xl"
           >
             Pay once for your{" "}
-            <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">website</span>
+            <span className="inline-block -rotate-2 rounded-full bg-white px-[0.35em] text-accent">website</span>
           </h1>
           <p className="mx-auto mt-7 max-w-xl text-lg text-white/90 sm:text-xl">
             No monthly fee for your website. Add hosting only if you want us to keep it online for you.

@@ -98,7 +98,7 @@ function checkSections(
 export function findPublishIssues(template: TemplateDefinition, content: SiteContent): PublishIssue[] {
   const { schema, starterContent } = template;
   return [
-    ...checkSections(schema.site, SITE_SCOPE, "Site-wide settings", content.site, starterContent.site),
+    ...checkSections(schema.site, SITE_SCOPE, "Site settings", content.site, starterContent.site),
     ...schema.pages.flatMap((page) =>
       checkSections(
         page.sections.filter((section) => !isHidden(content, page.key, section.key)),
@@ -109,4 +109,21 @@ export function findPublishIssues(template: TemplateDefinition, content: SiteCon
       ),
     ),
   ];
+}
+
+/**
+ * How many must-change details this content has in all, counting only
+ * sections that are switched on. The editor's "Website setup" progress
+ * (2026-12-16) shows this minus the required issues as "done".
+ */
+export function countRequiredFields(template: TemplateDefinition, content: SiteContent): number {
+  const count = (sections: SectionSchema[]) =>
+    sections.reduce((total, section) => total + section.fields.filter((field) => field.publishCheck === "required").length, 0);
+  return (
+    count(template.schema.site) +
+    template.schema.pages.reduce(
+      (total, page) => total + count(page.sections.filter((section) => !isHidden(content, page.key, section.key))),
+      0,
+    )
+  );
 }

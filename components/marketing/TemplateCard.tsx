@@ -52,7 +52,7 @@ export default function TemplateCard({ template, first = false, boxed = false }:
             </p>
           )}
         </div>
-        <p className="shrink-0 rounded-full bg-pop px-3.5 py-1 font-display text-base font-extrabold text-pop-ink shadow-md">
+        <p className="shrink-0 rounded-full bg-brand-gradient px-3.5 py-1 font-display text-base font-extrabold text-white shadow-md">
           <span className="sr-only">Price: </span>
           {formatPrice(template.priceCents)}
         </p>
@@ -85,7 +85,7 @@ export default function TemplateCard({ template, first = false, boxed = false }:
             lit ? "transition-colors duration-300 group-hover:bg-accent dark:group-hover:bg-accent" : ""
           }`}
         >
-          <span className="grid size-12 place-items-center rounded-full bg-pop-ink text-white transition-[background-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:bg-pop group-hover:text-pop-ink motion-reduce:transition-none dark:bg-accent">
+          <span className="grid size-12 place-items-center rounded-full bg-pop-ink text-white transition-[background-color,color,rotate] duration-300 group-hover:rotate-45 group-hover:bg-linear-to-r group-hover:from-[#0077c2] group-hover:to-accent group-hover:text-white motion-reduce:transition-none dark:bg-accent">
             <ArrowUpRight className="size-5" />
           </span>
         </span>

@@ -154,7 +154,7 @@ export default function LandingFaq({ hostingPrice, lowestPrice }: { hostingPrice
           title={
             <>
               Questions? We&rsquo;ve got{" "}
-              <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">answers</span>
+              <span className="inline-block -rotate-2 rounded-full bg-brand-gradient px-[0.35em] text-white">answers</span>
             </>
           }
           text="Everything you need to know before getting your business online."
@@ -172,15 +172,6 @@ export default function LandingFaq({ hostingPrice, lowestPrice }: { hostingPrice
         </Link>
         <div className="mt-6">
           <DemoLabel>Prototype: prices and terms are not final</DemoLabel>
-        </div>
-
-        {/* A tilted "?" card with a brand shape behind it, echoing the How it
-            works cards. Decoration only; wide screens only. */}
-        <div aria-hidden="true" className="relative mt-14 ml-6 hidden size-44 -rotate-6 lg:block">
-          <span className="absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem] bg-pop" />
-          <span className="bg-brand-gradient relative grid size-full place-items-center rounded-[1.75rem] font-display text-8xl font-extrabold text-white shadow-2xl shadow-accent/30">
-            ?
-          </span>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import AuthLayout from "@/components/marketing/auth/AuthLayout";
 import SignInForm from "@/components/marketing/auth/SignInForm";
+import SwitchLink from "@/components/marketing/auth/SwitchLink";
 
 // "/login". Signing in is passwordless (Phase 3, Milestone 3.1): a 6-digit
 // code by email, or Google. Someone already signed in is sent straight to
@@ -17,9 +17,7 @@ export default function LoginPage() {
       footer={
         <>
           New to Studio?{" "}
-          <Link href="/signup" className="font-medium text-signal underline-offset-4 hover:underline">
-            Create an account
-          </Link>
+          <SwitchLink to="/signup">Create an account</SwitchLink>
         </>
       }
     >

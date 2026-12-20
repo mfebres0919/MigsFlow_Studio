@@ -11,7 +11,7 @@ import EditorShell from "@/components/editor/EditorShell";
 import { useLoad } from "@/hooks/useLoad";
 import { getWebsite } from "@/lib/data/websites";
 import { getTemplateDefinition } from "@/templates/registry";
-import { contentMatchesSchema } from "@/templates/validate";
+import { contentMatchesSchema, withNewFields } from "@/templates/validate";
 
 // Fetches the website named in the address, handles loading / error / not
 // found, and only then opens the editor. The editor itself can therefore
@@ -54,7 +54,9 @@ export default function EditorLoader() {
     );
   }
 
-  if (!template || !contentMatchesSchema(template.schema, website.draft)) {
+  // A setting the template gained after this website was saved starts with its starter value.
+  const draft = template ? withNewFields(template, website.draft) : website.draft;
+  if (!template || !contentMatchesSchema(template.schema, draft)) {
     return (
       <main id="main" className="mx-auto max-w-3xl px-4 py-10">
         <EmptyState
@@ -67,5 +69,5 @@ export default function EditorLoader() {
     );
   }
 
-  return <EditorShell website={website} template={template} />;
+  return <EditorShell website={draft === website.draft ? website : { ...website, draft }} template={template} />;
 }

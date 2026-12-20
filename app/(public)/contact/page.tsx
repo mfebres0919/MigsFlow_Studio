@@ -50,7 +50,7 @@ export default function ContactPage() {
           </div>
           <div className="mx-auto max-w-3xl px-4 text-center motion-safe:animate-rise sm:px-6">
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-4 py-1.5 text-sm font-medium text-fg-muted">
-              <span aria-hidden="true" className="size-2 rounded-full bg-pop" />
+              <span aria-hidden="true" className="size-2 rounded-full bg-signal" />
               Contact MigsFlow Studio
             </p>
             <h1
@@ -58,7 +58,7 @@ export default function ContactPage() {
               className="mt-7 font-display text-[2.4rem] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-6xl"
             >
               Feel free to{" "}
-              <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">reach out</span>
+              <span className="inline-block -rotate-2 rounded-full bg-brand-gradient px-[0.35em] text-white">reach out</span>
             </h1>
             <p className="mx-auto mt-7 max-w-xl text-lg text-fg-muted sm:text-xl">
               Stuck on your website or have a question before you buy? Send us a message and we&apos;ll get back to you
@@ -75,7 +75,7 @@ export default function ContactPage() {
           <div className="relative">
             <span
               aria-hidden="true"
-              className="absolute -top-4 -right-2 z-10 rotate-6 rounded-full bg-pop px-4 py-2 font-display text-sm font-extrabold text-pop-ink shadow-xl sm:-right-4"
+              className="absolute -top-4 -right-2 z-10 rotate-6 rounded-full bg-brand-gradient px-4 py-2 font-display text-sm font-extrabold text-white shadow-xl sm:-right-4"
             >
               We&apos;re here to help
             </span>
@@ -101,12 +101,12 @@ export default function ContactPage() {
                 const external = href?.startsWith("http");
                 const inner = (
                   <>
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-white transition-colors group-hover:bg-pop group-hover:text-pop-ink">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-white transition-colors group-hover:bg-linear-to-r group-hover:from-[#0077c2] group-hover:to-accent group-hover:text-white">
                       <Icon aria-hidden="true" className="size-5" />
                     </span>
                     <span className="min-w-0">
                       <span className="block font-display font-extrabold tracking-tight">{title}</span>
-                      <span className="mt-0.5 block text-sm break-words text-fg-muted">{text}</span>
+                      <span className="mt-0.5 block text-sm wrap-break-word text-fg-muted">{text}</span>
                     </span>
                   </>
                 );
@@ -165,8 +165,8 @@ export default function ContactPage() {
       <section aria-labelledby="contact-cta-title" className="px-3 pb-20 sm:px-4 sm:pb-24">
         <div className="blue-panel relative isolate mx-auto max-w-7xl overflow-clip rounded-4xl px-6 py-16 text-center text-white sm:px-12 sm:py-20">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <span className="absolute -top-16 -left-12 size-60 rounded-full border-[14px] border-white/10" />
-            <span className="absolute -right-10 -bottom-14 h-44 w-28 rotate-12 rounded-[2rem] border border-white/20 bg-white/5" />
+            <span className="absolute -top-16 -left-12 size-60 rounded-full border-14 border-white/10" />
+            <span className="absolute -right-10 -bottom-14 h-44 w-28 rotate-12 rounded-4xl border border-white/20 bg-white/5" />
             <span className="absolute top-12 right-[14%] hidden size-9 rotate-12 rounded-xl bg-pop/70 md:block" />
           </div>
           <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium">
@@ -178,7 +178,7 @@ export default function ContactPage() {
             className="mx-auto mt-6 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-balance sm:text-5xl sm:leading-tight"
           >
             Ready to get your business{" "}
-            <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">online?</span>
+            <span className="inline-block -rotate-2 rounded-full bg-white px-[0.35em] text-accent">online?</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-white/90">
             Pick a design, add your details and publish. Your one-page website can be ready as soon as your words and
@@ -187,10 +187,10 @@ export default function ContactPage() {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/templates"
-              className="group inline-flex h-14 items-center gap-3 rounded-full bg-pop pr-2 pl-6 font-semibold text-pop-ink shadow-[0_16px_40px_-12px_rgb(24_201_255/0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+              className="group inline-flex h-14 items-center gap-3 rounded-full bg-white pr-2 pl-6 font-semibold text-accent shadow-[0_16px_40px_-12px_rgb(7_11_31/0.45)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
             >
               Browse templates
-              <span className="grid size-10 place-items-center rounded-full bg-pop-ink text-pop transition-transform group-hover:rotate-45 motion-reduce:transition-none">
+              <span className="grid size-10 place-items-center rounded-full bg-brand-gradient text-white transition-transform group-hover:rotate-45 motion-reduce:transition-none">
                 <ArrowUpRight aria-hidden="true" className="size-5" />
               </span>
             </Link>

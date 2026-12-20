@@ -31,7 +31,7 @@ export default function ContactForm() {
   if (state.status === "sent") {
     return (
       <div ref={thanksRef} tabIndex={-1} role="status" className="grid justify-items-center gap-4 py-10 text-center outline-none">
-        <span className="grid size-16 place-items-center rounded-2xl bg-pop text-pop-ink shadow-lg shadow-pop/30">
+        <span className="grid size-16 place-items-center rounded-2xl bg-brand-gradient text-white shadow-lg shadow-accent/30">
           <MailCheck aria-hidden="true" className="size-8" />
         </span>
         <h2 className="font-display text-2xl font-extrabold tracking-tight">Message sent!</h2>
@@ -158,10 +158,10 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="group inline-flex h-14 items-center gap-3 rounded-full bg-pop pr-2 pl-6 font-semibold text-pop-ink shadow-[0_16px_40px_-12px_rgb(24_201_255/0.55)] transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0 motion-reduce:transition-none"
+          className="group inline-flex h-14 items-center gap-3 rounded-full bg-brand-gradient pr-2 pl-6 font-semibold text-white shadow-[0_16px_40px_-12px_rgb(11_60_255/0.45)] transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0 motion-reduce:transition-none"
         >
           {pending ? "Sending…" : "Send message"}
-          <span className="grid size-10 place-items-center rounded-full bg-pop-ink text-pop transition-transform group-hover:rotate-45 motion-reduce:transition-none">
+          <span className="grid size-10 place-items-center rounded-full bg-white text-accent transition-transform group-hover:rotate-45 motion-reduce:transition-none">
             <ArrowUpRight aria-hidden="true" className="size-5" />
           </span>
         </button>

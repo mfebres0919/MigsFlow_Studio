@@ -29,7 +29,7 @@ export default function FeaturedTemplates({ featured, total }: FeaturedTemplates
         {/* A tilted sticker in the corner. Decoration: the heading says the same. */}
         <span
           aria-hidden="true"
-          className="absolute top-8 right-8 hidden rotate-6 rounded-full bg-pop px-5 py-2.5 font-display text-sm font-extrabold text-pop-ink shadow-xl lg:block"
+          className="absolute top-8 right-8 hidden rotate-6 rounded-full bg-brand-gradient px-5 py-2.5 font-display text-sm font-extrabold text-white shadow-xl lg:block"
         >
           One page. Everything you need.
         </span>

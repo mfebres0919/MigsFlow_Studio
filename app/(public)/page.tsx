@@ -63,7 +63,7 @@ export default async function Home() {
         >
           <div className="mx-auto max-w-4xl px-4 text-center motion-safe:animate-rise sm:px-6">
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-4 py-1.5 text-sm font-medium text-fg-muted">
-              <span aria-hidden="true" className="size-2 rounded-full bg-pop" />
+              <span aria-hidden="true" className="size-2 rounded-full bg-signal" />
               Ready-made websites for small business owners
             </p>
 
@@ -72,7 +72,7 @@ export default async function Home() {
               className="mt-7 font-display text-[2.4rem] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl"
             >
               A simple{" "}
-              <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">website</span>{" "}
+              <span className="inline-block -rotate-2 rounded-full bg-brand-gradient px-[0.35em] text-white">website</span>{" "}
               for your small business
             </h1>
 
@@ -84,10 +84,10 @@ export default async function Home() {
             <div className="mt-9 flex flex-wrap items-center justify-center gap-x-4 gap-y-4">
               <Link
                 href="/templates"
-                className="group inline-flex h-14 items-center gap-3 rounded-full bg-pop pr-2 pl-6 font-semibold text-pop-ink shadow-[0_16px_40px_-12px_rgb(24_201_255/0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+                className="group inline-flex h-14 items-center gap-3 rounded-full bg-brand-gradient pr-2 pl-6 font-semibold text-white shadow-[0_16px_40px_-12px_rgb(11_60_255/0.45)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
               >
                 Browse templates
-                <span className="grid size-10 place-items-center rounded-full bg-pop-ink text-pop transition-transform group-hover:rotate-45 motion-reduce:transition-none">
+                <span className="grid size-10 place-items-center rounded-full bg-white text-accent transition-transform group-hover:rotate-45 motion-reduce:transition-none">
                   <ArrowUpRight aria-hidden="true" className="size-5" />
                 </span>
               </Link>
@@ -113,7 +113,7 @@ export default async function Home() {
                 points are said in words above and below. */}
             <span
               aria-hidden="true"
-              className="absolute top-6 left-[6%] z-40 hidden -rotate-12 rounded-full bg-pop px-4 py-2 font-display text-sm font-extrabold text-pop-ink shadow-xl md:block"
+              className="absolute top-6 left-[6%] z-40 hidden -rotate-12 rounded-full bg-brand-gradient px-4 py-2 font-display text-sm font-extrabold text-white shadow-xl md:block"
             >
               No code
             </span>

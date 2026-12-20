@@ -15,6 +15,8 @@ export type WebsiteRow = {
   template_id: string;
   name: string;
   is_practice: boolean;
+  /** Added in 0006; missing until that migration is run. */
+  hidden?: boolean;
   status: string;
   has_unpublished_changes: boolean;
   address: string;
@@ -46,6 +48,7 @@ export function websiteFromRow(row: WebsiteRow): Website {
     name: row.name,
     templateId: row.template_id,
     isPractice: row.is_practice,
+    hidden: row.hidden === true,
     status: (row.status === "published" ? "published" : "draft") satisfies WebsiteStatus,
     hasUnpublishedChanges: row.has_unpublished_changes,
     address: row.address,

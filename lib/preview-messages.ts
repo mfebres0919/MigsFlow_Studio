@@ -12,7 +12,14 @@ export type PreviewFlag = { path: string; level: "required" | "recommended" };
  * flags: the fields still holding placeholders, outlined in red ("must
  * change") or yellow ("suggested") inside the editor only.
  */
-export type EditorMessage = { type: "studio:content"; content: SiteContent; pageKey: string; flags: PreviewFlag[] };
+export type EditorMessage = {
+  type: "studio:content";
+  content: SiteContent;
+  pageKey: string;
+  flags: PreviewFlag[];
+  /** HTML templates with more than one page: each page's address, so links between them work. */
+  pageUrls?: Record<string, string>;
+};
 
 /** Preview → editor. */
 export type PreviewMessage =

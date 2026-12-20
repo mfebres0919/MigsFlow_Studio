@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { CreditCard } from "lucide-react";
+import { CreditCard, ExternalLink, LayoutTemplate, Receipt, Server } from "lucide-react";
 import Badge from "@/components/ui/Badge";
-import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import DataTable from "@/components/ui/DataTable";
 import EmptyState from "@/components/ui/EmptyState";
@@ -13,13 +11,16 @@ import { useLoad } from "@/hooks/useLoad";
 import { getPurchases } from "@/lib/data/billing";
 import { getTemplates, getWebsites } from "@/lib/data/websites";
 import { formatDate, formatMoney } from "@/lib/format";
+import { hostingMonthlyCents } from "@/lib/mock/templates";
 
 const loadBilling = () => Promise.all([getPurchases(), getWebsites(), getTemplates()]);
 
-// The body of the Billing page: what was bought, the subscription, and payments with invoices.
+// The body of the Billing page: what was bought, hosting, and payments with
+// their receipts. Since Phase 4 (2026-12-14) every purchase is a real Stripe
+// payment (test payments while Stripe's test key is in use), and "View
+// receipt" opens Stripe's own receipt for it.
 export default function BillingContent() {
   const { state, reload } = useLoad(loadBilling);
-  const [notice, setNotice] = useState<string | null>(null);
 
   if (state.status === "loading") return <LoadingState label="Loading your billing details" />;
   if (state.status === "error") {
@@ -29,7 +30,7 @@ export default function BillingContent() {
   const [purchases, websites, templates] = state.data;
 
   if (purchases.length === 0) {
-    return <EmptyState icon={CreditCard} title="No purchases yet" description="Templates you buy, and their invoices, appear here." />;
+    return <EmptyState icon={CreditCard} title="No purchases yet" description="Templates you buy, and their receipts, appear here." />;
   }
 
   const templateName = (id: string) => templates.find((template) => template.id === id)?.name ?? "Unknown template";
@@ -39,7 +40,7 @@ export default function BillingContent() {
 
   return (
     <div className="grid gap-6">
-      <Card title="Your templates" description={`${purchases.length} bought, ${formatMoney(total)} in total.`}>
+      <Card icon={LayoutTemplate} title="Your templates" description={`${purchases.length} bought, ${formatMoney(total)} in total.`}>
         <DataTable
           caption="Templates you have bought"
           rows={purchases}
@@ -53,43 +54,44 @@ export default function BillingContent() {
         />
       </Card>
 
-      <Card title="Subscription">
-        <p>You have no subscription. Each template is a one-time purchase.</p>
+      <Card icon={Server} title="Hosting plan">
+        <p>You don&apos;t have a hosting plan. Each template is paid for once, and you keep it.</p>
         <p className="mt-2 text-fg-muted">
-          Optional hosting plans are not part of this prototype. If one is offered later, it will show here with its
-          renewal date.
+          Hosting with us ({formatMoney(hostingMonthlyCents)} a month) isn&apos;t available to buy yet. When it is, your
+          plan and its renewal date will show here.
         </p>
       </Card>
 
-      <Card title="Payments and invoices">
+      <Card icon={Receipt} title="Payments and receipts" description="Each receipt opens on Stripe, the payment service we use.">
         <DataTable
-          caption="Payments and invoices"
+          caption="Payments and receipts"
           rows={purchases}
           rowKey={(purchase) => purchase.id}
           columns={[
             { header: "Date", cell: (purchase) => formatDate(purchase.purchasedAt) },
-            { header: "Invoice", cell: (purchase) => purchase.invoiceNumber },
+            { header: "Receipt no.", cell: (purchase) => <span className="font-mono">{purchase.invoiceNumber}</span> },
             { header: "For", cell: (purchase) => `${templateName(purchase.templateId)} template` },
             { header: "Status", cell: () => <Badge tone="success">Paid</Badge> },
             { header: "Amount", cell: (purchase) => formatMoney(purchase.amountCents), alignRight: true },
             {
-              header: "Invoice file",
+              header: "Receipt",
               cell: (purchase) => (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setNotice(`Invoice ${purchase.invoiceNumber} cannot be downloaded: invoices are simulated in this prototype.`)}
+                // A plain link, not next/link: the address answers with a
+                // jump to Stripe, which must not be fetched ahead of a click.
+                <a
+                  href={`/dashboard/billing/receipt/${purchase.id}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong px-3.5 text-sm font-semibold whitespace-nowrap transition-colors hover:border-accent hover:bg-raised"
                 >
-                  Download<span className="sr-only"> invoice {purchase.invoiceNumber}</span>
-                </Button>
+                  View receipt
+                  <span className="sr-only"> {purchase.invoiceNumber} (opens in a new tab)</span>
+                  <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
               ),
             },
           ]}
         />
-        {/* Read aloud when a Download button is pressed. */}
-        <p role="status" className="mt-3 text-sm text-fg-muted">
-          {notice}
-        </p>
       </Card>
     </div>
   );

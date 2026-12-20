@@ -62,12 +62,12 @@ export default function FaqTabs({ groups }: { groups: FaqGroup[] }) {
               // cyan with navy text (Miguelle, 2026-12-14: every button the same).
               className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors motion-reduce:transition-none ${
                 selected
-                  ? "border-transparent bg-pop text-pop-ink shadow-[0_8px_24px_-8px_rgb(24_201_255/0.7)]"
+                  ? "border-transparent bg-brand-gradient text-white shadow-[0_8px_24px_-8px_rgb(11_60_255/0.5)]"
                   : "border-line bg-panel text-fg-muted hover:border-line-strong hover:text-fg"
               }`}
             >
               {group.label}
-              <span className={selected ? "ml-1.5 text-pop-ink/70" : "ml-1.5 text-fg-muted"}>{group.items.length}</span>
+              <span className={selected ? "ml-1.5 text-white/80" : "ml-1.5 text-fg-muted"}>{group.items.length}</span>
             </button>
           );
         })}

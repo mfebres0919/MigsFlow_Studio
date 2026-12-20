@@ -207,7 +207,7 @@ export default async function PricingPage() {
                 }`}
               >
                 {blue && (
-                  <span className="absolute -top-4 right-6 z-10 rotate-6 rounded-full bg-pop px-4 py-2 font-display text-sm font-extrabold text-pop-ink shadow-xl">
+                  <span className="absolute -top-4 right-6 z-10 rotate-6 rounded-full bg-white px-4 py-2 font-display text-sm font-extrabold text-accent shadow-xl">
                     Everything handled
                   </span>
                 )}
@@ -215,7 +215,7 @@ export default async function PricingPage() {
                 <div className="flex items-center gap-3 px-5 pt-4 pb-5">
                   <span
                     className={`grid size-10 shrink-0 place-items-center rounded-xl ${
-                      blue ? "bg-pop text-pop-ink" : "bg-accent text-white"
+                      blue ? "bg-white text-accent" : "bg-accent text-white"
                     }`}
                   >
                     <Icon aria-hidden="true" className="size-5" />
@@ -260,10 +260,10 @@ export default async function PricingPage() {
                     {blue ? (
                       <Link
                         href="/templates"
-                        className="group flex h-14 items-center justify-between gap-3 rounded-full bg-pop pr-2 pl-6 font-semibold text-pop-ink shadow-[0_16px_40px_-12px_rgb(24_201_255/0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+                        className="group flex h-14 items-center justify-between gap-3 rounded-full bg-brand-gradient pr-2 pl-6 font-semibold text-white shadow-[0_16px_40px_-12px_rgb(11_60_255/0.45)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
                       >
                         Choose a template
-                        <span className="grid size-10 place-items-center rounded-full bg-pop-ink text-pop transition-transform group-hover:rotate-45 motion-reduce:transition-none">
+                        <span className="grid size-10 place-items-center rounded-full bg-white text-accent transition-transform group-hover:rotate-45 motion-reduce:transition-none">
                           <ArrowUpRight aria-hidden="true" className="size-5" />
                         </span>
                       </Link>
@@ -317,7 +317,7 @@ export default async function PricingPage() {
             title={
               <>
                 Both plans,{" "}
-                <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">side by side</span>
+                <span className="inline-block -rotate-2 rounded-full bg-brand-gradient px-[0.35em] text-white">side by side</span>
               </>
             }
             text="Same templates and the same easy editor. The difference is who keeps your website online."
@@ -342,7 +342,7 @@ export default async function PricingPage() {
                     <span className="font-display font-extrabold sm:text-lg">Studio Essential</span>
                   </th>
                   <th scope="col" className="blue-panel p-3 text-center align-bottom text-white sm:p-5">
-                    <span className="mx-auto mb-2 grid size-9 place-items-center rounded-xl bg-pop text-pop-ink">
+                    <span className="mx-auto mb-2 grid size-9 place-items-center rounded-xl bg-brand-gradient text-white">
                       <Rocket aria-hidden="true" className="size-4" />
                     </span>
                     <span className="font-display font-extrabold sm:text-lg">Studio Plus</span>
@@ -391,7 +391,7 @@ export default async function PricingPage() {
               title={
                 <>
                   About{" "}
-                  <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">pricing</span>
+                  <span className="inline-block -rotate-2 rounded-full bg-brand-gradient px-[0.35em] text-white">pricing</span>
                 </>
               }
               text="Straight answers about what you pay and when."
@@ -427,7 +427,7 @@ export default async function PricingPage() {
           </div>
 
           <div className="max-w-2xl">
-            <p className="inline-flex -rotate-2 rounded-full bg-pop px-4 py-1.5 font-display text-sm font-extrabold text-pop-ink shadow-lg">
+            <p className="inline-flex -rotate-2 rounded-full bg-white px-4 py-1.5 font-display text-sm font-extrabold text-accent shadow-lg">
               Need more than a template?
             </p>
             <h2 id="custom-title" className="mt-5 font-display text-3xl font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-tight">
@@ -441,10 +441,10 @@ export default async function PricingPage() {
               href="https://migsflow.com"
               target="_blank"
               rel="noopener"
-              className="group mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-pop pr-2 pl-6 font-semibold text-pop-ink shadow-[0_16px_40px_-12px_rgb(24_201_255/0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+              className="group mt-8 inline-flex h-14 items-center gap-3 rounded-full bg-white pr-2 pl-6 font-semibold text-accent shadow-[0_16px_40px_-12px_rgb(7_11_31/0.45)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
             >
               Visit migsflow.com
-              <span className="grid size-10 place-items-center rounded-full bg-pop-ink text-pop transition-transform group-hover:rotate-45 motion-reduce:transition-none">
+              <span className="grid size-10 place-items-center rounded-full bg-brand-gradient text-white transition-transform group-hover:rotate-45 motion-reduce:transition-none">
                 <ArrowUpRight aria-hidden="true" className="size-5" />
               </span>
               <span className="sr-only"> (opens in a new tab)</span>

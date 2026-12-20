@@ -1,0 +1,1673 @@
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+    --slide-duration: 7s;
+    --fade-duration: 1.6s;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+/* Slideshow background: crossfade between slides, each slowly zooming */
+.hero-slides,
+.hero-slide,
+.hero-slide img {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-slides {
+    z-index: -2;
+}
+
+.hero-slide {
+    opacity: 0;
+    transition: opacity var(--fade-duration) ease-in-out;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.12);
+    will-change: transform;
+}
+
+/* Odd slides zoom in, even slides zoom out */
+.hero-slide:nth-child(odd) img {
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* is-zooming stays on through the fade-out so the outgoing slide never snaps */
+    .hero-slide.is-zooming:nth-child(odd) img {
+        animation: hero-zoom-in calc(var(--slide-duration) + var(--fade-duration) * 2) linear forwards;
+    }
+
+    .hero-slide.is-zooming:nth-child(even) img {
+        animation: hero-zoom-out calc(var(--slide-duration) + var(--fade-duration) * 2) linear forwards;
+    }
+}
+
+@keyframes hero-zoom-in {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+@keyframes hero-zoom-out {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+}
+
+/* Brand-tinted overlay keeps text readable on every photo */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Diagonal overlay: full strength on the left, fading out toward the right */
+    background:
+        linear-gradient(120deg,
+            rgba(11, 20, 38, 0.75) 0%,
+            rgba(11, 20, 38, 0.55) 40%,
+            rgba(11, 20, 38, 0.15) 75%,
+            rgba(11, 20, 38, 0) 100%),
+        linear-gradient(120deg,
+            color-mix(in srgb, var(--color-primary) 55%, transparent) 0%,
+            color-mix(in srgb, var(--color-accent) 30%, transparent) 50%,
+            color-mix(in srgb, var(--color-accent) 0%, transparent) 85%);
+}
+
+.hero-inner {
+    display: grid;
+    gap: 2.5rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 3.5rem var(--gutter) calc(6.5rem + var(--divider-height));
+}
+
+/* Centered: each line shrinks to its content and sits in the middle */
+.hero-content {
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+}
+
+.hero-title {
+    /* Poppins runs wide: 2.125rem keeps "Professional" inside a 320px screen */
+    font-size: clamp(2.125rem, 6vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.hero-title .text-gradient {
+    display: block;
+    background-image: var(--gradient-light);
+}
+
+.hero-text {
+    max-width: 36rem;
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+/* Slider controls */
+.hero-controls {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--divider-height) + 0.5rem);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transform: translateX(-50%);
+}
+
+.hero-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.hero-arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.hero-arrow:hover {
+    border-color: var(--color-primary);
+}
+
+/* Pause button stops the zoom too, holding the current frame */
+.hero.is-paused .hero-slide img {
+    animation-play-state: paused;
+}
+
+.hero-dots {
+    display: flex;
+    /* Wide enough apart that each dot's 24px tap area doesn't touch the next (WCAG 2.5.8) */
+    gap: 0.875rem;
+}
+
+.hero-dot {
+    position: relative;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.45);
+    transition: width 400ms var(--ease-smooth), background-color 300ms ease;
+}
+
+/* 24 × 24px tap area without changing the visual size */
+.hero-dot::before {
+    content: "";
+    position: absolute;
+    inset: -0.4375rem;
+}
+
+.hero-dot.is-active {
+    width: 2rem;
+    background: var(--gradient-brand);
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 48rem) {
+    .hero-inner {
+        padding-top: 5rem;
+    }
+
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 64rem) {
+    .hero {
+        min-height: calc(100vh - 7.5rem);
+        min-height: calc(100svh - 7.5rem);
+        display: grid;
+        align-items: center;
+    }
+
+    .hero-inner {
+        gap: clamp(2.5rem, 5vw, 5rem);
+        align-items: center;
+        width: 100%;
+        padding: 3rem var(--gutter) calc(6rem + var(--divider-height));
+    }
+
+}
+
+/* ==========================================================================
+   Services: tabs on the left, the chosen service's card on the right
+   ========================================================================== */
+.services {
+    background-color: var(--color-surface);
+}
+
+.services-header {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.services-title {
+    max-width: 46rem;
+    margin-top: 1rem;
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--color-heading);
+}
+
+.services-tabs {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/* Phones: a swipeable row of pill tabs */
+.services-tablist {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.services-tablist::-webkit-scrollbar {
+    display: none;
+}
+
+.services-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-align: left;
+    transition: color 350ms ease, background-color 350ms ease, border-color 350ms ease;
+}
+
+/* Tab numbers (01, 02…) are counted, not typed, so services can be added or removed */
+.services-tablist {
+    counter-reset: service;
+}
+
+.services-tab {
+    counter-increment: service;
+}
+
+.services-tab-number::before {
+    content: counter(service, decimal-leading-zero);
+}
+
+.services-tab-number {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-link);
+    font-variant-numeric: tabular-nums;
+    transition: color 350ms ease;
+}
+
+.services-tab:hover {
+    color: var(--color-heading);
+}
+
+.services-tab.is-active {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.services-tab.is-active .services-tab-number {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Panel card */
+.services-panels {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.services-panel {
+    display: grid;
+    gap: 1rem;
+    padding: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 75.2%, transparent);
+    border-radius: calc(var(--radius) * 2.5);
+    background-color: var(--color-card);
+    box-shadow: 0 2rem 3.5rem -2.25rem color-mix(in srgb, color-mix(in srgb, var(--color-primary) 55%, #ffffff) 84%, transparent);
+}
+
+.services-panel:focus-visible {
+    outline-offset: 4px;
+}
+
+/* Switching cards: the old card fades out (.is-leaving, set by script.js), then the new one fades in */
+@media (prefers-reduced-motion: no-preference) {
+    .services-tabs.is-enhanced .services-panel {
+        animation: services-panel-in 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .services-tabs.is-enhanced .services-panel.is-leaving {
+        animation: services-panel-out 200ms ease-in forwards;
+    }
+}
+
+@keyframes services-panel-in {
+    from { transform: translateY(0.75rem) scale(0.99); filter: opacity(0); }
+    to { transform: none; filter: none; }
+}
+
+@keyframes services-panel-out {
+    from { transform: none; filter: none; }
+    to { transform: translateY(-0.375rem); filter: opacity(0); }
+}
+
+.services-panel-media {
+    position: relative;
+}
+
+.services-panel-media picture {
+    display: block;
+    height: 100%;
+}
+
+.services-panel-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: calc(var(--radius) * 2);
+}
+
+.services-panel-tag {
+    position: absolute;
+    left: -0.375rem;
+    bottom: 1.25rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--color-card);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-tint);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-tint-text);
+    box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, var(--color-navy) 45%, transparent);
+    transform: rotate(-5deg);
+}
+
+.services-panel-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 0.75rem 1rem;
+}
+
+.services-panel-title {
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+}
+
+.services-panel-text {
+    color: var(--color-text-muted);
+}
+
+.services-panel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.services-panel-chips li {
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-tint);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-tint-text);
+}
+
+.services-panel-link {
+    margin-top: auto;
+}
+
+.services-panel-build {
+    margin-top: -0.75rem;
+    color: var(--color-link);
+}
+
+.services-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+}
+
+@media (min-width: 48rem) {
+    .services-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .services-panel {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 1.5rem;
+    }
+
+    .services-panel-media img {
+        height: 100%;
+        min-height: 24rem;
+        aspect-ratio: auto;
+    }
+
+    .services-panel-body {
+        padding: 1.75rem 1.5rem 1.25rem 0;
+    }
+}
+
+/* Large screens: a numbered vertical list with a dot on the active service */
+@media (min-width: 64rem) {
+    .services-tabs {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+        gap: clamp(3rem, 5vw, 4.5rem);
+        align-items: center;
+    }
+
+    /* One service: no tab list, the card fills the width */
+    .services-tabs.is-single {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .services-tablist {
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .services-tab {
+        gap: 1.75rem;
+        width: 100%;
+        min-height: 4.75rem;
+        padding: 1.25rem 2rem 1.25rem 0;
+        border: 0;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 0;
+        background-color: transparent;
+        font-size: 1.375rem;
+        color: var(--color-text-soft);
+    }
+
+    .services-tab-number {
+        width: 1.5rem;
+        font-size: 0.8125rem;
+        color: var(--color-text-soft);
+    }
+
+    .services-tab::after {
+        content: "";
+        position: absolute;
+        right: 0.25rem;
+        top: 50%;
+        width: 0.5rem;
+        height: 0.5rem;
+        margin-top: -0.25rem;
+        border-radius: 50%;
+        background-color: var(--color-accent);
+        transform: scale(0);
+        transition: transform 350ms var(--ease-smooth);
+    }
+
+    .services-tab:hover {
+        color: var(--color-heading);
+    }
+
+    .services-tab.is-active {
+        border-color: var(--color-heading);
+        background-color: transparent;
+        color: var(--color-heading);
+    }
+
+    .services-tab.is-active .services-tab-number {
+        color: var(--color-link);
+    }
+
+    .services-tab.is-active::after {
+        transform: scale(1);
+    }
+}
+
+/* Small label above the Services heading */
+.services-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-link);
+}
+
+.services-eyebrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background-color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Before & After gallery
+   ========================================================================== */
+.gallery {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--color-card);
+}
+
+/* Soft layered curves in brand colors (images/decor/shadow-curves-brand.svg).
+   The SVG has its own white wash; the opacity here keeps it behind the content. */
+.gallery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Studio swaps in a copy recolored to the customer's brand color (data-studio-textures in index.html) */
+    background-image: var(--texture-curves, url("../images/decor/shadow-curves-brand.svg"));
+    background-size: cover;
+    background-position: left center;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.gallery-layout {
+    display: grid;
+    /* minmax(0, 1fr): the photo filter row would otherwise stretch the column past the screen */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+}
+
+.gallery-intro {
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+    justify-items: start;
+}
+
+.gallery-intro .eyebrow {
+    color: var(--color-link);
+}
+
+.gallery-cta {
+    margin-top: 0.5rem;
+}
+
+/* Review: stars + overlapping reviewer photos + quote */
+.gallery-review {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 1.5);
+    background-color: var(--color-surface);
+}
+
+.gallery-review::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: var(--gradient-brand);
+}
+
+.review-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.review-avatars {
+    display: flex;
+}
+
+.review-avatar {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border: 3px solid var(--color-card);
+    border-radius: 50%;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    box-shadow: 0 0.5rem 1rem -0.5rem color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+
+.review-avatar + .review-avatar {
+    margin-left: -0.875rem;
+    background: var(--gradient-brand);
+}
+
+.review-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.review-quote blockquote {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-heading);
+}
+
+.review-quote figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.review-quote figcaption strong {
+    color: var(--color-link);
+}
+
+/* Category filters use the shared filter bar (global.css) */
+.gallery-filters {
+    margin-bottom: 1.25rem;
+}
+
+/* Comparison slider */
+.ba-item {
+    display: none;
+    margin: 0;
+}
+
+.ba-item.is-active {
+    display: block;
+    animation: ba-fade 500ms ease;
+}
+
+@keyframes ba-fade {
+    from { opacity: 0; transform: translateY(0.5rem); }
+    to { opacity: 1; transform: none; }
+}
+
+.ba-compare {
+    --pos: 50%;
+
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 1.75);
+    background-color: var(--color-surface);
+    box-shadow: 0 1.75rem 3rem -1.75rem color-mix(in srgb, var(--color-primary) 45%, transparent);
+    user-select: none;
+}
+
+.ba-image,
+.ba-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ba-image img {
+    object-fit: cover;
+}
+
+.ba-before {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.ba-label {
+    position: absolute;
+    bottom: 1rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    pointer-events: none;
+}
+
+.ba-label-before {
+    left: 1rem;
+    background-color: rgba(11, 20, 38, 0.7);
+}
+
+.ba-label-after {
+    right: 1rem;
+    background: var(--gradient-brand);
+}
+
+.ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    background-color: var(--color-white);
+    box-shadow: 0 0 0.75rem rgba(11, 20, 38, 0.35);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.ba-handle-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 3px solid var(--color-white);
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    color: var(--color-white);
+    box-shadow: 0 0.75rem 1.5rem -0.5rem rgba(11, 20, 38, 0.5);
+    transform: translate(-50%, -50%);
+    transition: transform 250ms var(--ease-smooth);
+}
+
+.ba-handle-knob svg {
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+.ba-compare:hover .ba-handle-knob {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.ba-compare:has(.ba-range:focus-visible) .ba-handle-knob {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Invisible range input on top: handles mouse, touch and keyboard */
+.ba-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: pan-y;
+}
+
+.ba-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 3.25rem;
+    height: 100vh;
+}
+
+.ba-range::-moz-range-thumb {
+    width: 3.25rem;
+    height: 100vh;
+    border: 0;
+}
+
+.ba-caption {
+    display: grid;
+    gap: 0.375rem;
+    padding: 1.5rem 0.25rem 0;
+}
+
+.ba-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-link);
+}
+
+.ba-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-heading);
+}
+
+.ba-text {
+    color: var(--color-text-muted);
+}
+
+/* Prev / next */
+.gallery-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.gallery-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.gallery-hint svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-accent);
+}
+
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.gallery-count {
+    min-width: 3rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-heading);
+    font-variant-numeric: tabular-nums;
+}
+
+.gallery-arrow {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background-color: var(--color-card);
+    color: var(--color-link);
+}
+
+.gallery-arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.gallery-arrow:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.gallery-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.gallery-arrow:disabled::before {
+    display: none;
+}
+
+@media (min-width: 40rem) {
+    .gallery-review {
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .review-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding-right: 1.5rem;
+        border-right: 1px solid var(--color-border);
+    }
+}
+
+@media (min-width: 64rem) {
+    .gallery-layout {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(3rem, 6vw, 5rem);
+        align-items: center;
+    }
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+.about {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* Extra room at the bottom for the sparkles pause button on phones */
+    padding-bottom: max(6.5rem, clamp(4rem, 9vw, 7rem));
+    background-color: var(--color-surface);
+}
+
+.about-layout {
+    display: grid;
+    gap: 4.5rem;
+    align-items: center;
+}
+
+/* Photo with two floating cards overlapping its right edge */
+.about-media {
+    position: relative;
+    width: 100%;
+    max-width: 34rem;
+    margin: 1.5rem auto 2.5rem;
+}
+
+/* Phones: wide, square photo. Larger screens: taller portrait (below). */
+.about-photo {
+    display: block;
+    width: 90%;
+}
+
+.about-photo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 8%;
+    border-radius: calc(var(--radius) * 2);
+}
+
+.about-notice,
+.about-visit {
+    position: absolute;
+    right: 0;
+    background-color: var(--color-card);
+    box-shadow: 0 1.5rem 3rem -1rem color-mix(in srgb, var(--color-navy) 30%, transparent);
+}
+
+/* Phones: the notice sits on the photo's top edge so it doesn't cover the face */
+.about-notice {
+    top: -1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    max-width: 75%;
+    padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+    border-radius: var(--radius-pill);
+}
+
+.about-notice-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 700;
+}
+
+.about-notice-text {
+    display: grid;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--color-text-muted);
+}
+
+.about-notice-text strong {
+    font-size: 0.875rem;
+    color: var(--color-heading);
+}
+
+.about-notice-check {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.about-notice-check svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.about-visit {
+    bottom: -2.5rem;
+    width: min(16rem, 58%);
+    padding: 0.875rem 1rem;
+    border-radius: calc(var(--radius) * 1.5);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+}
+
+.about-visit-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.about-visit-tag {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-tint);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--color-tint-text);
+    white-space: nowrap;
+}
+
+.about-visit-title {
+    margin: 0.5rem 0 0.625rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.about-visit-list {
+    display: grid;
+    gap: 0.375rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.about-visit-list li,
+.about-visit-team {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.about-visit-done {
+    font-weight: 600;
+    color: var(--color-success);
+}
+
+.about-visit-team {
+    align-items: baseline;
+    margin: 0.625rem 0;
+}
+
+.about-visit-team strong {
+    font-size: 0.9375rem;
+    color: var(--color-heading);
+}
+
+.about-visit-bar {
+    padding: 0.5rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Text column */
+.about-content {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+}
+
+.about-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-link);
+}
+
+.about-title {
+    display: grid;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--color-heading);
+}
+
+.about-title-strong {
+    font-weight: 700;
+}
+
+.about-title-light {
+    font-weight: 400;
+}
+
+.about-text {
+    max-width: 32rem;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    color: var(--color-text-muted);
+}
+
+.about-checks {
+    display: grid;
+    gap: 0.875rem;
+}
+
+.about-checks li {
+    position: relative;
+    padding-left: 2.25rem;
+    color: var(--color-heading);
+}
+
+/* Check in a soft circle */
+.about-checks li::before {
+    content: "";
+    position: absolute;
+    top: 0.125rem;
+    left: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m7 12.5 3.5 3.5L17 9' stroke='%231d5fd1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 0.875rem no-repeat,
+        var(--color-tint);
+}
+
+.about-cta {
+    margin-top: 0.75rem;
+}
+
+/* Phones: the visit card shows just the checklist so it doesn't cover the photo */
+.about-visit-team,
+.about-visit-bar,
+.about-visit-list li:nth-child(n + 4) {
+    display: none;
+}
+
+.about-visit .about-visit-list {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+    .about-visit-team,
+    .about-visit-bar {
+        display: flex;
+    }
+
+    .about-visit-bar {
+        display: block;
+    }
+
+    .about-visit-list li:nth-child(n + 4) {
+        display: flex;
+    }
+
+    .about-visit .about-visit-list {
+        padding-bottom: 0.625rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .about-photo {
+        width: 78%;
+    }
+
+    .about-photo img {
+        aspect-ratio: 4 / 5;
+    }
+
+    .about-media {
+        margin-top: 0;
+    }
+
+    .about-notice {
+        top: 8%;
+    }
+
+    .about-visit {
+        padding: 1.25rem;
+        font-size: 0.875rem;
+    }
+
+    .about-notice-text {
+        font-size: 0.8125rem;
+    }
+
+    .about-notice-text strong {
+        font-size: 0.9375rem;
+    }
+}
+
+@media (min-width: 64rem) {
+    .about-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(3rem, 7vw, 7rem);
+    }
+
+    .about-media {
+        margin: 0 0 2.5rem;
+    }
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+.contact-layout {
+    display: grid;
+    gap: 3rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.contact-info .eyebrow {
+    color: var(--color-link);
+}
+
+.contact-methods {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) * 1.25);
+    background-color: var(--color-card);
+    font-weight: 600;
+    color: var(--color-heading);
+    overflow-wrap: anywhere;
+    transition: border-color 300ms ease, transform 300ms var(--ease-smooth);
+}
+
+a.contact-method:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.contact-method-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    color: var(--color-white);
+}
+
+.contact-method-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.contact-method-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-link);
+}
+
+/* Service area map: placeholder until script.js swaps in the Google Map near scroll */
+.contact-map {
+    position: relative;
+    flex: 1;
+    min-height: 18rem;
+    margin-top: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) * 2);
+    background-color: var(--color-surface);
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--color-primary) 7%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 7%, transparent) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.contact-map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.contact-map-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--color-link);
+}
+
+.contact-map-placeholder svg {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.contact-map.is-loaded .contact-map-placeholder {
+    display: none;
+}
+
+.contact-map-label {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.5rem 1rem 0.5rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    box-shadow: 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, var(--color-navy) 40%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-heading);
+    pointer-events: none;
+}
+
+.contact-map-label svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    color: var(--color-link);
+}
+
+.contact-card {
+    position: relative;
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) * 2);
+    background-color: var(--color-surface);
+    box-shadow: 0 1.75rem 3rem -2rem color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+.contact-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    background: var(--gradient-brand);
+}
+
+.contact-card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.contact-card-text {
+    margin: 0.375rem 0 1.5rem;
+    color: var(--color-text-muted);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+}
+
+.contact-fields {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Topic tabs (radio buttons styled as tabs in a tray): "General Question" first, then one per service */
+.contact-topics {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.contact-topics legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+}
+
+.contact-topic-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.375rem;
+    padding: 0.375rem;
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) * 1.5);
+    background-color: var(--color-tint);
+}
+
+/* The service tabs' wrapper doesn't affect the layout: its tabs line up with "General Question" */
+.contact-topic-services {
+    display: contents;
+}
+
+.contact-topic {
+    position: relative;
+    display: grid;
+}
+
+.contact-topic input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.contact-topic label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) * 1.1);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-heading);
+    pointer-events: none;
+    transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
+}
+
+.contact-topic:hover label {
+    border-color: var(--color-primary);
+    background-color: var(--color-card);
+}
+
+.contact-topic input:checked + label {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 0.5rem 1rem -0.5rem color-mix(in srgb, var(--color-primary) 70%, transparent);
+}
+
+.contact-topic input:focus-visible + label {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Question or quote: a cleaning tab turns the form into a quote request.
+   Each heading, label and button carries both wordings; only one shows. */
+.contact-when-quote,
+.contact-quote {
+    display: none;
+}
+
+.contact-card:has(.contact-topic-services input:checked) .contact-when-question {
+    display: none;
+}
+
+.contact-card:has(.contact-topic-services input:checked) .contact-when-quote {
+    display: inline;
+}
+
+.contact-quote {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.contact-card:has(.contact-topic-services input:checked) .contact-quote {
+    display: block;
+}
+
+.contact-quote-title {
+    padding: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+.form-optional {
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .contact-card:has(.contact-topic-services input:checked) .contact-quote {
+        animation: contact-quote-in 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@keyframes contact-quote-in {
+    from { transform: translateY(0.5rem); filter: opacity(0); }
+    to { transform: none; filter: none; }
+}
+
+.contact-success {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+}
+
+.contact-success-title {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.contact-success-title:focus {
+    outline: none;
+}
+
+@media (min-width: 40rem) {
+    .contact-methods {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 48rem) {
+    .contact-card {
+        padding: 2.5rem;
+    }
+}
+
+@media (min-width: 30rem) {
+    .contact-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-field-full {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Large screens: both columns stretch to the same height. The map fills the
+   rest of the left column; the question box grows to fill the form card. */
+@media (min-width: 64rem) {
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(3rem, 6vw, 5rem);
+        align-items: stretch;
+    }
+
+    .contact-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .contact-form {
+        flex: 1;
+    }
+
+    .contact-form .form-field:has(textarea) {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .contact-form textarea {
+        flex: 1;
+    }
+}
+
+/* ==========================================================================
+   Dark mode touch-ups (homepage)
+   ========================================================================== */
+/* The light curves would glow on navy; keep them as a faint texture */
+:root[data-theme="dark"] .gallery::before {
+    opacity: 0.06;
+}
+
+/* Services tabs on phones: ‹ pill row › (desktop shows the vertical list without arrows) */
+.services-tabs-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+}
+
+.services-tabs-nav .services-tablist {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0.25rem;
+}
+
+@media (min-width: 64rem) {
+    .services-tabs-nav {
+        display: block;
+    }
+
+    .services-tabs-arrow {
+        display: none;
+    }
+}
+
+/* ---------- Studio (added by tools/mark-brighthaven.py) ---------- */
+/* Each service has room for 6 included items, and the photo tag is optional: empty ones don't show */
+.services-panel-chips li:empty,
+.services-panel-tag:empty {
+    display: none;
+}
+
+/* Each gallery category is its own list; the wrapper doesn't change the layout */
+.gallery-group {
+    display: contents;
+}
+
+/* All trust points removed: no empty row */
+.hero-trust:not(:has(li)) {
+    display: none;
+}

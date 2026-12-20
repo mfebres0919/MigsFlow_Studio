@@ -15,9 +15,10 @@ import { getWebsite } from "@/lib/data/websites";
 import { noteCaret } from "@/lib/editor/caret";
 import { isStudioMessage, type PreviewFlag, type PreviewMessage } from "@/lib/preview-messages";
 import { markFlags } from "@/lib/editor/flags";
+import { htmlPageUrls } from "@/templates/html-pages";
 import { getTemplateDefinition } from "@/templates/registry";
 import type { SiteContent, TemplateHost } from "@/templates/types";
-import { contentMatchesSchema } from "@/templates/validate";
+import { contentMatchesSchema, withNewFields } from "@/templates/validate";
 
 // Tells the editor (the page this preview is embedded in) something.
 function tellEditor(message: PreviewMessage) {
@@ -44,7 +45,10 @@ export default function PreviewContent() {
   const [pageKey, setPageKey] = useState("home");
   const [notice, setNotice] = useState<string | null>(null);
 
-  const embedded = useSearchParams().get("embed") === "1";
+  const params = useSearchParams();
+  const embedded = params.get("embed") === "1";
+  // The editor's Preview mode ("&view=1"): no clicking to edit and no outlines.
+  const viewOnly = params.get("view") === "1";
   // The newest content sent by the editor. null until the first message arrives.
   const [liveContent, setLiveContent] = useState<SiteContent | null>(null);
   // Fields still holding placeholders, sent by the editor (lib/editor/flags.ts).
@@ -118,7 +122,11 @@ export default function PreviewContent() {
   // Never hand a template content it was not built for. Content arriving
   // from the editor is checked too; if it ever fails, the saved draft is shown.
   const content =
-    template && liveContent && contentMatchesSchema(template.schema, liveContent) ? liveContent : website.draft;
+    template && liveContent && contentMatchesSchema(template.schema, liveContent)
+      ? liveContent
+      : template
+        ? withNewFields(template, website.draft) // settings the template gained since this was saved
+        : website.draft;
 
   if (!template || !contentMatchesSchema(template.schema, content)) {
     return (
@@ -140,7 +148,7 @@ export default function PreviewContent() {
       <div className="flex h-dvh flex-col">
         {!embedded && <PreviewBar websiteName={website.name} notice={notice} />}
         <div id="main" className="flex min-h-0 flex-1 flex-col">
-          <HtmlTemplateFrame entry={template.entry} content={content} onNotice={setNotice} />
+          <HtmlTemplateFrame pageUrls={htmlPageUrls(template)} content={content} onNotice={setNotice} />
         </div>
       </div>
     );
@@ -178,7 +186,7 @@ export default function PreviewContent() {
 
   // In the editor, the website can be edited by clicking on it. Each action
   // is reported to the editor, which owns the content.
-  const editing = embedded
+  const editing = embedded && !viewOnly
     ? {
         onSelect: (path: string, typing: boolean) => tellEditor({ type: "studio:select", path, typing }),
         onEdit: (path: string, value: string) => tellEditor({ type: "studio:edit", path, value }),

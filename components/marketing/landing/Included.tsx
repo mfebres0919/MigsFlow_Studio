@@ -79,7 +79,7 @@ export default function Included() {
                 onClick={() => setTapped(tapped === index ? null : index)}
                 className="group rounded-3xl border border-line bg-panel p-7 transition-[background-color,border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-accent hover:shadow-[0_24px_60px_-16px_rgb(11_60_255/0.7)] data-lit:-translate-y-1 data-lit:border-transparent data-lit:bg-accent data-lit:shadow-[0_24px_60px_-16px_rgb(11_60_255/0.7)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <span className="grid size-14 place-items-center rounded-2xl bg-accent text-white transition-colors duration-300 group-hover:bg-pop group-hover:text-pop-ink group-data-lit:bg-pop group-data-lit:text-pop-ink">
+                <span className="grid size-14 place-items-center rounded-2xl bg-accent text-white transition-colors duration-300 group-hover:bg-linear-to-r group-hover:from-[#0077c2] group-hover:to-accent group-data-lit:bg-linear-to-r group-data-lit:from-[#0077c2] group-data-lit:to-accent">
                   <Icon aria-hidden="true" className="size-6" />
                 </span>
                 <h3 className="mt-6 font-display text-xl font-extrabold tracking-tight transition-colors duration-300 group-hover:text-white group-data-lit:text-white">
@@ -161,7 +161,7 @@ function Backdrop() {
       </svg>
 
       {/* A round "check" sticker, bottom right. */}
-      <span className="absolute right-[6%] bottom-[22%] hidden size-16 -rotate-12 place-items-center rounded-full bg-pop/70 text-pop-ink shadow-lg lg:grid">
+      <span className="absolute right-[6%] bottom-[22%] hidden size-16 -rotate-12 place-items-center rounded-full bg-brand-gradient text-white shadow-lg lg:grid">
         <svg viewBox="0 0 24 24" className="size-8">
           <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

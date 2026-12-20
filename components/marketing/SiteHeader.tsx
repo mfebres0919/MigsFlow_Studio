@@ -18,7 +18,7 @@ import { site } from "@/lib/site";
 // The main call to action: neon cyan with navy text (redesign 2026-12-14),
 // and an arrow that slides forward on hover.
 const cta =
-  "group inline-flex h-10 items-center justify-center gap-2 rounded-full bg-pop px-4 text-sm font-semibold text-pop-ink shadow-[0_8px_24px_-8px_rgb(24_201_255/0.7)] transition-transform hover:-translate-y-px motion-reduce:transition-none";
+  "group inline-flex h-10 items-center justify-center gap-2 rounded-full bg-brand-gradient px-4 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgb(11_60_255/0.5)] transition-transform hover:-translate-y-px motion-reduce:transition-none";
 
 export default function SiteHeader() {
   return (

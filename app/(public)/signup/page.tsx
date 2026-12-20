@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import AuthLayout from "@/components/marketing/auth/AuthLayout";
 import SignInForm from "@/components/marketing/auth/SignInForm";
+import SwitchLink from "@/components/marketing/auth/SwitchLink";
 
 // "/signup". Creating an account asks for the least needed to start, with
 // no password: the customer confirms their email with a 8-digit code, or
@@ -15,13 +15,12 @@ export default function SignupPage() {
   return (
     <AuthLayout
       title="Create your account"
+      wide
       text="Start with a template, then make it yours in the editor."
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-signal underline-offset-4 hover:underline">
-            Log in
-          </Link>
+          <SwitchLink to="/login">Log in</SwitchLink>
         </>
       }
     >

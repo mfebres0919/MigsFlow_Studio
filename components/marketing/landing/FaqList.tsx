@@ -11,39 +11,32 @@ import { Plus } from "lucide-react";
 // shut with the same trick as the editor's sections: a grid row animated
 // from 0fr (no height) to 1fr (full height). aria-expanded tells screen
 // readers whether an answer is showing. Several answers can be open at once.
+//
+// Look (Miguelle, 2026-12-20, "like my website audit FAQs"): one box with thin
+// lines between the questions, no gaps; the open question turns brand blue.
 
 export type FaqItem = { q: string; a: string };
 
 function FaqEntry({ item, open, onToggle }: { item: FaqItem; open: boolean; onToggle: () => void }) {
   const answerId = useId();
   return (
-    <li
-      className={`rounded-2xl border bg-panel transition-[border-color,box-shadow] duration-300 motion-reduce:transition-none ${
-        open
-          ? "border-accent shadow-[inset_4px_0_0_var(--color-accent),0_18px_40px_-16px_rgb(11_60_255/0.35)]"
-          : "border-line hover:border-line-strong"
-      }`}
-    >
+    <li className="border-b border-line last:border-b-0">
       <h3>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={answerId}
           onClick={onToggle}
-          className="flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-lg font-semibold"
+          className={`flex min-h-14 w-full items-center justify-between gap-4 rounded-lg px-0.5 py-4 text-left transition-colors duration-200 hover:text-signal motion-reduce:transition-none ${
+            open ? "font-semibold text-signal" : "font-medium"
+          }`}
         >
           {item.q}
-          {/* The plus turns into a cross, and its circle fills with cyan (like the buttons), when open. */}
-          <span
+          {/* A plain plus that turns into a cross when open. */}
+          <Plus
             aria-hidden="true"
-            className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-300 motion-reduce:transition-none ${
-              open ? "border-transparent bg-pop text-pop-ink" : "border-line text-signal"
-            }`}
-          >
-            <Plus
-              className={`size-4 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-45" : ""}`}
-            />
-          </span>
+            className={`size-5 shrink-0 text-signal transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-45" : ""}`}
+          />
         </button>
       </h3>
 
@@ -57,7 +50,7 @@ function FaqEntry({ item, open, onToggle }: { item: FaqItem; open: boolean; onTo
       >
         {/* "relative": keeps anything positioned inside from escaping the hidden area (the project's layout rule). */}
         <div className="relative min-h-0 overflow-hidden">
-          <p className="px-5 pb-5 text-fg-muted">{item.a}</p>
+          <p className="px-0.5 pb-5 text-fg-muted">{item.a}</p>
         </div>
       </div>
     </li>
@@ -71,7 +64,10 @@ export default function FaqList({ items }: { items: FaqItem[] }) {
     setOpen((current) => (current.includes(index) ? current.filter((entry) => entry !== index) : [...current, index]));
 
   return (
-    <ul role="list" className="grid gap-3">
+    <ul
+      role="list"
+      className="rounded-3xl border border-line bg-panel px-5 py-1 shadow-[0_10px_30px_-12px_rgb(11_60_255/0.18)] sm:px-7"
+    >
       {items.map((item, index) => (
         <FaqEntry key={item.q} item={item} open={open.includes(index)} onToggle={() => toggle(index)} />
       ))}

@@ -63,9 +63,15 @@ type FieldBase = {
 
 /** A field holding one value. The "type" decides which input the editor shows. */
 export type SimpleField = FieldBase & {
-  type: "text" | "longText" | "email" | "phone" | "url" | "image" | "color" | "font" | "link";
+  type: "text" | "longText" | "email" | "phone" | "url" | "image" | "color" | "font" | "link" | "choice";
   /** Images only: true when the picture may be left out (e.g. a logo). */
   optional?: boolean;
+  /**
+   * "choice" only: the answers to pick from, shown as a dropdown. The value
+   * stored is the chosen option's value, e.g. a button's destination "#gallery"
+   * (2026-12-16, so a button can only point at a real part of the page).
+   */
+  options?: { value: string; label: string }[];
 };
 
 /** A repeating list (services, reviews, opening hours). Each entry has the same small set of fields. */
@@ -168,8 +174,15 @@ type TemplateDesign =
     }
   | {
       kind: "html";
-      /** The address of the template's page, e.g. "/site-templates/your-template/index.html". */
+      /** The address of the template's home page, e.g. "/site-templates/your-template/index.html". */
       entry: string;
+      /**
+       * The template's other pages, one HTML file each, by page key (the keys
+       * of schema.pages), e.g. { privacy: "/site-templates/your-template/privacy-policy/index.html" }.
+       * Leave out for a one-page template. Added 2026-12-16 for the privacy
+       * policy and accessibility pages every template has.
+       */
+      pageEntries?: Record<string, string>;
     };
 
 type TemplateBasics = {

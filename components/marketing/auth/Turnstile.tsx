@@ -61,16 +61,18 @@ type TurnstileProps = {
   onToken: (token: string | null) => void;
   /** Called when the check can't run at all (blocked script, no connection). */
   onError: () => void;
+  /** Called with true when Cloudflare shows its "Verify you are human" box, false when it's gone. */
+  onInteractive?: (showing: boolean) => void;
   ref?: Ref<TurnstileHandle>;
 };
 
-export default function Turnstile({ onToken, onError, ref }: TurnstileProps) {
+export default function Turnstile({ onToken, onError, onInteractive, ref }: TurnstileProps) {
   const box = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   // Keep the latest callbacks without restarting the check when they change.
-  const callbacks = useRef({ onToken, onError });
+  const callbacks = useRef({ onToken, onError, onInteractive });
   useEffect(() => {
-    callbacks.current = { onToken, onError };
+    callbacks.current = { onToken, onError, onInteractive };
   });
 
   // Lets the form say "that pass is used up, get a new one".
@@ -96,6 +98,14 @@ export default function Turnstile({ onToken, onError, ref }: TurnstileProps) {
           callback: (token: string) => callbacks.current.onToken(token),
           "expired-callback": () => callbacks.current.onToken(null),
           "error-callback": () => {
+            callbacks.current.onToken(null);
+            callbacks.current.onError();
+          },
+          // The "Verify you are human" box appears or goes away.
+          "before-interactive-callback": () => callbacks.current.onInteractive?.(true),
+          "after-interactive-callback": () => callbacks.current.onInteractive?.(false),
+          // Cloudflare says this browser can't run the check at all.
+          "unsupported-callback": () => {
             callbacks.current.onToken(null);
             callbacks.current.onError();
           },

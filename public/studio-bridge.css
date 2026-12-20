@@ -24,22 +24,22 @@
     box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
 }
 
-/* The text being typed in. */
+/* The one being edited (clicked last), and the text being typed in: solid. */
+.studio-editing [data-studio-selected],
 .studio-editing [data-edit-kind="text"]:focus {
     outline: 2px solid #2563eb;
     box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
 }
 
-/* Still a placeholder before publishing: a dashed red ("must change") or
-   yellow ("suggested") outline. Set by markFlags() in studio-bridge.js. */
-.studio-editing [data-studio-flag="required"] {
-    outline: 2px dashed #dc2626;
-    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+/* Placeholders that still need changing are listed in the editor's side panel,
+   not outlined here (Miguelle, 2026-12-16: the red and yellow outlines made the
+   preview cluttered). data-studio-flag is still set, for a hover hint only. */
+.studio-editing [data-studio-flag="required"]:hover {
+    outline-color: #dc2626;
 }
 
-.studio-editing [data-studio-flag="recommended"] {
-    outline: 2px dashed #d97706;
-    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+.studio-editing [data-studio-flag="recommended"]:hover {
+    outline-color: #d97706;
 }
 
 /* A photo with a picture file being dragged over it: "drop it here". */

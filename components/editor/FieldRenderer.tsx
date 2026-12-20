@@ -1,5 +1,6 @@
 import type { MediaItem } from "@/lib/types";
 import type { Field, FieldValue, ImageValue, LinkValue, ListItem, PageSchema } from "@/templates/types";
+import ChoiceField from "@/components/editor/fields/ChoiceField";
 import ColorField from "@/components/editor/fields/ColorField";
 import FontField from "@/components/editor/fields/FontField";
 import ImageField from "@/components/editor/fields/ImageField";
@@ -43,6 +44,8 @@ export default function FieldRenderer({ field, value, onChange, context }: Field
       return <LinkField field={field} value={value as LinkValue} onChange={onChange} pages={context.pages} />;
     case "color":
       return <ColorField field={field} value={value as string} onChange={onChange} />;
+    case "choice":
+      return <ChoiceField field={field} value={value as string} onChange={onChange} />;
     case "font":
       return <FontField field={field} value={value as string} onChange={onChange} />;
     default:

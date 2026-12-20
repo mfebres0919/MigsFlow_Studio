@@ -15,6 +15,24 @@ export const hostingMonthlyCents = 5000;
 
 export const templates: Template[] = [
   {
+    // Miguelle's first hand-written template (2026-12-16).
+    id: "cleaning-brighthaven",
+    name: "Bright Haven",
+    industry: "cleaning",
+    summary: "A polished one-page site with service tabs, before-and-after sliders and a quote form.",
+    description:
+      "Built for home and office cleaners. A photo slideshow at the top, a tab for each service, before-and-after photos visitors can drag to compare, and a contact form that turns into a quote request when a service is picked. Light and dark mode included.",
+    features: [
+      "Up to 8 services, each with its own tab and photo",
+      "Before-and-after photo sliders",
+      "Contact form with a quote request per service",
+      "Service area map",
+      "Privacy Policy and Accessibility pages",
+      "Your three brand colors, in light and dark mode",
+    ],
+    priceCents: 45000,
+  },
+  {
     id: "cleaning-fresh",
     name: "Fresh Start",
     industry: "cleaning",

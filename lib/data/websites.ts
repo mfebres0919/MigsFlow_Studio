@@ -2,6 +2,8 @@ import type { ActivityItem, Template, Website } from "@/lib/types";
 import type { SiteContent } from "@/templates/types";
 import { templates } from "@/lib/mock/templates";
 import { starterContent } from "@/templates/cleaning-fresh/content";
+import { brandColorOf } from "@/templates/brand-color";
+import { getTemplateDefinition } from "@/templates/registry";
 import { createClient } from "@/lib/supabase/client";
 import { websiteFromRow, type WebsiteRow } from "@/lib/data/rows";
 
@@ -35,7 +37,7 @@ export async function getWebsites(): Promise<Website[]> {
     template: PRACTICE_TEMPLATE,
     site_name: "Practice website",
     content,
-    color: starterContent.site.brand.color,
+    color: brandColorOf(content),
   });
   if (makeError) failed("set up your practice website");
   return ((made ?? []) as WebsiteRow[]).map(websiteFromRow);
@@ -55,22 +57,70 @@ export async function getTemplates(): Promise<Template[]> {
   return templates;
 }
 
+/** Hides a website from the My Websites list, or shows it again. Nothing else changes. */
+export async function setWebsiteHidden(id: string, hidden: boolean): Promise<void> {
+  const { error } = await createClient().from("websites").update({ hidden }).eq("id", id);
+  if (error) failed(hidden ? "hide this website" : "show this website");
+}
+
+/* ---------- Trying a template ---------- */
+
+export type TryTemplateResult =
+  | { status: "ready"; websiteId: string }
+  /** The practice website uses another template; switching starts it over, so ask first. */
+  | { status: "confirm"; currentTemplateId: string };
+
+/**
+ * "Try it in the editor" on a template's page (2026-12-16). Every account
+ * has one free practice website; this puts the chosen template on it.
+ * A practice website on another template is only switched once the
+ * customer agrees (pass confirmed), because switching resets its content.
+ */
+export async function tryTemplate(templateId: string, confirmed = false): Promise<TryTemplateResult> {
+  const definition = getTemplateDefinition(templateId);
+  if (!definition) throw new Error("That template doesn't exist.");
+  const content = structuredClone(definition.starterContent) as SiteContent;
+  const color = brandColorOf(content);
+  const supabase = createClient();
+
+  const { data: practice, error } = await supabase.from("websites").select("id, template_id").eq("is_practice", true).maybeSingle();
+  if (error) failed("open your practice website");
+
+  if (!practice) {
+    const { data: made, error: makeError } = await supabase.rpc("create_practice_website", {
+      template: templateId,
+      site_name: "Practice website",
+      content,
+      color,
+    });
+    const site = (made ?? [])[0] as WebsiteRow | undefined;
+    if (makeError || !site) failed("set up your practice website");
+    return { status: "ready", websiteId: site.id };
+  }
+
+  if (practice.template_id === templateId) return { status: "ready", websiteId: practice.id };
+  if (!confirmed) return { status: "confirm", currentTemplateId: practice.template_id };
+
+  const { data: id, error: switchError } = await supabase.rpc("switch_practice_template", { template: templateId, content, color });
+  if (switchError || typeof id !== "string") failed("switch your practice website");
+  return { status: "ready", websiteId: id };
+}
+
 /* ---------- Saving and publishing ---------- */
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 // The website's name and thumbnail color follow its content. Every template
-// keeps these two values in the same place: site.business.name and site.brand.color.
+// keeps the name in site.business.name; the color is site.brand.color (or .primary).
 function summaryFrom(content: SiteContent, fallback: Website): Pick<Website, "name" | "brandColor"> {
   const business = content.site.business;
-  const color = content.site.brand?.color;
   // Some templates split the name in two so the last word can be highlighted.
   const name = [business?.name, business?.nameAccent]
     .filter((part): part is string => typeof part === "string" && part.trim() !== "")
     .join(" ");
   return {
     name: (name || fallback.name).slice(0, 200),
-    brandColor: typeof color === "string" ? color : fallback.brandColor,
+    brandColor: brandColorOf(content, fallback.brandColor),
   };
 }
 

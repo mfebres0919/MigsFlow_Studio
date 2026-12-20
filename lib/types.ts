@@ -54,6 +54,8 @@ export type Website = {
   templateId: string;
   /** The free practice website every new account gets (Milestone 3.3). */
   isPractice: boolean;
+  /** Hidden from the My Websites list (not deleted, still live if published). */
+  hidden: boolean;
   status: WebsiteStatus;
   /** True when the draft has edits that the live version does not. */
   hasUnpublishedChanges: boolean;

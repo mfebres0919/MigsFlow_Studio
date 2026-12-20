@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { getTemplate } from "@/lib/data/templates";
 import { stripe } from "@/lib/server/stripe";
 import { supabaseAdmin } from "@/lib/server/supabase-admin";
+import { brandColorOf } from "@/templates/brand-color";
 import { getTemplateDefinition } from "@/templates/registry";
 
 // Turning a Stripe payment into a template purchase (Phase 4, 2026-12-14).
@@ -76,7 +77,6 @@ export async function fulfillSession(session: Stripe.Checkout.Session) {
   if (!template || !definition) throw new UnusableCheckout(`Paid checkout ${session.id} names an unknown template "${templateId}".`);
 
   const content = structuredClone(definition.starterContent);
-  const brand = (content.site as { brand?: { color?: unknown } }).brand;
   const { data, error } = await supabaseAdmin().rpc("fulfill_purchase", {
     p_buyer: customerId,
     p_template: template.id,
@@ -84,7 +84,7 @@ export async function fulfillSession(session: Stripe.Checkout.Session) {
     p_session: session.id,
     p_amount: session.amount_total ?? template.priceCents,
     p_content: content,
-    p_color: typeof brand?.color === "string" ? brand.color : "#0b3cff",
+    p_color: brandColorOf(content),
   });
   if (error || typeof data !== "string") throw new Error(`Saving the purchase for ${session.id} failed: ${error?.message ?? "no website"}`);
   return { websiteId: data, template };

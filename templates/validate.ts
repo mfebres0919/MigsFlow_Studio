@@ -1,4 +1,4 @@
-import type { Field, SectionContent, SectionSchema, SiteContent, TemplateSchema } from "@/templates/types";
+import type { Field, SectionContent, SectionSchema, SiteContent, TemplateDefinition, TemplateSchema } from "@/templates/types";
 
 // Checks that saved content has every field its template's schema expects,
 // in the right shape. Content is saved data, and saved data can be out of
@@ -49,4 +49,42 @@ export function contentMatchesSchema(schema: TemplateSchema, content: SiteConten
   });
 
   return siteOk && pagesOk;
+}
+
+/**
+ * A website saved before its template gained a setting (e.g. Bright Haven's
+ * "Dark mode switch", 2026-12-16) has no value for it, and would fail the
+ * check above. This fills in only what is missing, from the template's
+ * starter content; nothing the customer saved is changed.
+ */
+export function withNewFields(template: TemplateDefinition, content: SiteContent): SiteContent {
+  if (!isRecord(content) || !isRecord(content.site) || !isRecord(content.pages)) return content;
+  const starter = template.starterContent;
+  let changed = false;
+  const fill = (sections: SectionSchema[], saved: Record<string, unknown>, fresh: Record<string, unknown> | undefined) => {
+    const out: Record<string, unknown> = { ...saved };
+    for (const section of sections) {
+      const have = out[section.key];
+      const start = fresh?.[section.key];
+      if (!isRecord(start)) continue;
+      if (have === undefined) {
+        out[section.key] = structuredClone(start);
+        changed = true;
+      } else if (isRecord(have)) {
+        const missing = section.fields.filter((field) => have[field.key] === undefined && start[field.key] !== undefined);
+        if (missing.length > 0) {
+          out[section.key] = { ...have, ...Object.fromEntries(missing.map((field) => [field.key, structuredClone(start[field.key])])) };
+          changed = true;
+        }
+      }
+    }
+    return out;
+  };
+  const site = fill(template.schema.site, content.site, starter.site);
+  const pages: Record<string, unknown> = { ...content.pages };
+  for (const page of template.schema.pages) {
+    const saved = content.pages[page.key];
+    if (isRecord(saved)) pages[page.key] = fill(page.sections, saved, starter.pages[page.key]);
+  }
+  return changed ? ({ ...content, site, pages } as SiteContent) : content;
 }

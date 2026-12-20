@@ -1,6 +1,6 @@
 # Making a website into a Studio template
 
-*For Miguelle. How to take a site you built in HTML, CSS and JavaScript and make it editable in MigsFlow Studio. The worked example was the Moving Day template, removed on 2026-11-23; its files are still in Git history (commit `cb84252`): ask Claude to show them, or run `git show cb84252:templates/moving-bayou/index.ts`.*
+*For Miguelle. How to take a site you built in HTML, CSS and JavaScript and make it editable in MigsFlow Studio. The worked example is **Bright Haven** (`templates/cleaning-brighthaven/` and `public/site-templates/cleaning-brighthaven/`, added 2026-12-16). An older one, Moving Day, is in Git history (commit `cb84252`).*
 
 You do not rewrite anything. Studio shows your real page and fills in the customer's words and pictures. Your layout, CSS, sliders and animations stay exactly as you built them.
 
@@ -30,6 +30,11 @@ Add an attribute to each element. The value is the field's **address**: `where/s
 | `data-edit-mailto="site/contact/email"` | An email link | Sets `href="mailto:…"`. |
 | `data-edit-map="site/contact"` | A map link | Builds a map search from that section's `address…` fields. |
 | `data-edit-href="site/social/facebook"` | A plain link | Sets the link. If left empty, its `<li>` is hidden. |
+| `data-edit-sms="site/contact/phone"` | A text-message link | Sets `href="sms:…"`. |
+| `data-edit-attr="value:home/form/topic"` | Any element | Sets that attribute (a radio button's value, a field's `data-error` message). Several: `"value:…, data-error:…"`. |
+| `data-edit-map-embed="home/map/place"` | The box with `data-map-src` | Points a lazy-loaded Google Map at the place typed in. |
+| `data-edit-show="site/business/logo"` / `data-edit-hide="…"` | Any element | Shown only while that field has a value (or only while it's empty). A logo picture replacing a drawn logo. |
+| `data-edit-href="home/hero/primaryTarget"` + `data-href-base="../"` | A button | With a `choice` field in `schema.ts` (a dropdown of `#sections`), the customer picks where it goes. `data-href-base` goes on buttons on other pages, so `#contact` becomes `../#contact`. |
 | `data-edit-content="home/seo/description"` | A `<meta>` tag | Sets its `content`. |
 
 Rules that keep it working:
@@ -37,7 +42,8 @@ Rules that keep it working:
 - **The marked element must contain only that text.** If a button holds words and an icon, wrap the words: `<span data-edit="home/hero/buttonLabel">Get My Free Quote</span><svg …>`.
 - **Part of a sentence gets its own `<span>`.** `Call <span data-mirror="site/contact/phone">(713) 555 0142</span>`.
 - **A value shown in several places** gets `data-edit` where it is most natural to click, and `data-mirror` everywhere else.
-- **Repeating things** (services, steps, numbers) use a longer address with an id for each one: `home/services/items/s1/title`, `home/services/items/s2/title`, and so on. The number of entries is fixed by your design; customers edit them but do not add or remove them.
+- **Repeating things** (services, reviews, steps) use a longer address with an id for each one: `home/services/items/s1/title`, `home/services/items/s2/title`, and so on.
+- **Lists customers can add to and remove from** (since 2026-12-14): put `data-edit-list="home/services/items"` on the element holding the cards and `data-edit-item="s1"` (its id) on each card. Studio makes a new card by copying an existing one and changing its id in every address inside; a removed card is taken off the page. The cards must all have the same HTML, sit directly inside that element, and the layout must work with any number from 1 to the maximum (`maxItems` in `schema.ts`; **services: 8**, Miguelle's rule). A second place showing the same list (footer service names with `data-mirror`) gets the same `data-edit-list` marker. Page scripts that work on the cards can listen for the `studio:list-change` event on the list element. For a list with a set number on purpose (exactly 3 steps), leave the markers off and add `fixed: true` in `schema.ts`.
 - **Colors:** every brand color in your CSS should come from a variable (`var(--color-red)`), including inside gradients and see-through colors. For a see-through version write `color-mix(in srgb, var(--color-red) 35%, transparent)` instead of `rgba(200, 16, 46, 0.35)`. Then list the variables on the `<html>` tag. Add `*lighter`, `*soft`, `*darker` or `*deep` for a shade:
   `<html data-studio-colors="--color-red:site/brand/color, --color-red-bright*lighter:site/brand/color">`
 - **Colored SVG backgrounds** have their colors drawn in, so list them too and use the variable in your CSS (`background: var(--texture-streaks, url("…streaks.svg"))`). Studio makes a recolored copy when the main color changes:
@@ -73,14 +79,17 @@ python3 tools/make-template-pictures.py <template-id> laptop.png phone.png
 
 It writes the shop card picture and the landing page's laptop and phone pictures. To show it on the landing page's laptop too, add its id to `lib/showcase.ts`.
 
+### Optional: more than one page
+Each extra page (a privacy policy, an accessibility statement) is its own folder with an `index.html`, the bridge script and the same markers. Add the page to `schema.ts` (`pages`) and its file to `index.ts` (`pageEntries: { privacy: "/site-templates/<id>/privacy-policy/index.html" }`). Links between the pages (`privacy-policy/`, `../#services`) work in Studio's editor and preview. Bright Haven (`templates/cleaning-brighthaven/`) is the worked example.
+
 ## Check it
 
 1. Open `http://localhost:3000/site-templates/<template-id>/index.html`. It should look exactly like your original.
-2. Open the template in the editor. Click text and type; change a photo; change the phone number under Site-wide settings and confirm it changes everywhere.
+2. Open the template in the editor. Click text and type; change a photo; change the phone number under Site settings (the gear button) and confirm it changes everywhere.
 
 ## What does not carry over yet
 
 - **City-specific features** (the Houston map and ZIP checker were replaced by a simple list of areas).
-- **Adding or removing** services or steps. The count is whatever the design has.
+- **A page per entry.** Customers can add a service card, but not a page for it.
 - **Fonts** are the template's own; the twelve font pairs apply to React-built templates only.
 - **Forms** do not send anywhere yet, in any template.

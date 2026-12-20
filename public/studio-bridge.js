@@ -12,17 +12,35 @@
      data-mirror="site/contact/phone"     shows the same value somewhere else; not clickable
      data-edit-image="home/hero/image"    on an <img>: its picture and description
      data-edit-tel="site/contact/phone"   on a link: href becomes tel:…
+     data-edit-sms="site/contact/phone"   on a link: href becomes sms:… (a text message)
      data-edit-mailto="site/contact/email" on a link: href becomes mailto:…
      data-edit-map="site/contact"         on a link: href becomes a map search for that section's address fields
-     data-edit-href="site/social/facebook" on a link: href becomes the value; hidden if empty
+     data-edit-href="site/social/facebook" on a link: href becomes the value; hidden if empty.
+                                          A value starting with "#" (a part of the home page) gets
+                                          the link's data-href-base in front ("../" on other pages)
+     data-edit-show="site/business/logo"  shown only while that field has a value (a picture chosen,
+     data-edit-hide="site/business/logo"  words typed …); data-edit-hide: the opposite
      data-edit-content="home/seo/description" on a <meta>: its content attribute
+     data-edit-attr="value:home/form/topic" any attribute: its value (a radio button's value,
+                                          a form field's data-error message); several
+                                          as "attr:path, attr:path"
+     data-edit-map-embed="home/map/place" on an element with data-map-src (a Google Map
+                                          loaded by the page's script): the map shows that place
      data-edit-section="home/reviews"     on a section the customer may switch off
                                           (schema: hideable); hidden while switched off.
                                           Put the same marker on its menu link to hide that too.
+     data-edit-list="home/services/items" on the element holding a list's entries, with
+     data-edit-item="s1"                  on each entry: the customer can add and remove
+                                          entries (copies of an existing one); see "Lists" below.
 
    An address is  where/section/field , where "where" is "site" (shared
    settings) or a page such as "home". A field inside one entry of a list is
    where/section/list/entry-id/field .
+
+   A template with more than one page (a privacy policy, say) has one HTML
+   file per page, each with this script. Links between them work in Studio:
+   Studio sends the address of each page, and a click on a link to one of
+   them switches Studio to that page.
 
    Opened on its own, outside Studio, this script does nothing at all and the
    page shows exactly what is written in its HTML.
@@ -39,6 +57,7 @@
     const editing = new URLSearchParams(window.location.search).get("studio") === "edit";
 
     let content = null;          // the newest content sent by Studio
+    let pageUrls = {};           // multi-page HTML templates: each page's address, by page key
 
     function tellStudio(message) {
         window.parent.postMessage(message, ORIGIN);
@@ -241,8 +260,111 @@
         return String(phone || "").replace(/[^\d+]/g, "");
     }
 
+    /* ---------- Lists a customer can add to and remove from (2026-12-14) ----------
+       Mark the element holding the entries, and each entry with its id:
+
+           <ul data-edit-list="home/services/items">
+             <li data-edit-item="s1"> … data-edit="home/services/items/s1/title" … </li>
+             <li data-edit-item="s2"> … </li>
+           </ul>
+
+       The page then shows one entry per entry in the customer's list, in their
+       order. A new entry is a copy of an existing one with the id changed in
+       every address inside it; a removed entry is taken off the page. The same
+       list can be marked in more places (a footer list of service names using
+       data-mirror). After a change the list element gets a "studio:list-change"
+       event, so a page script (a slider, say) can set up new entries. */
+
+    const listPatterns = new WeakMap(); // an untouched first entry, kept for when the list was emptied
+    const listEnds = new WeakMap();     // a marker after the last entry: where entries go, even after emptying
+    let afterListChange = null;         // set by the editing part below
+
+    // Change entry "from" into entry "to" inside a copied element: its
+    // addresses, and its own id attributes (so ids stay unique on the page).
+    function renameEntry(root, listPath, from, to) {
+        const oldStart = listPath + "/" + from + "/";
+        const newStart = listPath + "/" + to + "/";
+        const nodes = [root].concat(Array.prototype.slice.call(root.querySelectorAll("*")));
+        // An id holding the entry's id as a word ("panel-s1") becomes "panel-<new id>"
+        // here AND in the other lists, so a tab copied in one list still points
+        // to the panel copied in another. Any other id gets the new id added.
+        const word = new RegExp("(^|[^A-Za-z0-9])" + from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9])");
+        function swapWord(id) { return word.test(id) ? id.replace(word, "$1" + to) : null; }
+        const ids = {};
+        nodes.forEach(function (node) {
+            if (!node.id) return;
+            const swapped = swapWord(node.id);
+            if (swapped) { ids[node.id] = swapped; node.id = swapped; return; }
+            const base = node.getAttribute("data-studio-id-base") || node.id;
+            node.setAttribute("data-studio-id-base", base);
+            ids[node.id] = base + "-" + to;
+            node.id = ids[node.id];
+        });
+        function renamed(id) { return ids[id] || swapWord(id) || id; }
+        nodes.forEach(function (node) {
+            Array.prototype.slice.call(node.attributes).forEach(function (attribute) {
+                let value = attribute.value;
+                if (attribute.name === "data-edit-item") value = to;
+                else if (/^data-(edit|mirror)/.test(attribute.name)) value = value.split(oldStart).join(newStart);
+                else if (/^(for|aria-labelledby|aria-describedby|aria-controls)$/.test(attribute.name)) {
+                    value = value.split(/\s+/).map(renamed).join(" ");
+                } else if (attribute.name === "href" && value.charAt(0) === "#") {
+                    value = "#" + renamed(value.slice(1));
+                }
+                if (value !== attribute.value) node.setAttribute(attribute.name, value);
+            });
+        });
+    }
+
+    function applyLists() {
+        let changedAny = false;
+        document.querySelectorAll("[data-edit-list]").forEach(function (list) {
+            const path = list.getAttribute("data-edit-list");
+            const entries = lookUp(path);
+            if (!Array.isArray(entries)) return;
+            const wanted = entries.map(function (entry) { return entry && entry.id; }).filter(Boolean);
+            const current = Array.prototype.filter.call(list.children, function (child) {
+                return child.hasAttribute("data-edit-item");
+            });
+            if (!listPatterns.has(list) && current[0]) listPatterns.set(list, current[0].cloneNode(true));
+            if (!listEnds.has(list)) {
+                const end = document.createComment(" end of list ");
+                list.insertBefore(end, current.length ? current[current.length - 1].nextSibling : null);
+                listEnds.set(list, end);
+            }
+            const shown = current.map(function (element) { return element.getAttribute("data-edit-item"); });
+            // Nothing to do (the usual case, on every keystroke): leave the page alone,
+            // so the entry being typed in keeps its typing cursor.
+            if (shown.join("\n") === wanted.join("\n")) return;
+
+            const byId = {};
+            current.forEach(function (element) { byId[element.getAttribute("data-edit-item")] = element; });
+            // Copy a live entry when there is one, so it carries the page's
+            // current state (an entry already revealed by an animation, say).
+            const source = current[0] || listPatterns.get(list);
+            const anchor = listEnds.get(list);
+            current.forEach(function (element) {
+                if (wanted.indexOf(element.getAttribute("data-edit-item")) === -1) element.remove();
+            });
+            wanted.forEach(function (id) {
+                let element = byId[id];
+                if (!element) {
+                    if (!source) return;
+                    element = source.cloneNode(true);
+                    renameEntry(element, path, source.getAttribute("data-edit-item"), id);
+                }
+                list.insertBefore(element, anchor);
+            });
+            list.dispatchEvent(new CustomEvent("studio:list-change", { bubbles: true }));
+            changedAny = true;
+        });
+        if (changedAny && afterListChange) afterListChange();
+    }
+
     function apply() {
         if (!content) return;
+
+        applyLists();
 
         // Text. The element being typed in is left alone, or the typing
         // cursor would jump; everything else showing that value follows along.
@@ -261,6 +383,11 @@
         document.querySelectorAll("[data-edit-tel]").forEach(function (link) {
             const value = lookUp(link.getAttribute("data-edit-tel"));
             if (value !== undefined) link.setAttribute("href", "tel:" + digits(value));
+        });
+
+        document.querySelectorAll("[data-edit-sms]").forEach(function (link) {
+            const value = lookUp(link.getAttribute("data-edit-sms"));
+            if (value !== undefined) link.setAttribute("href", "sms:" + digits(value));
         });
 
         document.querySelectorAll("[data-edit-mailto]").forEach(function (link) {
@@ -284,7 +411,8 @@
         document.querySelectorAll("[data-edit-href]").forEach(function (link) {
             const value = lookUp(link.getAttribute("data-edit-href"));
             if (value === undefined) return;
-            const address = typeof value === "object" ? value.href : String(value).trim();
+            let address = typeof value === "object" ? value.href : String(value).trim();
+            if (address.charAt(0) === "#" && link.hasAttribute("data-href-base")) address = link.getAttribute("data-href-base") + address;
             (link.closest("li") || link).hidden = !address;
             link.setAttribute("href", address || "#");
         });
@@ -292,6 +420,46 @@
         document.querySelectorAll("[data-edit-content]").forEach(function (meta) {
             const value = lookUp(meta.getAttribute("data-edit-content"));
             if (value !== undefined) meta.setAttribute("content", wordsOf(value));
+        });
+
+        // Shown only while a field has a value (a custom logo replacing the drawn one).
+        document.querySelectorAll("[data-edit-show], [data-edit-hide]").forEach(function (element) {
+            const showWhen = element.getAttribute("data-edit-show");
+            const value = lookUp(showWhen || element.getAttribute("data-edit-hide"));
+            if (value === undefined) return;
+            const filled = Array.isArray(value) ? value.length > 0
+                : value && typeof value === "object" ? Boolean(value.src || value.label || value.href)
+                : String(value || "").trim() !== "";
+            const on = showWhen ? filled : !filled;
+            element.hidden = !on;
+            // The page's own CSS (display: block on an SVG, say) would beat "hidden".
+            element.style.display = on ? "" : "none";
+        });
+
+        // Any attribute: "value:home/form/topic, data-error:home/form/nameError".
+        document.querySelectorAll("[data-edit-attr]").forEach(function (element) {
+            element.getAttribute("data-edit-attr").split(",").forEach(function (pair) {
+                const at = pair.indexOf(":");
+                if (at < 1) return;
+                const value = lookUp(pair.slice(at + 1).trim());
+                const name = pair.slice(0, at).trim();
+                if (value !== undefined && element.getAttribute(name) !== wordsOf(value)) element.setAttribute(name, wordsOf(value));
+            });
+        });
+
+        // A Google Map the page loads itself from data-map-src (often only when
+        // scrolled to). The address follows the place; a map already showing
+        // is pointed at the new place too.
+        document.querySelectorAll("[data-edit-map-embed]").forEach(function (box) {
+            const place = String(lookUp(box.getAttribute("data-edit-map-embed")) || "").trim();
+            if (!place) return;
+            const address = "https://www.google.com/maps?q=" + encodeURIComponent(place) + "&z=9&output=embed";
+            if (box.getAttribute("data-map-src") === address) return;
+            box.setAttribute("data-map-src", address);
+            const frame = box.querySelector("iframe");
+            if (!frame) return;
+            frame.setAttribute("title", "Map of " + place);
+            if (frame.getAttribute("src")) frame.setAttribute("src", address);
         });
 
         // Sections the customer has switched off (content.hidden lists them as "page/section").
@@ -338,6 +506,7 @@
         if (!message || message.type !== "studio:content") return;
         content = message.content;
         flags = Array.isArray(message.flags) ? message.flags : [];
+        pageUrls = message.pageUrls || {};
         apply();
         markFlags();
     });
@@ -349,7 +518,36 @@
         tellStudio({ type: "studio:notice", text: "This is a preview, so the form did not send anything." });
     }, true);
 
+    /* ---------- Links to the template's other pages ----------
+       "privacy-policy/" would ask Studio's server for a folder, which it does
+       not serve. A link to another page of the template switches Studio to
+       that page instead (Studio then loads it). Returns true if it did. */
+
+    function pageAddress(address) {
+        return address.replace(/\/$/, "/index.html");
+    }
+
+    function followPageLink(event) {
+        const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+        if (!link || link.getAttribute("href").charAt(0) === "#") return false;
+        const target = new URL(link.getAttribute("href"), window.location.href);
+        if (target.origin !== ORIGIN) return false;
+        const path = pageAddress(target.pathname);
+        const key = Object.keys(pageUrls).find(function (pageKey) { return pageAddress(pageUrls[pageKey]) === path; });
+        if (!key) return false;
+        event.preventDefault();
+        // A jump within this same page ("../#services" on the home page) scrolls as usual.
+        if (path === pageAddress(window.location.pathname)) {
+            if (target.hash) window.location.hash = target.hash;
+            return true;
+        }
+        tellStudio({ type: "studio:page", pageKey: key });
+        return true;
+    }
+
     /* ---------- Editing by clicking (only in the editor) ---------- */
+
+    if (!editing) document.addEventListener("click", followPageLink, true);
 
     if (editing) {
         const styles = document.createElement("link");
@@ -398,9 +596,19 @@
             if (element) {
                 event.preventDefault();
                 event.stopPropagation();
+                // The one being edited keeps a solid outline (only one at a time).
+                document.querySelectorAll("[data-studio-selected]").forEach(function (other) { other.removeAttribute("data-studio-selected"); });
+                element.setAttribute("data-studio-selected", "");
                 tellStudio({ type: "studio:select", path: pathOf(element), typing: element.getAttribute("data-edit-kind") === "text" });
+                // Words on a tab or a filter button: also show what it opens,
+                // so a customer can reach every service card while editing.
+                const control = element.closest('[role="tab"], button[aria-pressed]');
+                if (control) control.click();
                 return;
             }
+            // A click on nothing editable lets go of the selected one.
+            document.querySelectorAll("[data-studio-selected]").forEach(function (other) { other.removeAttribute("data-studio-selected"); });
+            if (followPageLink(event)) return;
             // Other links: jumps within the page still work; links that leave do not.
             const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
             if (link && link.getAttribute("href").charAt(0) !== "#") {
@@ -474,8 +682,17 @@
         });
 
         prepare();
+        afterListChange = prepare; // new entries copied from the original pattern need preparing too
     }
 
     // Tell Studio the page is listening. Studio answers with the content.
-    tellStudio({ type: "studio:ready" });
+    // The page can finish loading before Studio's own page is listening (it
+    // is still starting up), and then the message is lost. So it is repeated
+    // twice a second until the content arrives, for up to 15 seconds.
+    let tries = 0;
+    (function sayReady() {
+        if (content || tries++ > 30) return;
+        tellStudio({ type: "studio:ready" });
+        window.setTimeout(sayReady, 500);
+    })();
 })();

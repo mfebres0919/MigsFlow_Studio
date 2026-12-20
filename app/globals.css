@@ -13,17 +13,19 @@
 /* LIGHT THEME (the default: what a first-time visitor sees) */
 @theme {
   /* Backgrounds */
-  --color-ink: #f3f5fb;     /* the page itself */
+  /* Matched to migsflow.com's light mode (Miguelle, 2026-12-20: "make it similar
+     to my MigsFlow website", colors only): its pale blue page and slate-navy text. */
+  --color-ink: #f4f8ff;     /* the page itself */
   --color-panel: #ffffff;   /* sidebar, cards */
-  --color-raised: #e8edf8;  /* things sitting on a panel: hovered rows, active links */
+  --color-raised: #e8f0ff;  /* things sitting on a panel: hovered rows, active links */
 
   /* Lines */
-  --color-line: #d5dcec;         /* quiet dividers and card edges */
+  --color-line: #d4dceb;         /* quiet dividers and card edges */
   --color-line-strong: #6b7896;  /* edges that must be seen, e.g. inputs (3:1 contrast) */
 
   /* Text (fg = foreground) */
-  --color-fg: #0b1020;        /* main text */
-  --color-fg-muted: #4a5573;  /* supporting text */
+  --color-fg: #0f172a;        /* main text */
+  --color-fg-muted: #3f4b5e;  /* supporting text */
 
   /* Brand blues */
   --color-accent: #0b3cff;        /* filled buttons; white text on it is 6.8:1 in both themes */
@@ -44,7 +46,11 @@
      day: "it doesn't match any of my branding"). It is a FILL color, or text
      on navy only: navy text on it is 10:1, but cyan text on white (1.9:1)
      or on the brand blue (4.3:1) fails, so never use text-pop there.
-     NIGHT is the deep navy used by the brand bands in dark mode. */
+     NIGHT is the deep navy used by the brand bands in dark mode.
+     2026-12-20 (Miguelle, match migsflow.com): pop is no longer used for buttons
+     or highlight pills with dark text. Those are the website's blue gradient
+     (bg-brand-gradient) with white text. Pop stays for cyan text and dots on
+     navy, soft glows and small decorative shapes, as on the website. */
   --color-pop: #18c9ff;
   --color-pop-ink: #0b1020;
   /* The full-width brand bands (hero, "What you get", footer) and the wave
@@ -90,7 +96,7 @@
      the dark grays chosen 2026-11-22). Panels are near-black with a faint
      blue tint, so they stay in the brand family. */
   --color-ink: #000000;
-  --color-panel: #0c0e14;
+  --color-panel: #080a14;  /* migsflow.com's card color (2026-12-20) */
   --color-raised: #161922;
 
   --color-line: #252a38;
@@ -153,20 +159,14 @@
     white-space: pre-wrap; /* shows a space typed at the end of the text straight away */
   }
 
-  /* Still a placeholder before publishing (lib/editor/flags.ts): a dashed
-     red ("must change") or yellow ("suggested") outline, editor only. It
-     comes after the hover rule, so a flagged field keeps its color on hover. */
-  .studio-editing [data-studio-flag="required"] {
-    outline: 2px dashed #dc2626;
-    outline-offset: 4px;
-    border-radius: 4px;
-    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+  /* Still a placeholder before publishing (lib/editor/flags.ts): listed in the
+     editor's side panel, and only hinted at here, on hover (Miguelle,
+     2026-12-16: permanent red and yellow outlines cluttered the preview). */
+  .studio-editing [data-studio-flag="required"]:hover {
+    outline-color: #dc2626;
   }
-  .studio-editing [data-studio-flag="recommended"] {
-    outline: 2px dashed #d97706;
-    outline-offset: 4px;
-    border-radius: 4px;
-    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85);
+  .studio-editing [data-studio-flag="recommended"]:hover {
+    outline-color: #d97706;
   }
 
   /* A photo with a picture file being dragged over it: "drop it here". */

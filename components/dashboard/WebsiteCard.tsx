@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import WebsiteStatusBadge from "@/components/dashboard/WebsiteStatusBadge";
@@ -12,9 +13,12 @@ type WebsiteCardProps = {
   website: Website;
   /** The template it was made from. "| undefined" because a lookup can come back empty. */
   template: Template | undefined;
+  /** Hide or Unhide (My Websites only). Leave out to show no such button. */
+  onToggleHidden?: (hide: boolean) => void;
+  hideBusy?: boolean;
 };
 
-export default function WebsiteCard({ website, template }: WebsiteCardProps) {
+export default function WebsiteCard({ website, template, onToggleHidden, hideBusy = false }: WebsiteCardProps) {
   return (
     // Redesign (2026-12-14): like the template cards on /templates, the
     // picture sits in a pale blue well inside a rounder card.
@@ -28,6 +32,7 @@ export default function WebsiteCard({ website, template }: WebsiteCardProps) {
         <div className="flex flex-wrap gap-2">
           {/* The free practice website every new account gets (Milestone 3.3). */}
           {website.isPractice && <Badge tone="info">Practice</Badge>}
+          {website.hidden && <Badge>Hidden</Badge>}
           <WebsiteStatusBadge website={website} />
         </div>
       </div>
@@ -58,6 +63,20 @@ export default function WebsiteCard({ website, template }: WebsiteCardProps) {
         <Button href={previewHref(website)} variant="secondary">
           Preview
         </Button>
+        {onToggleHidden && (
+          // ml-auto puts it on the right, apart from the main actions.
+          <span className="ml-auto">
+            <Button
+              variant="ghost"
+              disabled={hideBusy}
+              onClick={() => onToggleHidden(!website.hidden)}
+              aria-label={`${website.hidden ? "Unhide" : "Hide"} ${website.name}`}
+            >
+              {website.hidden ? <Eye aria-hidden="true" className="size-5" /> : <EyeOff aria-hidden="true" className="size-5" />}
+              {website.hidden ? "Unhide" : "Hide"}
+            </Button>
+          </span>
+        )}
       </div>
     </article>
   );

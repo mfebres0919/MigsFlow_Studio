@@ -1,0 +1,384 @@
+{
+  "site": {
+    "brand": {
+      "darkMode": "on",
+      "primary": "#1d5fd1",
+      "accent": "#3aa0ff",
+      "navy": "#0b2a6f"
+    },
+    "contact": {
+      "hours": "Mon – Sat: 8:00 am – 6:00 pm",
+      "phone": "(555) 010-0155",
+      "email": "hello@brighthaven.example",
+      "area": "Houston, TX & surrounding areas"
+    },
+    "business": {
+      "logo": {
+        "src": "",
+        "alt": ""
+      },
+      "logoName": "Bright Haven",
+      "tagline": "Cleaning Services",
+      "name": "Bright Haven Cleaning"
+    },
+    "menu": {
+      "buttonTarget": "#contact",
+      "button": "Get a Free Quote"
+    },
+    "footer": {
+      "text": "Professional home and office cleaning across Houston and the surrounding cities, with trained, trusted cleaners and plans built around your budget."
+    },
+    "phoneBar": {
+      "call": "Call",
+      "text": "Text",
+      "buttonTarget": "#contact",
+      "button": "Get a Quote"
+    }
+  },
+  "pages": {
+    "home": {
+      "seo": {
+        "title": "Bright Haven Cleaning | Home & Office Cleaning",
+        "description": "Bright Haven Cleaning delivers professional home and office cleaning with trained, trusted cleaners and plans built around your budget."
+      },
+      "topBar": {
+        "facebook": "#",
+        "instagram": "#",
+        "tiktok": "#"
+      },
+      "hero": {
+        "slides": [
+          {
+            "id": "h1",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/hero/hero-1.jpg",
+              "alt": ""
+            }
+          },
+          {
+            "id": "h2",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/hero/hero-2.jpg",
+              "alt": ""
+            }
+          },
+          {
+            "id": "h3",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/hero/hero-3.jpg",
+              "alt": ""
+            }
+          },
+          {
+            "id": "h4",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/hero/hero-4.jpg",
+              "alt": ""
+            }
+          }
+        ],
+        "eyebrow": "Welcome to Bright Haven Cleaning",
+        "heading": "Professional Cleaning",
+        "headingAccent": "You Can Count On",
+        "text": "Creating cleaner homes, healthier workplaces, and more time for what matters most — with trained, trusted cleaners and plans built around your budget.",
+        "primaryTarget": "#contact",
+        "primaryButton": "Book a Cleaning",
+        "secondaryTarget": "#services",
+        "secondaryButton": "Our Services",
+        "trust": [
+          {
+            "id": "t1",
+            "text": "Insured & background-checked"
+          },
+          {
+            "id": "t2",
+            "text": "Trusted by hundreds of local families"
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "Our Services",
+        "heading": "Everything your space needs to feel brand new.",
+        "quoteTarget": "#contact",
+        "quoteLink": "Get a Free Quote",
+        "items": [
+          {
+            "id": "standard",
+            "name": "Standard Cleaning",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/services/services-general-areas.jpg",
+              "alt": "Two cleaners mopping and dusting a living room"
+            },
+            "tag": "#WeeklyReset",
+            "title": "Come home to a fresh, tidy house, every single visit.",
+            "text": "Our core clean for busy households: every room dusted, wiped, vacuumed and mopped, with kitchens and bathrooms done right.",
+            "chip1": "Dusting & Surfaces",
+            "chip2": "Floors & Vacuuming",
+            "chip3": "Kitchens & Baths",
+            "chip4": "Beds Made",
+            "chip5": "",
+            "chip6": "",
+            "link": "Get a Standard Cleaning Quote"
+          },
+          {
+            "id": "deep",
+            "name": "Deep Cleaning",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/services/services-bathrooms.jpg",
+              "alt": "Cleaner wiping a bathroom vanity countertop"
+            },
+            "tag": "#DeepClean",
+            "title": "The top-to-bottom clean your home’s been waiting for.",
+            "text": "Everything in a standard clean plus the buildup: grime, soap scum, baseboards and the spots that get skipped.",
+            "chip1": "Baseboards & Trim",
+            "chip2": "Soap Scum & Grime",
+            "chip3": "Light Fixtures",
+            "chip4": "Doors & Switches",
+            "chip5": "",
+            "chip6": "",
+            "link": "Get a Deep Cleaning Quote"
+          },
+          {
+            "id": "move",
+            "name": "Move-In / Move-Out",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/hero/hero-4.jpg",
+              "alt": "A spotless kitchen with an island and pendant lights"
+            },
+            "tag": "#DepositReady",
+            "title": "Hand back the keys, or move in, to a spotless empty home.",
+            "text": "A detailed empty-home clean that landlords and new owners notice, so you can focus on the move.",
+            "chip1": "Inside Appliances",
+            "chip2": "Inside Cabinets",
+            "chip3": "Closets & Shelves",
+            "chip4": "Deposit Ready",
+            "chip5": "",
+            "chip6": "",
+            "link": "Get a Move-In / Move-Out Quote"
+          },
+          {
+            "id": "construction",
+            "name": "Post-Construction",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/services/services-kitchen.jpg",
+              "alt": "Cleaner wiping down a stainless steel refrigerator in a kitchen"
+            },
+            "tag": "#DustFree",
+            "title": "Your remodel is done. The dust is our job.",
+            "text": "We clear the fine dust and debris builders leave behind, from vents and window tracks to every new surface.",
+            "chip1": "Fine Dust Removal",
+            "chip2": "Vents & Window Tracks",
+            "chip3": "Sticker & Residue",
+            "chip4": "Final Detail",
+            "chip5": "",
+            "chip6": "",
+            "link": "Get a Post-Construction Quote"
+          },
+          {
+            "id": "office",
+            "name": "Office & Commercial",
+            "image": {
+              "src": "/site-templates/cleaning-brighthaven/images/services/services-office.jpg",
+              "alt": "Cleaner wiping down an office desk"
+            },
+            "tag": "#CleanWorkspace",
+            "title": "A workspace your team and clients notice the moment they walk in.",
+            "text": "After-hours cleaning for offices, suites and storefronts, on the schedule that suits your business.",
+            "chip1": "After-Hours Service",
+            "chip2": "Desks & Common Areas",
+            "chip3": "Restrooms & Kitchens",
+            "chip4": "Flexible Schedules",
+            "chip5": "",
+            "chip6": "",
+            "link": "Get an Office & Commercial Quote"
+          }
+        ]
+      },
+      "gallery": {
+        "eyebrow": "Before & After",
+        "heading": "See the",
+        "headingAccent": "Bright Haven",
+        "headingEnd": "Difference",
+        "text": "Real rooms, real results. Drag the slider on any photo to see how our team turns everyday mess into a space you’ll love coming home to.",
+        "buttonTarget": "#contact",
+        "button": "Get a Free Quote",
+        "filterAll": "All",
+        "filterKitchens": "Kitchens",
+        "filterBathrooms": "Bathrooms",
+        "filterLiving": "Living Areas",
+        "kitchens": [
+          {
+            "id": "kitchen",
+            "after": {
+              "src": "/site-templates/cleaning-brighthaven/images/gallery/gallery-kitchen-after.jpg",
+              "alt": "The kitchen after a Bright Haven cleaning"
+            },
+            "before": {
+              "src": "/site-templates/cleaning-brighthaven/images/gallery/gallery-kitchen-before.jpg",
+              "alt": "The kitchen before cleaning"
+            },
+            "category": "Kitchen",
+            "title": "Kitchen Reset",
+            "text": "Piled-up dishes, crumbs and a cluttered floor turned into clear counters, a spotless sink and freshly mopped tile."
+          }
+        ],
+        "bathrooms": [
+          {
+            "id": "bathroom",
+            "after": {
+              "src": "/site-templates/cleaning-brighthaven/images/gallery/gallery-bathroom-after.jpg",
+              "alt": "The bathroom after a Bright Haven cleaning"
+            },
+            "before": {
+              "src": "/site-templates/cleaning-brighthaven/images/gallery/gallery-bathroom-before.jpg",
+              "alt": "The bathroom before cleaning"
+            },
+            "category": "Bathroom",
+            "title": "Bathroom Deep Clean",
+            "text": "Water-spotted glass, a crowded vanity and dirty floors brought back to a bright, fresh bathroom."
+          }
+        ],
+        "living": [
+          {
+            "id": "living",
+            "after": {
+              "src": "/site-templates/cleaning-brighthaven/images/gallery/gallery-living-room-after.jpg",
+              "alt": "The living room after a Bright Haven cleaning"
+            },
+            "before": {
+              "src": "/site-templates/cleaning-brighthaven/images/gallery/gallery-living-room-before.jpg",
+              "alt": "The living room before cleaning"
+            },
+            "category": "Living Areas",
+            "title": "Living Room Refresh",
+            "text": "Toys, clutter and dust cleared away, cushions straightened and floors vacuumed — ready to relax in."
+          }
+        ],
+        "hint": "Drag the divider to compare"
+      },
+      "review": {
+        "initials1": "JM",
+        "initials2": "DR",
+        "quote": "I couldn’t have asked for a better cleaning. Every room looked brand new — I recommend Bright Haven 100%.",
+        "name": "Jessica M.",
+        "role": "Homeowner"
+      },
+      "about": {
+        "image": {
+          "src": "/site-templates/cleaning-brighthaven/images/about/about-cleaner.jpg",
+          "alt": "Smiling Bright Haven cleaner holding a caddy of supplies"
+        },
+        "eyebrow": "About Bright Haven",
+        "line1": "We clean it.",
+        "line2": "You get your",
+        "line3": "weekend back.",
+        "text": "We’re a local, family-run team built on one idea: cleaning should give you time back, not add one more thing to manage.",
+        "checks": [
+          {
+            "id": "c1",
+            "text": "The same trained, background-checked team every visit"
+          },
+          {
+            "id": "c2",
+            "text": "We bring every supply, all family- and pet-safe"
+          },
+          {
+            "id": "c3",
+            "text": "A room-by-room checklist so nothing gets missed"
+          },
+          {
+            "id": "c4",
+            "text": "Missed a spot? We come back free within 24 hours"
+          }
+        ],
+        "buttonTarget": "#contact",
+        "button": "Get a Free Quote"
+      },
+      "aboutCards": {
+        "noticeTitle": "Cleaning complete",
+        "noticeText": "Photos sent to you · 11:42 am",
+        "visitLabel": "Visit #1052",
+        "visitTime": "Today, 9 am",
+        "visitHome": "The Rivera Home",
+        "room1": "Kitchen",
+        "room2": "Bathrooms (2)",
+        "room3": "Living areas",
+        "room4": "Inside the oven",
+        "teamLabel": "Your team",
+        "teamNames": "Ana & Luis",
+        "visitBar": "Same team every visit"
+      },
+      "contact": {
+        "eyebrow": "Contact Us",
+        "heading": "Let’s Get Your Space",
+        "headingAccent": "Sparkling",
+        "text": "Have a question, or want a free quote for a cleaning? Call, text or send us a message.",
+        "callLabel": "Call us",
+        "textLabel": "Text us",
+        "emailLabel": "Email us",
+        "hoursLabel": "Hours"
+      },
+      "map": {
+        "place": "Houston, TX",
+        "label": "Serving Houston & surrounding cities"
+      },
+      "form": {
+        "titleQuestion": "Send Us a Message",
+        "titleQuote": "Request a Free Quote",
+        "topicsLabel": "What can we help with?",
+        "generalTopic": "General Question",
+        "nameLabel": "Your name",
+        "nameError": "Please enter your name.",
+        "phoneLabel": "Phone",
+        "phoneError": "Please enter your phone number.",
+        "emailLabel": "Email",
+        "emailError": "Please enter a valid email address.",
+        "quoteLabel": "About the cleaning",
+        "zipLabel": "ZIP code",
+        "zipError": "Please enter the ZIP code of the place to clean.",
+        "sizeLabel": "Size of the space",
+        "sizeError": "Please choose the size of the space.",
+        "sizeChoose": "Choose a size",
+        "size1": "Under 1,000 sq ft",
+        "size2": "1,000 – 2,000 sq ft",
+        "size3": "2,000 – 3,000 sq ft",
+        "size4": "Over 3,000 sq ft",
+        "dateLabel": "Preferred date",
+        "optional": "(optional)",
+        "frequencyLabel": "How often",
+        "often1": "One time",
+        "often2": "Weekly",
+        "often3": "Every 2 weeks",
+        "often4": "Monthly",
+        "messageQuestion": "Your question",
+        "messageQuote": "Anything else we should know?",
+        "messageError": "Please write your question.",
+        "buttonQuestion": "Send My Question",
+        "buttonQuote": "Get My Free Quote",
+        "successQuestion": "Message sent!",
+        "successQuote": "Quote request sent!",
+        "successText": "Thanks for reaching out. We’ll get back to you within one business day."
+      }
+    },
+    "accessibility": {
+      "seo": {
+        "title": "Accessibility | Bright Haven Cleaning",
+        "description": "Bright Haven Cleaning aims to meet WCAG 2.2 AA. See what we've done to make our website easy to use, and how to get help by phone or email."
+      },
+      "page": {
+        "intro": "Our commitment to a website that everyone can use, and how to reach us if something gets in your way.",
+        "reviewed": "December 16, 2026"
+      }
+    },
+    "privacy": {
+      "seo": {
+        "title": "Privacy Policy | Bright Haven Cleaning",
+        "description": "How Bright Haven Cleaning collects, uses and protects the information you share through our website, our contact form and by phone or email."
+      },
+      "page": {
+        "intro": "What we collect when you visit our website or get in touch, and how we take care of it.",
+        "updated": "December 16, 2026"
+      }
+    }
+  }
+}

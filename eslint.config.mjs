@@ -19,6 +19,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Customer website templates copied in as-is (hand-written HTML sites and
+    // their third-party libraries, e.g. lenis.min.js), not Studio's own code.
+    "public/site-templates/**",
   ]),
 ]);
 

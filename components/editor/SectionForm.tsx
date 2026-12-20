@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, EyeOff } from "lucide-react";
 import FieldRenderer, { type FieldContext } from "@/components/editor/FieldRenderer";
 import type { PublishIssue } from "@/templates/publish-checks";
 import type { FieldValue, SectionContent, SectionSchema } from "@/templates/types";
@@ -24,12 +24,16 @@ type SectionFormProps = {
   fieldIssues?: PublishIssue[];
   /** Only for hideable sections: whether it is switched off, and how to change that. */
   visibility?: { hidden: boolean; onChange: (hidden: boolean) => void };
+  /** Its place on the page, top to bottom (1, 2, 3 …). Left out for settings that aren't a part of the page. */
+  number?: number;
+  /** Shown under the name while closed, instead of the description (e.g. a small Google result preview). */
+  summary?: React.ReactNode;
 };
 
 // The small note beside a section's name. Words carry the meaning; the color backs it up.
 const flags = {
-  required: { text: "Must change", className: "border-danger/60 text-danger" },
-  recommended: { text: "Suggested", className: "border-warning/60 text-warning" },
+  required: { text: "Must change", className: "text-danger", dot: "bg-danger" },
+  recommended: { text: "Suggested", className: "text-warning", dot: "bg-warning" },
 };
 
 export default function SectionForm({
@@ -42,16 +46,17 @@ export default function SectionForm({
   flag,
   fieldIssues = [],
   visibility,
+  number,
+  summary,
 }: SectionFormProps) {
   const bodyId = useId();
 
   return (
     // data-section-open lets the editor find the open section when a field is clicked in the preview.
-    <section
-      data-section-open={open}
-      className={`rounded-panel border bg-panel transition-colors ${open ? "border-line-strong" : "border-line"}`}
-    >
-      <div className="flex items-center">
+    // Redesign (Miguelle, 2026-12-16): one row of a "layers" list, like a design
+    // tool's, instead of a separate floating card. The list draws the lines between rows.
+    <section data-section-open={open} data-section-key={section.key} className="min-w-0">
+      <div className={`flex items-center transition-colors ${open ? "bg-band" : "hover:bg-raised/50"}`}>
         <h3 className="min-w-0 flex-1">
           {/* aria-expanded tells screen readers whether the section is open;
             aria-controls says which element it opens. */}
@@ -60,29 +65,53 @@ export default function SectionForm({
             aria-expanded={open}
             aria-controls={bodyId}
             onClick={() => onToggle(!open)}
-            // An open section gets the same blue marker as the current page in the dashboard menu.
-            className={`relative flex min-h-12 w-full items-center gap-3 rounded-panel px-4 py-2 text-left font-semibold ${
-              open
-                ? "before:absolute before:inset-y-3 before:left-0 before:w-1 before:rounded-full before:bg-linear-to-b before:from-signal before:to-accent"
-                : ""
+            // An open row gets a blue bar down its left edge.
+            className={`relative flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left font-semibold ${
+              open ? "before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-linear-to-b before:from-signal before:to-accent" : ""
             }`}
           >
-            <span className={`flex-1 ${visibility?.hidden ? "text-fg-muted line-through decoration-1" : ""}`}>
-              {section.label}
+            {/* The section's place on the page, so the list reads top to bottom like the website. */}
+            {number !== undefined && (
+              <span
+                aria-hidden="true"
+                className={`w-6 shrink-0 font-display text-sm font-bold tabular-nums ${open ? "text-signal" : "text-fg-muted"}`}
+              >
+                {String(number).padStart(2, "0")}
+              </span>
+            )}
+            <span className="min-w-0 flex-1">
+              <span className={`block ${visibility?.hidden ? "text-fg-muted line-through decoration-1" : ""}`}>{section.label}</span>
+              {/* Under the name: the notes, then (closed) a line of what's in it, so the list is easy to scan. */}
+              {(visibility?.hidden || flag || (!open && (summary || section.description))) && (
+                <span className="mt-1 flex min-w-0 items-center gap-x-3 text-sm font-normal">
+                  {visibility?.hidden && (
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-fg-muted">
+                      <EyeOff aria-hidden="true" className="size-3.5" />
+                      Hidden
+                    </span>
+                  )}
+                  {flag && (
+                    <span className={`inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold ${flags[flag].className}`}>
+                      <span aria-hidden="true" className={`size-1.5 rounded-full ${flags[flag].dot}`} />
+                      {flags[flag].text}
+                    </span>
+                  )}
+                  {!open && !summary && section.description && (
+                    <span aria-hidden="true" className="min-w-0 truncate text-fg-muted">
+                      {section.description}
+                    </span>
+                  )}
+                </span>
+              )}
+              {!open && summary && (
+                <span aria-hidden="true" className="mt-2 block min-w-0 font-normal">
+                  {summary}
+                </span>
+              )}
             </span>
-            {visibility?.hidden && (
-              <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-xs font-medium text-fg-muted">
-                Hidden
-              </span>
-            )}
-            {flag && (
-              <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-medium ${flags[flag].className}`}>
-                {flags[flag].text}
-              </span>
-            )}
             <ChevronDown
               aria-hidden="true"
-              className={`size-5 shrink-0 text-fg-muted transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+              className={`size-5 shrink-0 text-fg-muted transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180 text-signal" : ""}`}
             />
           </button>
         </h3>
@@ -96,14 +125,14 @@ export default function SectionForm({
             role="switch"
             aria-checked={!visibility.hidden}
             onClick={() => visibility.onChange(!visibility.hidden)}
-            className="mr-3 grid min-h-11 shrink-0 place-items-center px-1"
+            className="mr-2 grid min-h-11 min-w-11 shrink-0 place-items-center"
           >
             <span
               aria-hidden="true"
-              className={`relative h-6 w-11 rounded-full transition-colors motion-reduce:transition-none ${visibility.hidden ? "bg-line-strong/60" : "bg-accent"}`}
+              className={`relative h-5 w-9 rounded-full transition-colors motion-reduce:transition-none ${visibility.hidden ? "bg-line-strong/60" : "bg-accent"}`}
             >
               <span
-                className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform motion-reduce:transition-none ${visibility.hidden ? "" : "translate-x-5"}`}
+                className={`absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition-transform motion-reduce:transition-none ${visibility.hidden ? "" : "translate-x-4"}`}
               />
             </span>
             <span className="sr-only">Show {section.label} on your website</span>
@@ -128,7 +157,7 @@ export default function SectionForm({
         <div className="relative min-h-0 overflow-hidden">
           {/* data-section-body and data-field let the editor find a field's
               input when its text is clicked in the preview. */}
-          <div data-section-body className="grid gap-5 border-t border-line p-4">
+          <div data-section-body className="grid gap-5 border-t border-line px-4 py-5">
             {visibility?.hidden && (
               <p className="rounded-control bg-raised px-3 py-2 text-sm text-fg-muted">
                 This section is hidden from your website. What you entered is kept: switch it back on any time.

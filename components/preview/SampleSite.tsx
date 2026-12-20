@@ -4,6 +4,7 @@ import { useCallback, useState, type FormEvent, type MouseEvent } from "react";
 import HtmlTemplateFrame from "@/components/preview/HtmlTemplateFrame";
 import TemplateView from "@/components/preview/TemplateView";
 import type { PreviewMessage } from "@/lib/preview-messages";
+import { htmlPageUrls } from "@/templates/html-pages";
 import { getTemplateDefinition } from "@/templates/registry";
 import type { TemplateHost } from "@/templates/types";
 
@@ -31,7 +32,7 @@ export default function SampleSite({ templateId }: { templateId: string }) {
   if (template.kind === "html") {
     return (
       <div id="main" className="flex h-dvh flex-col">
-        <HtmlTemplateFrame entry={template.entry} content={template.sampleContent} onNotice={onNotice} />
+        <HtmlTemplateFrame pageUrls={htmlPageUrls(template)} content={template.sampleContent} onNotice={onNotice} />
       </div>
     );
   }

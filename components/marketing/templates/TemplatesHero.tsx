@@ -52,7 +52,7 @@ export default function TemplatesHero({
         {/* The words. */}
         <div className="motion-safe:animate-rise">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-4 py-1.5 text-sm font-medium text-fg-muted">
-            <span aria-hidden="true" className="size-2 rounded-full bg-pop" />
+            <span aria-hidden="true" className="size-2 rounded-full bg-signal" />
             One-page website templates
           </p>
           <h1
@@ -60,7 +60,7 @@ export default function TemplatesHero({
             className="mt-7 font-display text-[2.4rem] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-6xl"
           >
             Templates made to fit{" "}
-            <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">
+            <span className="inline-block -rotate-2 rounded-full bg-brand-gradient px-[0.35em] text-white">
               any business
             </span>
           </h1>
@@ -72,10 +72,10 @@ export default function TemplatesHero({
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#browse"
-              className="group inline-flex h-14 items-center gap-3 rounded-full bg-pop pr-2 pl-6 font-semibold text-pop-ink shadow-[0_16px_40px_-12px_rgb(24_201_255/0.55)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
+              className="group inline-flex h-14 items-center gap-3 rounded-full bg-brand-gradient pr-2 pl-6 font-semibold text-white shadow-[0_16px_40px_-12px_rgb(11_60_255/0.45)] transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
             >
               Browse templates
-              <span className="grid size-10 place-items-center rounded-full bg-pop-ink text-pop transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none">
+              <span className="grid size-10 place-items-center rounded-full bg-white text-accent transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none">
                 <ArrowDown aria-hidden="true" className="size-5" />
               </span>
             </a>
@@ -180,7 +180,7 @@ export default function TemplatesHero({
               </span>
             </div>
 
-            <div className="absolute -top-8 right-[3%] grid size-14 rotate-6 place-items-center rounded-2xl bg-pop text-pop-ink shadow-xl">
+            <div className="absolute -top-8 right-[3%] grid size-14 rotate-6 place-items-center rounded-2xl bg-brand-gradient text-white shadow-xl">
               <Sparkles className="size-6" />
             </div>
 

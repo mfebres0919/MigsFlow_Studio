@@ -127,7 +127,7 @@ export default function HowItWorks({ hostingPrice }: HowItWorksProps) {
           title={
             <>
               Your website in three{" "}
-              <span className="inline-block -rotate-2 rounded-full bg-pop px-[0.35em] text-pop-ink">
+              <span className="inline-block -rotate-2 rounded-full bg-brand-gradient px-[0.35em] text-white">
                 simple
               </span>{" "}
               steps
@@ -271,7 +271,7 @@ export default function HowItWorks({ hostingPrice }: HowItWorksProps) {
                     aria-hidden="true"
                     className={`block h-2.5 rounded-full transition-all duration-300 ${
                       index === active
-                        ? "w-8 bg-pop"
+                        ? "w-8 bg-brand-gradient"
                         : "w-2.5 bg-line-strong group-hover:bg-signal"
                     }`}
                   />
