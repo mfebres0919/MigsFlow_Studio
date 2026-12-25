@@ -28,13 +28,17 @@ import { clearPicks, HEADLINE_LIMIT, NAME_LIMIT, savePicks } from "@/lib/try-pic
 // - with a mouse, resting on a step opens it (after a blink, so passing over
 //   one on the way to somewhere else doesn't);
 // - clicking or tapping a step;
-// - the arrow buttons under the controls (on phones and tablets a big "Next"
-//   button and a back arrow);
+// - clicking or tapping a design opens step 2 by itself, after a moment to
+//   see the choice land (Miguelle, 2026-12-24). Only a real click does this:
+//   the arrow keys pick a design without jumping ahead, so keyboard users can
+//   compare them first (WCAG 3.2.2);
+// - the big "Next" button, on every screen;
+// - the arrow buttons under it (phones and tablets: a back arrow beside it);
 // - with a keyboard, Left / Right / Home / End, the standard keys for tabs.
-// Nothing changes by itself, so no pause button is needed.
 
 const steps = ["Pick a design", "Make it yours", "Go live"];
 const HOVER_WAIT = 140; // milliseconds a mouse must rest on a step
+const PICK_WAIT = 650; // how long the chosen design shows before step 2 opens
 const PUBLISH_TIME = 1600; // how long "Publishing…" takes
 const REVEAL_TIME = 5000; // how long the finished website fills the card on phones and tablets
 
@@ -54,16 +58,18 @@ export default function TryIt() {
   const design = designs[designIndex];
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const hover = useRef<number | undefined>(undefined);
+  const picked = useRef<number | undefined>(undefined);
   const publishing = useRef<number | undefined>(undefined);
   const burst = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const besideTitle = useRef<HTMLParagraphElement>(null); // "Your site is live!" in the controls
   const revealTitle = useRef<HTMLParagraphElement>(null); // the same, next to the shrunken website
 
-  // Tidy up both timers if the visitor leaves the page.
+  // Tidy up the timers if the visitor leaves the page.
   useEffect(
     () => () => {
       window.clearTimeout(hover.current);
+      window.clearTimeout(picked.current);
       window.clearTimeout(publishing.current);
     },
     [],
@@ -79,10 +85,32 @@ export default function TryIt() {
   }
 
   function goTo(index: number) {
+    window.clearTimeout(picked.current); // the visitor moved on their own
     setStep(index);
     // On phones and tablets a step's controls and the website share one place,
     // so opening a step puts the website away again.
     if (revealed && !besideControls()) change(() => {});
+  }
+
+  // One step forward, from "Next" or from choosing a design. The keyboard's
+  // place moves to the new step's tab, because what was just pressed is gone.
+  function goForward(index: number) {
+    goTo(index);
+    tabs.current[index]?.focus({ preventScroll: true });
+    // If the top of the card is scrolled out of sight, bring it back.
+    if (card.current && card.current.getBoundingClientRect().top < 0) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      card.current.scrollIntoView({ behavior: still ? "instant" : "smooth", block: "start" });
+    }
+  }
+
+  // A design was clicked or tapped (also the one that is already chosen).
+  function onDesignClick(event: React.MouseEvent) {
+    // Arrow keys "click" the hidden radio button itself; a mouse or finger
+    // lands on the picture or the name. Only those move on.
+    if (event.target instanceof HTMLInputElement) return;
+    window.clearTimeout(picked.current);
+    picked.current = window.setTimeout(() => goForward(1), PICK_WAIT);
   }
 
   // Changing anything after publishing makes it a draft again, as in Studio.
@@ -214,7 +242,7 @@ export default function TryIt() {
               onClick={() => goTo(index)}
               onPointerEnter={(event) => {
                 if (event.pointerType !== "mouse") return;
-                hover.current = window.setTimeout(() => setStep(index), HOVER_WAIT);
+                hover.current = window.setTimeout(() => goTo(index), HOVER_WAIT);
               }}
               onPointerLeave={() => window.clearTimeout(hover.current)}
               className={`flex flex-col items-center gap-2 rounded-t-panel px-2 py-3 text-center font-heading text-sm leading-tight font-semibold transition-colors duration-500 focus-visible:-outline-offset-4 sm:flex-row sm:gap-3 sm:px-5 sm:py-4 sm:text-left sm:text-lg ${
@@ -252,6 +280,7 @@ export default function TryIt() {
                   {designs.map((item, index) => (
                     <label
                       key={item.id}
+                      onClick={onDesignClick}
                       className="group cursor-pointer rounded-panel border-2 border-line p-2 transition-colors duration-300 hover:border-accent/50 has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
                     >
                       <input
@@ -378,18 +407,18 @@ export default function TryIt() {
             </div>
           </div>
 
-          {/* Phones and tablets: one big button forward, like a quiz. The last
-              step has Publish instead. */}
-          <div className="flex gap-3 lg:hidden">
+          {/* One big button forward, like a quiz (on every screen since
+              2026-12-24). The last step has Publish instead. */}
+          <div className={`flex gap-3 ${step === steps.length - 1 ? "lg:hidden" : ""}`}>
             {step > 0 && (
-              <button type="button" onClick={() => goTo(step - 1)} className={`${arrow} size-12 shrink-0`}>
+              <button type="button" onClick={() => goTo(step - 1)} className={`${arrow} shrink-0 lg:hidden`}>
                 <span className="sr-only">Back to step {step}</span>
                 <ArrowLeft aria-hidden="true" className="size-5" />
               </button>
             )}
             {step < steps.length - 1 && (
               <div className="grid flex-1">
-                <Button look="site" onClick={() => goTo(step + 1)}>
+                <Button look="site" onClick={() => goForward(step + 1)}>
                   {step === 0 ? "Next: make it yours" : "Next: go live"}
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Button>
@@ -399,11 +428,11 @@ export default function TryIt() {
 
           {/* Computers: the arrow buttons */}
           <div className="flex items-center gap-3 max-lg:hidden">
-            <button type="button" aria-disabled={step === 0} onClick={() => setStep(Math.max(0, step - 1))} className={arrow}>
+            <button type="button" aria-disabled={step === 0} onClick={() => goTo(Math.max(0, step - 1))} className={arrow}>
               <span className="sr-only">Previous step</span>
               <ArrowLeft aria-hidden="true" className="size-5" />
             </button>
-            <button type="button" aria-disabled={step === steps.length - 1} onClick={() => setStep(Math.min(steps.length - 1, step + 1))} className={arrow}>
+            <button type="button" aria-disabled={step === steps.length - 1} onClick={() => goTo(Math.min(steps.length - 1, step + 1))} className={arrow}>
               <span className="sr-only">Next step</span>
               <ArrowRight aria-hidden="true" className="size-5" />
             </button>
