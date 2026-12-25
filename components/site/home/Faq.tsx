@@ -136,7 +136,7 @@ export default function Faq() {
             topics={topics}
             more={
               <div className="rounded-panel bg-white p-5">
-                <p className="font-heading text-lg font-semibold">Still wondering?</p>
+                <h3 className="font-heading text-lg font-semibold">Still wondering?</h3>
                 <p className="mt-1 text-[0.9375rem] text-fg-muted">Ask us. A real person will answer.</p>
                 <div className="mt-4 grid">
                   <Button look="site" href="/contact">

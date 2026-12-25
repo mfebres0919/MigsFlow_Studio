@@ -19,12 +19,13 @@ export default function About() {
     <section id="about" aria-labelledby="about-title" className="mx-auto max-w-page scroll-mt-16 px-5 pt-section sm:px-8">
       <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12 lg:gap-20">
         <div className="mx-auto w-full max-w-md md:mt-10 md:max-w-none">
-          <div data-reveal="card" className="group relative">
+          {/* The dark brown shows only until the photo has loaded. */}
+          <div data-reveal="card" className="group relative rounded-2xl bg-[#1b1613]">
             {/* The same shape in the brand gradient, peeking out from behind the photo. */}
             <span aria-hidden="true" className="bg-brand-gradient absolute inset-0 -translate-x-2.5 translate-y-2.5 rounded-2xl sm:-translate-x-5 sm:translate-y-5" />
             <Image
               src="/images/home/miguelle.webp"
-              alt="Miguelle Febres, founder of MigsFlow, relaxing at a lecture hall desk with an engineering graduation stole"
+              alt="Miguelle Febres, founder of MigsFlow, at a lecture hall desk with a graduation stole"
               width={880}
               height={1100}
               sizes="(min-width: 1280px) 460px, (min-width: 768px) 40vw, 90vw"
@@ -35,9 +36,9 @@ export default function About() {
                 Sizes are in cqw (hundredths of the photo's width), so it always
                 points at the same spot. Decoration: the photo's alt text says who it is. */}
             <div aria-hidden="true" data-draw className="draw-note @container pointer-events-none absolute inset-0 text-white">
-              <p className="absolute top-[9%] left-[33%] -rotate-6 font-accent text-[8.6cqw] leading-none whitespace-nowrap italic">
+              <div className="absolute top-[9%] left-[33%] -rotate-6 font-accent text-[8.6cqw] leading-none whitespace-nowrap italic">
                 <span>Hey,</span> <span>that&rsquo;s me!</span>
-              </p>
+              </div>
               <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="4.500" strokeLinecap="round" strokeLinejoin="round" className="absolute top-[15.500%] left-[52%] w-[24cqw]">
                 <path pathLength="1" d="M8 8c-6 34 14 56 34 46 17-9 5-30-9-19-15 13 6 40 52 34" />
                 <path pathLength="1" d="m68 54 19 14-15 17" />
@@ -103,12 +104,13 @@ export default function About() {
               halves stack and the line goes away. */}
           <div data-reveal="rise" className="mt-8 flex flex-col gap-6 min-[23.25rem]:flex-row min-[23.25rem]:items-center min-[23.25rem]:gap-3 sm:gap-4 lg:gap-7">
             <div className="shrink-0">
-              <p className="font-accent text-[1.35rem] leading-none tracking-[-0.02em] whitespace-nowrap italic sm:text-[1.6rem] lg:text-[2rem]">Miguelle Febres</p>
+              {/* A signature, not a heading or a paragraph, so a plain div. */}
+              <div className="font-accent text-[1.35rem] leading-none tracking-[-0.02em] whitespace-nowrap italic sm:text-[1.6rem] lg:text-[2rem]">Miguelle Febres</div>
               <p className="mt-2 text-sm text-fg-muted">Founder of MigsFlow</p>
             </div>
             <span aria-hidden="true" className="hidden w-px shrink-0 self-stretch bg-line-strong/50 min-[23.25rem]:block" />
             <div className="flex flex-col items-start gap-3 whitespace-nowrap xl:flex-row xl:items-center xl:gap-6">
-              <p className="font-heading text-[1.0625rem] leading-tight font-semibold lg:text-xl xl:max-w-30 xl:whitespace-normal">Ready to get started?</p>
+              <h3 className="font-heading text-[1.0625rem] leading-tight font-semibold lg:text-xl xl:max-w-30 xl:whitespace-normal">Ready to get started?</h3>
               <Button look="site" href="/signup">
                 Start for free
                 <ArrowRight aria-hidden="true" className="size-4" />

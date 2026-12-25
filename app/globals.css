@@ -393,6 +393,7 @@ html[data-theme-wipe]::view-transition-new(root) {
   /* The fill of the main buttons and the footer's round "bubble": starts at a
      deeper cyan than the logo so white text stays above 4.5:1 all the way across. */
   .bg-brand-gradient {
+    background-color: #0058e0; /* never seen: for tools that can't read a gradient */
     background-image: linear-gradient(90deg, #0077c2 0%, #0b3cff 100%);
   }
 
@@ -764,7 +765,7 @@ html[data-theme-wipe]::view-transition-new(root) {
     background:
       radial-gradient(50% 45% at 100% 100%, rgb(24 201 255 / 0.75), transparent 72%),
       radial-gradient(40% 35% at 0% 100%, rgb(24 201 255 / 0.5), transparent 72%),
-      linear-gradient(125deg, #0077c2 0%, #0069dc 50%, #0058f0 100%);
+      linear-gradient(125deg, #0077c2 0%, #0069dc 50%, #0058f0 100%) #0069dc;
   }
 
   .how-card .flow-mark::before,
@@ -867,14 +868,14 @@ html[data-theme-wipe]::view-transition-new(root) {
      at its lightest spot and higher everywhere else. */
   .deep-end {
     --color-fg: #ffffff;
-    --color-fg-muted: #d3e6fb;
+    --color-fg-muted: #e6f1fe;
     --color-line: rgb(255 255 255 / 0.18);
     --color-signal: #ffffff;
     --color-warning: #ffdc8f;
     color: var(--color-fg);
     background:
       radial-gradient(60% 34rem at 50% 0%, rgb(24 201 255 / 0.16), transparent 75%),
-      linear-gradient(180deg, #006cbb 0%, #005bd6 34%, #00408f 68%, #002a63 100%);
+      linear-gradient(180deg, #006cbb 0%, #005bd6 34%, #00408f 68%, #002a63 100%) #00509f;
   }
 
   /* The loading bar in the closing headline (components/site/SiteFooter.tsx;

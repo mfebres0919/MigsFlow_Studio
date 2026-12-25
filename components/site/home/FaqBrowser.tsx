@@ -115,9 +115,14 @@ export default function FaqBrowser({ topics, more }: FaqBrowserProps) {
                     onClick={() => setOpen(isOpen ? null : index)}
                     // Open: MigsFlow's gradient rises behind the question from the
                     // bottom, like the buttons' hover, and its words turn white
-                    // (Miguelle). The answer below stays on white.
-                    className={`relative isolate flex min-h-16 w-full items-center justify-between gap-5 px-5 py-4 text-left font-heading text-[1.0625rem] leading-snug font-semibold transition-colors duration-500 -outline-offset-4 after:absolute after:inset-0 after:-z-10 after:origin-bottom after:bg-linear-to-r after:from-[#0077c2] after:to-[#0b3cff] after:transition-transform after:duration-500 after:ease-in-out motion-reduce:transition-none motion-reduce:after:transition-none sm:px-7 sm:py-5 sm:text-xl ${
-                      isOpen ? "text-white after:scale-y-100 focus-visible:outline-white" : "after:scale-y-0"
+                    // (Miguelle). The answer below stays on white. Once it has
+                    // risen, the button itself turns a solid blue too: not
+                    // visible, but accessibility checkers can't see the
+                    // gradient and would report white words on white.
+                    className={`relative isolate flex min-h-16 w-full items-center justify-between gap-5 px-5 py-4 text-left font-heading text-[1.0625rem] leading-snug font-semibold -outline-offset-4 after:absolute after:inset-0 after:-z-10 after:origin-bottom after:bg-linear-to-r after:from-[#0077c2] after:to-[#0b3cff] after:transition-transform after:duration-500 after:ease-in-out motion-reduce:transition-none! motion-reduce:after:transition-none sm:px-7 sm:py-5 sm:text-xl ${
+                      isOpen
+                        ? "bg-[#0058f0] text-white [transition:color_0.5s,background-color_0s_0.5s] after:scale-y-100 focus-visible:outline-white"
+                        : "[transition:color_0.5s] after:scale-y-0"
                     }`}
                   >
                     {item.q}

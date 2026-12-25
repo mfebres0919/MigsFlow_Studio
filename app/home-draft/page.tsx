@@ -42,9 +42,10 @@ export default async function HomeDraftPage() {
         <Templates templates={templates} />
         <About />
         <Faq />
+        {/* Inside <main>, so screen readers find it within the page's regions. */}
+        <BackToTop />
       </main>
       <SiteFooter />
-      <BackToTop />
       <SmoothScroll />
       <ScrollMotion />
     </div>

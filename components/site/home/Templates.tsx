@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Eyebrow from "@/components/site/Eyebrow";
 import FloatingIcon from "@/components/site/FloatingIcon";
 import Button from "@/components/ui/Button";
+import PictureShortcut from "@/components/site/home/PictureShortcut";
 import type { Template } from "@/lib/types";
 
 // The templates on the new homepage (Miguelle, 2026-12-24). "See more
@@ -100,10 +100,8 @@ export default function Templates({ templates }: { templates: Template[] }) {
 
               {/* The website. A mouse shortcut to the details page: the button
                   above it does the same for keyboards and screen readers. */}
-              <Link
+              <PictureShortcut
                 href={`/templates/${template.id}`}
-                tabIndex={-1}
-                aria-hidden="true"
                 className="pan-window showcase-frame relative mx-4 block h-[20rem] overflow-hidden rounded-panel bg-white transition-[translate] duration-700 ease-out group-hover:-translate-y-2 motion-reduce:transition-none sm:mx-8 md:mt-auto md:-mb-2 md:h-[25rem] md:rounded-b-none lg:mx-10 lg:h-[33rem]"
               >
                 <span data-scrub="pan" className="absolute inset-x-0 top-0 block">
@@ -116,7 +114,7 @@ export default function Templates({ templates }: { templates: Template[] }) {
                     className="pan-picture block h-auto w-full"
                   />
                 </span>
-              </Link>
+              </PictureShortcut>
             </article>
           </li>
         ))}

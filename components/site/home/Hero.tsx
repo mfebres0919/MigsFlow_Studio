@@ -65,7 +65,7 @@ const showcase: ShowcaseItem[] = [
     id: "cleaning",
     label: "Cleaning",
     src: "/images/home/showcase-cleaning.webp",
-    alt: "Bright Haven cleaning website: headline Professional Cleaning You Can Count On, over a cleaner wiping a kitchen counter",
+    alt: "Bright Haven cleaning website, with a cleaner wiping a kitchen counter",
     caption: "Bright Haven, a Studio template. Sample business shown.",
     link: { href: "/templates/cleaning-brighthaven", label: "View this template" },
   },
@@ -74,7 +74,7 @@ const showcase: ShowcaseItem[] = [
     id: "moving",
     label: "Moving",
     src: "/images/home/showcase-moving.webp",
-    alt: "Moving company website in red and white: headline Stress Free Moves Across Houston, over movers carrying boxes to a truck",
+    alt: "Moving company website in red and white, with movers carrying boxes to a truck",
     caption: "A moving company design by MigsFlow. Sample business shown.",
   },
   // [PLACEHOLDER]: not a Studio template yet. No link and no buying words until it is.
@@ -82,7 +82,7 @@ const showcase: ShowcaseItem[] = [
     id: "landscaping",
     label: "Landscaping",
     src: "/images/home/showcase-landscaping.webp",
-    alt: "Landscaping website: headline Landscaping Done Right, over a house with a flowering front garden and three garden photos",
+    alt: "Landscaping website, with a house and its flowering front garden",
     caption: "A landscaping design by MigsFlow. Sample business shown.",
   },
 ];

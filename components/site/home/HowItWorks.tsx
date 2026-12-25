@@ -25,7 +25,7 @@ export default function HowItWorks() {
               {/* The logo's italic, like "day one" in the hero (Miguelle, 2026-12-24). */}
               <em className="font-accent text-[1.14em] leading-none font-normal tracking-[-0.02em]">your</em> website
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lead text-white/90">
+            <p className="mx-auto mt-5 max-w-xl text-lead text-white">
               Don&rsquo;t take our word for it. Try the three steps right here.
             </p>
           </div>

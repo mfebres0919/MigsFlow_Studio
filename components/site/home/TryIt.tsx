@@ -62,8 +62,8 @@ export default function TryIt() {
   const publishing = useRef<number | undefined>(undefined);
   const burst = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
-  const besideTitle = useRef<HTMLParagraphElement>(null); // "Your site is live!" in the controls
-  const revealTitle = useRef<HTMLParagraphElement>(null); // the same, next to the shrunken website
+  const besideTitle = useRef<HTMLHeadingElement>(null); // "Your site is live!" in the controls
+  const revealTitle = useRef<HTMLHeadingElement>(null); // the same, next to the shrunken website
 
   // Tidy up the timers if the visitor leaves the page.
   useEffect(
@@ -246,12 +246,12 @@ export default function TryIt() {
               }}
               onPointerLeave={() => window.clearTimeout(hover.current)}
               className={`flex flex-col items-center gap-2 rounded-t-panel px-2 py-3 text-center font-heading text-sm leading-tight font-semibold transition-colors duration-500 focus-visible:-outline-offset-4 sm:flex-row sm:gap-3 sm:px-5 sm:py-4 sm:text-left sm:text-lg ${
-                chosen ? "bg-white text-fg" : "bg-white/12 text-white hover:bg-white/20 focus-visible:outline-white"
+                chosen ? "bg-white text-fg" : "bg-[#0051b5] text-white hover:bg-[#00459c] focus-visible:outline-white"
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`grid size-8 shrink-0 place-items-center rounded-lg text-base sm:size-9 ${chosen ? "bg-brand-gradient text-white" : "bg-white/20"}`}
+                className={`grid size-8 shrink-0 place-items-center rounded-lg text-base sm:size-9 ${chosen ? "bg-brand-gradient text-white" : "bg-[#1a68cf]"}`}
               >
                 {index + 1}
               </span>
@@ -368,9 +368,9 @@ export default function TryIt() {
                   <span className="bg-brand-gradient grid size-12 place-items-center rounded-control text-white motion-safe:animate-rise">
                     <Check aria-hidden="true" strokeWidth={3} className="size-6" />
                   </span>
-                  <p ref={besideTitle} tabIndex={-1} className="mt-4 font-heading text-heading outline-none">
+                  <h3 ref={besideTitle} tabIndex={-1} className="mt-4 font-heading text-heading outline-none">
                     Your site is live!
-                  </p>
+                  </h3>
                   <p className="mt-2 text-fg-muted">
                     This was just practice. Want it for real? Keep building it with a free account.
                   </p>
@@ -384,10 +384,10 @@ export default function TryIt() {
                 </>
               ) : (
                 <>
-                  <p className="font-heading text-heading">
+                  <h3 className="font-heading text-heading">
                     <span className="max-lg:hidden">Happy with it?</span>
                     <span className="lg:hidden">Ready to see it?</span>
-                  </p>
+                  </h3>
                   <p className="mt-2 text-fg-muted">One button puts it online. You can come back and change anything, any time.</p>
                   <div className="mt-5 grid">
                     <Button look="site" onClick={publish} aria-disabled={status === "publishing"}>
@@ -476,9 +476,9 @@ export default function TryIt() {
 
             {status === "live" && (
               <div className="min-w-0 flex-1 motion-safe:animate-rise [animation-delay:350ms] lg:hidden">
-                <p ref={revealTitle} tabIndex={-1} className="font-heading text-heading outline-none">
+                <h3 ref={revealTitle} tabIndex={-1} className="font-heading text-heading outline-none">
                   Your site is live!
-                </p>
+                </h3>
                 <p className="mt-2 text-[0.9375rem] text-fg-muted">This was just practice. Want it for real? Keep building it with a free account.</p>
                 <button
                   type="button"
