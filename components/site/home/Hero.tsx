@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Eyebrow from "@/components/site/Eyebrow";
 import FloatingIcon from "@/components/site/FloatingIcon";
 import Button from "@/components/ui/Button";
@@ -151,8 +151,11 @@ export default function Hero() {
             Browse templates
             <ArrowRight aria-hidden="true" className="size-4" />
           </Button>
-          <Button look="site" variant="secondary" href="/signup">
-            Try the editor
+          {/* Glides down to the three steps (HowItWorks.tsx). Miguelle,
+              2026-12-24: that section is too important to be missed. */}
+          <Button look="site" variant="secondary" href="#how-it-works">
+            See how it works
+            <ArrowDown aria-hidden="true" className="size-4" />
           </Button>
         </div>
       </div>

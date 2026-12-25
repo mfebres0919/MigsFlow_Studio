@@ -8,11 +8,14 @@ import TryIt from "@/components/site/home/TryIt";
 // visitors do them, on a real template (TryIt.tsx, the only part that runs
 // in the browser).
 //
+// The hero's "See how it works" glides here. "-scroll-mt-16" lets it stop with
+// the blue card filling the screen, so the steps are in view.
+//
 // No prices here on purpose: Miguelle will decide the pricing later.
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-24 px-2 sm:px-4">
+    <section id="how-it-works" aria-labelledby="how-title" className="-scroll-mt-16 px-2 sm:px-4">
       <div data-reveal="card" className="how-card rounded-2xl text-white">
         <div className="mx-auto max-w-page px-3 py-14 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
