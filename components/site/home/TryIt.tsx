@@ -21,11 +21,14 @@ import { clearPicks, HEADLINE_LIMIT, NAME_LIMIT, savePicks } from "@/lib/try-pic
 // showing the website from the start "leaves nothing to be desired"): one step
 // at a time, with the website kept out of sight. Pressing Publish reveals it:
 // it fills the card and glides from top to bottom, then after five seconds
-// shrinks to the side and the two next steps appear next to it.
+// "Your site is live!" and the two next steps open above it (on phones: beside it).
 //
 // The card is as wide as each step needs (Miguelle, 2026-12-24): wide for the
-// two designs, narrow for the short form and for Publish, widest for the
-// finished website. It glides from one width to the next.
+// two designs, narrow for the short form and for Publish, wide while the
+// finished website is shown off, then smaller for "Your site is live!". Those
+// last two widths follow the height of the screen, so the words, the buttons
+// and the website's whole first screen fit together. It glides from one width
+// to the next.
 //
 // Moving between the steps:
 // - clicking or tapping a step (resting the mouse on one used to open it too;
@@ -169,6 +172,18 @@ export default function TryIt() {
     </>
   );
 
+  // Always under the two buttons (Miguelle, 2026-12-24).
+  const startOverButton = (
+    <button
+      type="button"
+      onClick={startOver}
+      className="inline-flex min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold text-accent underline-offset-4 hover:underline"
+    >
+      <RotateCcw aria-hidden="true" className="size-4" />
+      Start over
+    </button>
+  );
+
   // A short burst of MigsFlow's slanted strokes over the website.
   function celebrate() {
     if (!burst.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -221,7 +236,11 @@ export default function TryIt() {
     <div
       ref={card}
       className={`mx-auto mt-10 scroll-mt-4 transition-[max-width] duration-700 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none sm:mt-14 ${
-        revealed ? "max-w-[71rem]" : step === 0 ? "max-w-4xl" : "max-w-2xl"
+        status === "live"
+          ? "max-w-[71rem] sm:max-w-[clamp(40rem,calc(160svh-43.5rem),56rem)]"
+          : status === "reveal"
+            ? "max-w-[71rem] sm:max-w-[clamp(36rem,calc(160svh-19.5rem),62rem)]"
+            : step === 0 ? "max-w-4xl" : "max-w-2xl"
       }`}
     >
       {/* The three steps */}
@@ -408,17 +427,43 @@ export default function TryIt() {
         </div>
         </div>
 
-        {/* The website itself, and the ending beside it */}
-        <div>
-          <div className={`flex items-center transition-[gap] duration-700 motion-reduce:transition-none ${status === "live" ? "gap-4 sm:gap-7 lg:gap-12" : "gap-0"}`}>
+        {/* The website itself, and the ending. Larger screens: one column, the
+            good news and the two buttons on top, the website under them
+            (Miguelle, 2026-12-24). Phones: a small website beside the good
+            news, the buttons under both. */}
+        <div className="@container">
+          <div className={`flex transition-[gap] duration-700 motion-reduce:transition-none max-sm:items-center sm:flex-col ${status === "live" ? "gap-4 sm:gap-3" : "gap-0"}`}>
+            {/* This row opens from nothing to its full height (0fr to 1fr), so
+                the website glides down instead of jumping. */}
+            <div
+              className={`grid min-w-0 transition-[grid-template-rows] duration-900 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none max-sm:order-last max-sm:flex-1 sm:w-full ${
+                status === "live" ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
+            >
+              <div className="min-h-0 min-w-0 overflow-hidden -m-1.5 p-1.5">
+                {status === "live" && (
+                  <div className="motion-safe:animate-rise [animation-delay:350ms] sm:text-center">
+                    <h3 ref={revealTitle} tabIndex={-1} className="font-heading text-heading outline-none sm:text-title">
+                      Your site is live!
+                    </h3>
+                    <p className="mt-2 text-[0.9375rem] text-fg-muted">This was just practice. Want it for real? Keep building it with a free account.</p>
+                    <div className="mt-5 flex flex-wrap justify-center gap-3 max-sm:hidden">{nextSteps}</div>
+                    <div className="mt-1 max-sm:hidden">{startOverButton}</div>
+                  </div>
+                )}
+              </div>
+            </div>
+
             <div
               // No height until it's published, then most of the screen, then a
-              // smaller picture (phone-shaped on phones).
+              // little smaller (phone-shaped on phones). From 640px it always has
+              // the shape of a computer screen (62.5cqw = 16:10 of the card's
+              // width), so the design's whole first screen shows, never cut off.
               className={`relative shrink-0 transition-[width,height,opacity] duration-900 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none ${
                 status === "live"
-                  ? "h-[19rem] w-[7.75rem] sm:w-1/2 lg:h-[25rem] lg:w-[60%]"
+                  ? "h-[19rem] w-[7.75rem] sm:h-[62.5cqw] sm:w-full"
                   : status === "reveal"
-                    ? "h-[min(62svh,40rem)] w-full lg:h-[min(70svh,42rem)]"
+                    ? "h-[min(62svh,40rem)] w-full sm:h-[62.5cqw]"
                     : "invisible h-0 w-full overflow-hidden opacity-0"
               }`}
             >
@@ -438,28 +483,12 @@ export default function TryIt() {
                 ))}
               </div>
             </div>
-
-            {status === "live" && (
-              <div className="min-w-0 flex-1 motion-safe:animate-rise [animation-delay:350ms]">
-                <h3 ref={revealTitle} tabIndex={-1} className="font-heading text-heading outline-none">
-                  Your site is live!
-                </h3>
-                <p className="mt-2 text-[0.9375rem] text-fg-muted">This was just practice. Want it for real? Keep building it with a free account.</p>
-                {/* Computers have room for the next steps right here. */}
-                <div className="mt-6 grid gap-2.5 max-lg:hidden">{nextSteps}</div>
-                <button
-                  type="button"
-                  onClick={startOver}
-                  className="mt-3 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-accent underline-offset-4 hover:underline"
-                >
-                  <RotateCcw aria-hidden="true" className="size-4" />
-                  Start over
-                </button>
-              </div>
-            )}
           </div>
           {status === "live" && (
-            <div className="mt-5 grid gap-2.5 motion-safe:animate-rise [animation-delay:600ms] sm:grid-cols-2 lg:hidden">{nextSteps}</div>
+            <div className="mt-5 grid gap-2.5 motion-safe:animate-rise [animation-delay:600ms] sm:hidden">
+              {nextSteps}
+              <div className="text-center">{startOverButton}</div>
+            </div>
           )}
         </div>
 

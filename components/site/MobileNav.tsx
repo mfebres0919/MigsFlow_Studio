@@ -71,7 +71,7 @@ export default function MobileNav({ links }: { links: HeaderLink[] }) {
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
         // The brand gradient with white lines (Miguelle); a deeper blue rises on hover, like the main buttons.
-        className="bg-brand-gradient relative isolate grid size-11 place-items-center overflow-hidden rounded-control text-white after:absolute after:inset-0 after:-z-10 after:origin-bottom after:scale-y-0 after:bg-[#08218f] after:transition-transform after:duration-700 after:ease-in-out hover:after:scale-y-100 motion-reduce:after:transition-none"
+        className="bg-brand-gradient relative isolate grid size-11 place-items-center overflow-hidden rounded-control text-white transition-[border-radius] duration-600 group-data-scrolled/header:rounded-full motion-reduce:transition-none after:absolute after:inset-0 after:-z-10 after:origin-bottom after:scale-y-0 after:bg-[#08218f] after:transition-transform after:duration-700 after:ease-in-out hover:after:scale-y-100 motion-reduce:after:transition-none"
       >
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         <span aria-hidden="true" className="relative block h-3.5 w-5">
@@ -92,7 +92,7 @@ export default function MobileNav({ links }: { links: HeaderLink[] }) {
         }`}
       >
         <div
-          className={`min-h-0 overflow-hidden rounded-panel bg-ink transition-shadow duration-400 motion-reduce:transition-none ${
+          className={`min-h-0 overflow-hidden rounded-2xl bg-ink transition-shadow duration-400 motion-reduce:transition-none ${
             open ? "shadow-[0_0_0_1px_var(--color-line),0_18px_40px_-18px_rgb(11_16_32/0.28)]" : "shadow-none"
           }`}
         >

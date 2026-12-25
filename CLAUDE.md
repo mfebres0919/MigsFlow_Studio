@@ -222,6 +222,31 @@ Folders now: `app/` (root layout, `globals.css`, `robots.ts`, `not-found.tsx`, `
 
 Newest first.
 
+### 2026-12-24: new homepage and Templates page are live
+- **No more drafts (Miguelle):** new pages go straight to the real address. `/` is `app/(site)/page.tsx`, `/templates` is `app/(site)/templates/page.tsx`; both wrap themselves in `components/site/SiteShell.tsx`. `/home-draft` and `/templates-draft` redirect there (`next.config.ts`). Older entries below that say "/home-draft" mean the homepage.
+- **Templates hero (Miguelle):** four phones float around the message and lean after the mouse (`components/site/templates/HeroPhones.tsx`): Clearline, Bright Haven, Evergrow (landscaping), Bayou City (moving). Buttons: "See the designs" and "Sign up for free", because editing a template is free.
+- **Rule for every template picture (Miguelle):** show the full hero, menu button included. No cropping, no picture covering another, nothing half loaded. Made-up ratings and reviews are left out of the pictures. A new picture needs a new file name, or browsers keep the old one.
+- **Designs (`DesignGrid.tsx`, `designs.ts`):** two ready ones, two "Coming soon", and two placeholders for the from-scratch designs. Links go straight into the template (`/preview/template/<id>`). The "See one design as Cleaning / Landscaping / Moving" switch is gone. **Next:** Miguelle has their own idea for this layout; we refine the page section by section.
+- **Bug fixed in the Bright Haven template:** the lines of the phone menu button had no width, so the button looked blank.
+- Prices removed from the preview page. **Still the old look, some with prices:** `/templates/<id>`, `/pricing`, `/contact`, `/privacy`, `/login`, `/signup`. The old homepage's parts (`components/marketing/landing/`) may be unused now; not cleaned up yet.
+
+### 2026-12-24: pill header on scroll; Templates page opens like the homepage
+- **Header (Miguelle):** flat at the top of the page; once scrolled it draws together into a white **pill** (narrower on computers), and the buttons inside it round off to match (`components/site/SiteHeader.tsx`, `MobileNav.tsx`). Buttons everywhere else keep their 10px corners.
+- Its first Templates hero (laptops, "See one design as" tabs) was replaced the same day, see above.
+- **"Start over"** in "How it works" sits under the two buttons on every screen (Miguelle).
+
+### 2026-12-24: new Templates page (draft), "any business" message, one-column ending
+- **Phone first, nothing hidden at the bottom (Miguelle, rule for every page):** "The entire goal for the way we design things is user-first, specifically on the phone." Anything people need goes near the top; as few steps and as little scrolling as possible.
+- **The message about templates (Miguelle):** any design can be used by any business and made their own. Never label a design "for cleaning companies"; say "Shown as a cleaning company".
+- First version of the new Templates page (a "See it as" switch); replaced the same day, see above.
+- **Homepage templates section:** the message is right under the heading, with "More designs are on the way … Tell us what you do" (was under the cards; nobody got there). "Don't see your kind of business yet?" became "Don't see your style yet?", because every design fits every business.
+- **"How it works", after Publish (Miguelle):** from 640px one column: "Your site is live!", the two buttons, then the website under them. The card is smaller there, sized by the screen's height, and shows the design's whole first screen, never cut off (Miguelle). Phones keep the small website beside the words.
+- **Footer:** the huge faint logo at the bottom is gone; the white logo at normal size sits above "Websites for service businesses…" (Miguelle).
+- **Cleaning words customers could not change, fixed in both templates:** the privacy pages ("the cleaning you need", "your cleanings") and two labels only screen readers read. Still cleaning-flavored: Clearline's four service icons (office building, house, spray bottle, moving box) and Bright Haven's drop logo and Clearline's house logo until a customer adds their own.
+- **Planned templates (Miguelle, only an idea for now, don't build):** two general designs that belong to no trade, to start from scratch, with sample wording like "Your title goes here" and "Information about your business goes here". Miguelle is thinking about the design. They join `components/site/templates/designs.ts`.
+- **Old pages still to rebuild:** the template detail pages and the live preview bar still show $450, and the details still say "Built for home and office cleaners".
+- Checked in Chromium, 320 to 1920px: no sideways scroll, no page errors, axe 0 problems on both pages (computer and phone), text contrast measured on the Templates page. Not checked: Safari, Firefox, a real phone.
+
 ### 2026-12-24: phone flow of the demo (not committed)
 Miguelle: on phones people changed things and then had to scroll down to see the result ("friction"). Goal: a seamless process, as little scrolling as possible.
 - **Below 1024px "How it works" is a short quiz:** one step on screen at a time (phone pictures of the two designs, then name, headline and color), a big Next button, and no website until **"Publish and see my site"**. Then the website fills the card and glides to the end of its first screen, and after five seconds shrinks beside "Your site is live!" with "Keep building this one" and "See more designs" under it. With reduced motion it goes straight to that ending. Each step fits one phone screen (measured at 390×844 and 375×667). Computers keep the website beside the controls.

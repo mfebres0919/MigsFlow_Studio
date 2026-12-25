@@ -12,8 +12,9 @@ import { site } from "@/lib/site";
 // The end of the new pages (Miguelle, 2026-12-24): the closing call to action
 // and the footer in one. Unlike the sections above it isn't a card: the deep
 // blue fills the bottom of the page from edge to edge (".deep-end" in
-// app/globals.css). One message, one button, the links, and the "migs flow"
-// lettering huge and faint across the very bottom, like a signature.
+// app/globals.css). One message, one button, and the links with the white
+// logo above them. (The logo huge and faint across the very bottom came
+// before; Miguelle dropped it the same day.)
 //
 // The older footer (components/marketing/SiteFooter.tsx) is still used by the
 // pages that haven't been rebuilt; the social links are shared with it.
@@ -100,9 +101,10 @@ export default function SiteFooter() {
       </section>
 
       {/* The links */}
-      <div className="mx-auto max-w-page px-5 sm:px-8">
+      <div className="mx-auto max-w-page px-5 pb-10 sm:px-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line pt-12 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,auto)] lg:gap-x-20">
           <div className="col-span-2 max-w-xs lg:col-span-1">
+            <Image src={logo} alt="MigsFlow" className="mb-4 h-10 w-auto" />
             <p className="text-fg-muted">Websites for service businesses, ready for your name, your photos and your colors.</p>
             <ul role="list" className="mt-5 flex gap-3">
               {socials.map((social) => (
@@ -154,11 +156,6 @@ export default function SiteFooter() {
           </p>
           <DemoLabel>Prototype: nothing here is for sale yet</DemoLabel>
         </div>
-      </div>
-
-      {/* The signature: the logo's lettering, running off the bottom edge. */}
-      <div aria-hidden="true" className="pointer-events-none mt-10 px-4 sm:mt-14 sm:px-8">
-        <Image src={logo} alt="" className="-mb-[4%] h-auto w-full opacity-[0.13]" />
       </div>
     </footer>
   );

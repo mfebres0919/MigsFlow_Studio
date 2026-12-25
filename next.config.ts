@@ -65,6 +65,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The year the site was built, for the footer (see components/marketing/CurrentYear.tsx).
   env: { NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()) },
+  // The new pages were built at these draft addresses; old links still work.
+  async redirects() {
+    return [
+      { source: "/home-draft", destination: "/", permanent: false },
+      { source: "/templates-draft", destination: "/templates", permanent: false },
+    ];
+  },
   // Basic safety instructions sent to the browser with every page.
   async headers() {
     return [

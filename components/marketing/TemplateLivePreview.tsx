@@ -9,7 +9,7 @@ import { useDeviceFrame } from "@/hooks/useDeviceFrame";
 import { isStudioMessage } from "@/lib/preview-messages";
 
 // A template's full-screen live preview: Studio's bar on top (back, name,
-// price, size buttons), and the template's sample website filling the rest.
+// size buttons), and the template's sample website filling the rest.
 // The website runs in an <iframe> so the size buttons are honest: at "Phone"
 // it really is 390 pixels wide and lays itself out as on a phone. It is the
 // same frame and sizing the editor uses (hooks/useDeviceFrame.ts).
@@ -17,11 +17,9 @@ import { isStudioMessage } from "@/lib/preview-messages";
 type TemplateLivePreviewProps = {
   templateId: string;
   name: string;
-  /** e.g. "$450". */
-  price: string;
 };
 
-export default function TemplateLivePreview({ templateId, name, price }: TemplateLivePreviewProps) {
+export default function TemplateLivePreview({ templateId, name }: TemplateLivePreviewProps) {
   const [device, setDevice] = useState<Device>("fit");
   const [notice, setNotice] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -43,15 +41,15 @@ export default function TemplateLivePreview({ templateId, name, price }: Templat
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5">
           <div className="flex min-w-0 items-center gap-3">
             <Link
-              href={`/templates/${templateId}`}
+              href="/templates"
               className="flex min-h-10 shrink-0 items-center gap-1 rounded-full border border-line pr-3.5 pl-2 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
             >
               <ChevronLeft aria-hidden="true" className="size-4" />
-              Back<span className="sr-only"> to the {name} template</span>
+              All templates
             </Link>
             <div className="min-w-0">
               <h1 className="truncate font-display font-semibold tracking-wide">{name}</h1>
-              <p className="text-xs text-fg-muted">Live preview · {price} one-time</p>
+              <p className="text-xs text-fg-muted">Live preview</p>
             </div>
           </div>
 
@@ -63,10 +61,10 @@ export default function TemplateLivePreview({ templateId, name, price }: Templat
           <div className="flex flex-wrap items-center gap-3">
             <DemoLabel>Sample content</DemoLabel>
             <Link
-              href="/dashboard/websites"
+              href={`/signup?next=${encodeURIComponent(`/dashboard/try/${templateId}`)}`}
               className="bg-brand-gradient group hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-white shadow-md shadow-accent/25 lg:inline-flex"
             >
-              Try the editor
+              Try it free
               <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
             </Link>
           </div>

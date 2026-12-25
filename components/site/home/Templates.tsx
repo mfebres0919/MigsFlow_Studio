@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Eyebrow from "@/components/site/Eyebrow";
 import FloatingIcon from "@/components/site/FloatingIcon";
@@ -19,8 +20,10 @@ import type { Template } from "@/lib/types";
 // - Pointing at a card, or reaching its buttons with the Tab key, glides
 //   through the whole website from top to bottom; on touch screens scrolling
 //   does it. Real screenshots, no drawn devices.
-// - The hero's little laptops float beside the heading and beside the closing
-//   line (Miguelle: they give it more personality).
+// - The message (Miguelle): any design can be used by any business and made
+//   their own. It is the first thing under the heading.
+// - The hero's little laptops float beside the heading (Miguelle: they give it
+//   more personality).
 // - No prices on purpose: Miguelle will decide the pricing later.
 //
 // To add a template: put its id here with a full-length picture,
@@ -30,10 +33,12 @@ const shown = [
   { id: "cleaning-brighthaven", height: 4646, tint: "bg-[#dbe7ff]" },
 ];
 
+// What the sample in the picture is. Never "For cleaning companies": every
+// design is for any business (Miguelle, 2026-12-24).
 const kinds: Record<Template["industry"], string> = {
-  cleaning: "For cleaning companies",
-  moving: "For moving companies",
-  nonprofit: "For nonprofits",
+  cleaning: "Shown as a cleaning company",
+  moving: "Shown as a moving company",
+  nonprofit: "Shown as a nonprofit",
 };
 
 export default function Templates({ templates }: { templates: Template[] }) {
@@ -68,7 +73,16 @@ export default function Templates({ templates }: { templates: Template[] }) {
           </em>
         </h2>
         <p data-reveal="rise" className="mx-auto mt-5 max-w-xl text-lead text-fg-muted">
-          Every one is a complete website, ready for your name, your photos and your colors.
+          <strong className="font-semibold text-fg">Every design works for any business.</strong> Run a landscaping company but love
+          the cleaning design? Take it. Your words, photos and colors make it yours.
+        </p>
+        {/* Up here, not under the cards (Miguelle: nobody should have to reach
+            the bottom to find it, least of all on a phone). */}
+        <p data-reveal="rise" className="mx-auto mt-3 max-w-xl text-fg-muted">
+          More designs are on the way. Don&rsquo;t see your style yet?{" "}
+          <Link href="/contact" className="font-semibold whitespace-nowrap text-accent underline underline-offset-4 hover:text-fg">
+            Tell us what you do
+          </Link>
         </p>
       </div>
 
@@ -92,16 +106,16 @@ export default function Templates({ templates }: { templates: Template[] }) {
                   <span className="sr-only">: {template.name}</span>
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </Button>
-                <Button look="site" variant="secondary" href={`/templates/${template.id}`}>
-                  See the details
-                  <span className="sr-only"> of {template.name}</span>
+                <Button look="site" variant="secondary" href={`/preview/template/${template.id}`}>
+                  See the whole site
+                  <span className="sr-only">: {template.name}</span>
                 </Button>
               </div>
 
-              {/* The website. A mouse shortcut to the details page: the button
+              {/* The website. A mouse shortcut into the template: the button
                   above it does the same for keyboards and screen readers. */}
               <PictureShortcut
-                href={`/templates/${template.id}`}
+                href={`/preview/template/${template.id}`}
                 className="pan-window showcase-frame relative mx-4 block h-[20rem] overflow-hidden rounded-panel bg-white transition-[translate] duration-700 ease-out group-hover:-translate-y-2 motion-reduce:transition-none sm:mx-8 md:mt-auto md:-mb-2 md:h-[25rem] md:rounded-b-none lg:mx-10 lg:h-[33rem]"
               >
                 <span data-scrub="pan" className="absolute inset-x-0 top-0 block">
@@ -119,22 +133,6 @@ export default function Templates({ templates }: { templates: Template[] }) {
           </li>
         ))}
       </ul>
-
-      <div className="relative mt-12 sm:mt-16">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-lg:hidden">
-        <FloatingIcon id="tpl-d" drawing="laptop" className="top-6 left-[9%] w-14 rotate-12" float="-0.9" speed="0.2" wait="[animation-delay:0.3s,0.9s]" />
-        <FloatingIcon id="tpl-e" drawing="laptop" className="top-2 right-[8%] w-18 -rotate-12" float="1.1" speed="-0.2" wait="[animation-delay:0.5s,1.1s]" />
-      </div>
-      <div data-reveal="rise" className="flex flex-col items-center gap-5 px-2 text-center">
-        <p className="max-w-xl text-lead text-fg-muted">
-          <strong className="font-semibold text-fg">More designs are on the way.</strong> Don&rsquo;t see your kind of business yet?
-        </p>
-        <Button look="site" variant="secondary" href="/contact">
-          Tell us what you do
-          <ArrowRight aria-hidden="true" className="size-4" />
-        </Button>
-      </div>
-      </div>
     </section>
   );
 }

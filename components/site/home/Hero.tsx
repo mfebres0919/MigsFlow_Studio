@@ -67,7 +67,7 @@ const showcase: ShowcaseItem[] = [
     src: "/images/home/showcase-cleaning.webp",
     alt: "Bright Haven cleaning website, with a cleaner wiping a kitchen counter",
     caption: "Bright Haven, a Studio template. Sample business shown.",
-    link: { href: "/templates/cleaning-brighthaven", label: "View this template" },
+    link: { href: "/preview/template/cleaning-brighthaven", label: "View this template" },
   },
   // [PLACEHOLDER]: not a Studio template yet. No link and no buying words until it is.
   {

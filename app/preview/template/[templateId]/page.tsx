@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import TemplateLivePreview from "@/components/marketing/TemplateLivePreview";
 import LoadingState from "@/components/ui/LoadingState";
 import { getTemplate, getTemplates } from "@/lib/data/templates";
-import { formatPrice } from "@/lib/format";
 
 // "/preview/template/<template id>": a template's full-screen live preview,
 // opened from the template's page. It lives under /preview, not under the
@@ -30,7 +29,7 @@ type Params = PageProps<"/preview/template/[templateId]">["params"];
 async function Preview({ params }: { params: Params }) {
   const template = await getTemplate((await params).templateId);
   if (!template) notFound();
-  return <TemplateLivePreview templateId={template.id} name={template.name} price={formatPrice(template.priceCents)} />;
+  return <TemplateLivePreview templateId={template.id} name={template.name} />;
 }
 
 export default function TemplatePreviewPage({ params }: PageProps<"/preview/template/[templateId]">) {
