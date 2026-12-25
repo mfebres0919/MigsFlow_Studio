@@ -19,8 +19,38 @@ Project guide and change log for **MigsFlow Studio — Self-Service Website Plat
 
 ## 2. Current state
 
-### Where things stand (2026-11-28) — read this first
-**Latest (2026-12-14), read first:**
+### Pick up here (end of 2026-12-24)
+The public site is being redesigned one page and one section at a time with Miguelle. This part replaces anything older below that disagrees with it. Details of each step: change log, Section 5.
+
+**Where we started:** Studio's public pages had the December 14 look, which Miguelle wasn't happy with. They asked for a clean white look with personality, for small service businesses, especially people just starting.
+
+**What we did, in order**
+1. **Foundation:** Plus Jakarta Sans headings, Poppins body, white page, light only, brand gradient buttons that fill from bottom to top, slanted strokes instead of dots, scroll animations with GSAP. Reference page: `/design-foundation`.
+2. **Homepage, top to bottom:** header (a pill once scrolled), hero, three reasons, "How it works" as a working quiz, templates, About in Miguelle's own words, FAQ, closing call to action and footer.
+3. **Clearline** added as the second ready template beside Bright Haven; the six placeholder templates are hidden.
+4. **Phone-first pass:** the quiz shows one step at a time, and useful things moved up from the bottom of sections.
+5. **Templates page, first version:** hero with four floating phones, two ready designs, four "Coming soon" spots, and a custom-site section.
+6. **Published:** both pages are live at https://migsflow-studio.netlify.app/ and `/templates` (commit `03aeec6`, pushed to `main`). Older entries marked "not committed" are included in the site now.
+
+**Where we stopped:** the Templates page hero is done for now. **Next: the section with the template cards (`components/site/templates/DesignGrid.tsx`, `designs.ts`). Miguelle has a layout in mind: ask for it, and don't redesign the section before they describe it.** Then continue down that page section by section, as with the homepage.
+
+**After that**
+- Rebuild in the new look: template detail pages (`/templates/<id>`), Pricing, Contact, Privacy, Log in, Sign up. Pricing and the detail pages still show prices; Miguelle wants no prices on the new pages for now.
+- Two from-scratch templates that belong to no trade: Miguelle is thinking about the design. Don't build them yet.
+- Evergrow (landscaping) and Bayou City (moving) are only pictures marked "Coming soon"; they are not templates in Studio yet.
+- Check whether the old homepage's parts (`components/marketing/landing/`) are still used, then clean up.
+- After the redesign: Phase 4 (payments) continues.
+
+**Waiting on Miguelle:** the layout for the template cards; a Clearline photo with a plain apron (the current one says "Clearline Cleaning"); the design of the two from-scratch templates.
+
+**Found, not fixed:** Evergrow's own site (`../Evergrow_Landscaping/css/global.css`, `.nav-toggle__bar`) has the same bug Bright Haven had: the phone menu button's lines have no width, so it looks blank. It needs `width: 100%`.
+
+**Not checked yet:** Safari, Firefox, a real phone, Lighthouse on the live site, and "Keep building this one" (quiz to sign-up to editor) with a real account.
+
+**Rules from this round:** phone first, few steps, nothing useful hidden at the bottom; any design is for any business; template pictures show the whole hero with nothing cropped or covered; every section has a call to action; two sections in a row never share a layout; short, plain wording; no invented reviews or numbers; accessibility checked on each page as it is built; new pages go straight to the real address (no drafts); commit and push only when Miguelle asks.
+
+### Older status (2026-11-28 to 2026-12-14)
+**As of 2026-12-14:**
 - **Dashboard redesign pushed 2026-12-14 (`baea177`).** **Phase 4.1 (Stripe, test mode) pushed 2026-12-14:** test purchase worked locally; `STRIPE_SECRET_KEY` (test) and `SUPABASE_SECRET_KEY` are in Netlify, **Production only** (Miguelle's choice: deploy previews run unreviewed code, so they get no secrets; Buy shows an error on preview links). At launch: replace the Production `STRIPE_SECRET_KEY` with `sk_live_…`. Next: Stripe webhook.
 - **Redesign pushed 2026-12-14 (`0f2158e`):** homepage, Pricing, Contact, Templates hero and cards. Still old look: the template detail pages, the industry pages (hidden for now), privacy, log in / sign up. **Two-account test passed 2026-12-14.** **Next (Miguelle):** set `CONTACT_TO` on Netlify if wanted and send a real message through /contact; then Phase 4 (payments).
 - **Next: a redesign of Studio's own pages.** Miguelle isn't happy with the UX and will describe what they want. Do this **before any other phase** (Phase 4 payments waits). Ask about anything unclear; don't start redesigning before their description.
