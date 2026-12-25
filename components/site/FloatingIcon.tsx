@@ -1,6 +1,7 @@
 // A little drawing that floats beside a section's words, for personality
 // (Miguelle, 2026-12-24: something relevant, not sparkles): laptops in the
-// hero, speech bubbles in the FAQ. The two slanted strokes in them are
+// hero, the templates and the ending, speech bubbles in the FAQ, and a waving
+// hand where Miguelle introduces themselves. The two slanted strokes in them are
 // MigsFlow's "flow mark".
 //
 // How it moves, from the outside in:
@@ -9,11 +10,14 @@
 //   (both in components/motion/ScrollMotion.tsx);
 // - ".float-bob" (app/globals.css): pops in, then bobs for under five
 //   seconds, the first time it comes on screen. After that it only moves when the visitor
-//   does, so no pause button is needed.
+//   does, so no pause button is needed;
+// - the hand also waves (".hand-wave"): three times when it arrives, and again
+//   when the mouse rests on the "group" around it.
 // Still for visitors who asked for reduced motion. Decoration only, so
 // screen readers skip it (its parent is aria-hidden).
 
-// Each drawing gets the gradient to paint with. All fit a 64 x 46 box.
+// Each drawing gets the gradient to paint with. All fit a 64 x 46 box, except
+// the hand (see "boxes" below).
 const drawings = {
   laptop: (paint: string) => (
     <>
@@ -40,6 +44,25 @@ const drawings = {
       <path d="m26.500 26 5-14M33.500 26l5-14" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
     </>
   ),
+  // an open hand waving hello, with two little lines of movement
+  hand: (paint: string) => (
+    <>
+      <g className="hand-wave" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 14V6a2 2 0 0 1 4 0V4a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v2a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14Z" fill="#fff" stroke={paint} />
+        <path d="M10 6v4.5M14 6v4M18 8v3" stroke={paint} />
+        <path d="m11.8 18.3 1.5-4.2M14.9 18.3l1.5-4.2" stroke={paint} />
+      </g>
+      <path d="M21.3.8c1.7.500 3 1.7 3.6 3.4M.3 7.3c-.5 1.7-.3 3.4.6 4.9" stroke={paint} strokeWidth="1.5" strokeLinecap="round" />
+    </>
+  ),
+};
+
+/** The size of each drawing's paper: left, top, width, height. */
+const boxes: Record<keyof typeof drawings, [number, number, number, number]> = {
+  laptop: [0, 0, 64, 46],
+  question: [0, 0, 64, 46],
+  answer: [0, 0, 64, 46],
+  hand: [-2, -2, 29, 27],
 };
 
 type FloatingIconProps = {
@@ -57,13 +80,14 @@ type FloatingIconProps = {
 };
 
 export default function FloatingIcon({ id, drawing, className, float, speed, wait }: FloatingIconProps) {
+  const [left, top, width, height] = boxes[drawing];
   return (
     <div className={`absolute ${className}`}>
       <div data-scrub="drift" data-speed={speed}>
         <div data-float={float}>
-          <svg viewBox="0 0 64 46" fill="none" className={`float-bob block h-auto w-full drop-shadow-[0_10px_14px_rgb(11_60_255/0.22)] ${wait}`}>
+          <svg viewBox={`${left} ${top} ${width} ${height}`} fill="none" className={`float-bob block h-auto w-full overflow-visible drop-shadow-[0_10px_14px_rgb(11_60_255/0.22)] ${wait}`}>
             <defs>
-              <linearGradient id={id} x1="0" y1="0" x2="64" y2="46" gradientUnits="userSpaceOnUse">
+              <linearGradient id={id} x1={left} y1={top} x2={left + width} y2={top + height} gradientUnits="userSpaceOnUse">
                 <stop stopColor="#18c9ff" />
                 <stop offset="1" stopColor="#0b3cff" />
               </linearGradient>

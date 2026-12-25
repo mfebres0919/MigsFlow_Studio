@@ -41,14 +41,15 @@ import HeroPeeks from "@/components/site/home/HeroPeeks";
 // out in full here.
 // Every tab: 44px tall (a comfortable tap target), 8px corners inside the
 // tray's 10px. The weight never changes, so choosing one doesn't nudge its
-// neighbours. Smaller text and padding under 400px so the row fits a 320px phone.
-// (Written as 25rem, which is 400px at the normal text size: if a visitor has
-// set a larger text size in their browser, the point moves with it and the
-// row still fits.)
+// neighbours. Three sizes, so the row always has room at both sides: small on
+// phones, with the icons from 424px (the largest phones), full size from 480px. (Full
+// size used to start at 400px and ran off the screen of large iPhones;
+// Miguelle, 2026-12-24.) Written in rem, so the points move along if a visitor
+// has set a larger text size in their browser.
 const tabBase =
   "relative isolate h-11 overflow-hidden rounded-lg px-2.5 text-[0.8125rem] font-semibold whitespace-nowrap " +
   "transition-colors duration-300 motion-reduce:transition-none " +
-  "min-[25rem]:px-5 min-[25rem]:text-[0.9375rem]";
+  "min-[26.5rem]:px-3 min-[26.5rem]:text-sm min-[30rem]:px-5 min-[30rem]:text-[0.9375rem]";
 
 // The chosen tab: a solid navy shape with white words (18.9:1). Navy and not
 // the gradient: the gradient is kept for the main button and the headline.
@@ -166,7 +167,8 @@ export default function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
           // loading: fetch the other pictures now.
           onPointerEnter={() => setExtras(true)}
           onFocus={() => setExtras(true)}
-          className="inline-flex gap-1 rounded-panel bg-soft p-1"
+          // With very large text the tabs go onto a second line instead of off the screen.
+          className="inline-flex max-w-full flex-wrap justify-center gap-1 rounded-panel bg-soft p-1"
         >
           {items.map((item, index) => {
             const chosen = index === active;
@@ -189,7 +191,7 @@ export default function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
               >
                 <span className="flex h-full items-center justify-center gap-2">
                   {/* Left out under 400px, where the row needs every pixel. */}
-                  {Icon && <Icon aria-hidden="true" className="hidden size-4 min-[25rem]:block" />}
+                  {Icon && <Icon aria-hidden="true" className="hidden size-4 min-[26.5rem]:block" />}
                   {item.label}
                 </span>
               </button>

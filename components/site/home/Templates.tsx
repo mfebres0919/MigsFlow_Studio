@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Eyebrow from "@/components/site/Eyebrow";
+import FloatingIcon from "@/components/site/FloatingIcon";
 import Button from "@/components/ui/Button";
 import type { Template } from "@/lib/types";
 
@@ -18,6 +19,8 @@ import type { Template } from "@/lib/types";
 // - Pointing at a card, or reaching its buttons with the Tab key, glides
 //   through the whole website from top to bottom; on touch screens scrolling
 //   does it. Real screenshots, no drawn devices.
+// - The hero's little laptops float beside the heading and beside the closing
+//   line (Miguelle: they give it more personality).
 // - No prices on purpose: Miguelle will decide the pricing later.
 //
 // To add a template: put its id here with a full-length picture,
@@ -40,7 +43,14 @@ export default function Templates({ templates }: { templates: Template[] }) {
   });
 
   return (
-    <section id="templates" aria-labelledby="templates-title" className="mx-auto max-w-page -scroll-mt-12 px-3 pt-section sm:px-8">
+    <section id="templates" aria-labelledby="templates-title" className="relative mx-auto max-w-page -scroll-mt-12 px-3 pt-section sm:px-8">
+      {/* The floating laptops: decoration, in the empty space beside the heading. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-section">
+        <FloatingIcon id="tpl-a" drawing="laptop" className="-top-3 left-6 w-10 -rotate-12 md:top-2 md:left-[4%] md:w-13 xl:top-6 xl:left-[7%] xl:w-20" float="1" speed="0.2" wait="[animation-delay:0.3s,0.9s]" />
+        <FloatingIcon id="tpl-b" drawing="laptop" className="-top-5 right-6 w-8 rotate-12 md:-top-2 md:right-[4%] md:w-11 xl:-top-2 xl:right-[8%] xl:w-14" float="-0.7" speed="-0.15" wait="[animation-delay:0.5s,1.1s]" />
+        <FloatingIcon id="tpl-c" drawing="laptop" className="top-36 right-[15%] hidden w-11 -rotate-6 xl:block" float="1.4" speed="0.3" wait="[animation-delay:0.7s,1.3s]" />
+      </div>
+
       <div className="mx-auto max-w-3xl px-2 text-center">
         <div data-reveal="fade">
           <Eyebrow>Templates</Eyebrow>
@@ -112,7 +122,12 @@ export default function Templates({ templates }: { templates: Template[] }) {
         ))}
       </ul>
 
-      <div data-reveal="rise" className="mt-12 flex flex-col items-center gap-5 px-2 text-center sm:mt-16">
+      <div className="relative mt-12 sm:mt-16">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-lg:hidden">
+        <FloatingIcon id="tpl-d" drawing="laptop" className="top-6 left-[9%] w-14 rotate-12" float="-0.9" speed="0.2" wait="[animation-delay:0.3s,0.9s]" />
+        <FloatingIcon id="tpl-e" drawing="laptop" className="top-2 right-[8%] w-18 -rotate-12" float="1.1" speed="-0.2" wait="[animation-delay:0.5s,1.1s]" />
+      </div>
+      <div data-reveal="rise" className="flex flex-col items-center gap-5 px-2 text-center">
         <p className="max-w-xl text-lead text-fg-muted">
           <strong className="font-semibold text-fg">More designs are on the way.</strong> Don&rsquo;t see your kind of business yet?
         </p>
@@ -120,6 +135,7 @@ export default function Templates({ templates }: { templates: Template[] }) {
           Tell us what you do
           <ArrowRight aria-hidden="true" className="size-4" />
         </Button>
+      </div>
       </div>
     </section>
   );

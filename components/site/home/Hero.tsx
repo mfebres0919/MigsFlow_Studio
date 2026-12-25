@@ -3,7 +3,7 @@ import Eyebrow from "@/components/site/Eyebrow";
 import FloatingIcon from "@/components/site/FloatingIcon";
 import Button from "@/components/ui/Button";
 import HeroShowcase from "@/components/site/home/HeroShowcase";
-import ReasonsBar from "@/components/site/home/ReasonsBar";
+import Reasons from "@/components/site/home/Reasons";
 
 // The homepage hero of the new public look (Miguelle, 2026-12-24).
 //
@@ -164,8 +164,8 @@ export default function Hero() {
         <HeroShowcase items={showcase} />
       </div>
 
-      {/* The moving band of reasons, from one edge of the screen to the other. */}
-      <ReasonsBar />
+      {/* Three reasons in large type. */}
+      <Reasons />
     </section>
   );
 }

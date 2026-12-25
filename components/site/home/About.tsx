@@ -9,7 +9,8 @@ import Button from "@/components/ui/Button";
 //
 // The story is Miguelle's own: an old laptop that couldn't keep up, saving up
 // at an internship, and buying a used one because that was enough to start
-// with. It is also why little laptops float around the site. Written in the
+// with. It is also why little laptops float around the site. Here it is a waving hand
+// instead, because this is Miguelle saying hello (Miguelle, 2026-12-24). Written in the
 // first person because it is a personal note; the rest of the site says "we".
 // These are Miguelle's own words, word for word: change nothing without asking.
 
@@ -18,7 +19,7 @@ export default function About() {
     <section id="about" aria-labelledby="about-title" className="mx-auto max-w-page scroll-mt-16 px-5 pt-section sm:px-8">
       <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12 lg:gap-20">
         <div className="mx-auto w-full max-w-md md:mt-10 md:max-w-none">
-          <div data-reveal="card" className="relative">
+          <div data-reveal="card" className="group relative">
             {/* The same shape in the brand gradient, peeking out from behind the photo. */}
             <span aria-hidden="true" className="bg-brand-gradient absolute inset-0 -translate-x-2.5 translate-y-2.5 rounded-2xl sm:-translate-x-5 sm:translate-y-5" />
             <Image
@@ -42,13 +43,13 @@ export default function About() {
                 <path pathLength="1" d="m68 54 19 14-15 17" />
               </svg>
             </div>
-            {/* The laptop of the story, on the corner of the photo. */}
+            {/* A hand waving hello on the corner of the photo; it waves again when the mouse rests on the photo. */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
               <FloatingIcon
-                id="about-laptop"
-                drawing="laptop"
+                id="about-hand"
+                drawing="hand"
                 // Up and out to the right, clear of the "Hey, that's me!" note.
-                className="-top-11 -right-1 w-14 rotate-6 sm:-top-13 sm:-right-7 sm:w-18 lg:-top-16 lg:-right-14 lg:w-24"
+                className="-top-11 -right-1 w-14 rotate-6 sm:-top-13 sm:-right-7 sm:w-18 lg:-top-16 lg:-right-13 lg:w-22"
                 float="0.8"
                 speed="0.25"
                 wait="[animation-delay:0.7s,1.3s]"
