@@ -11,7 +11,7 @@
 
 const reasons = [
   { light: "No code", bold: "needed", wait: "" },
-  { light: "See it", bold: "as you type", wait: "delay-200" },
+  { light: "Make it", bold: "your own", wait: "delay-200" },
   { light: "Right on", bold: "phones too", wait: "delay-400" },
 ];
 

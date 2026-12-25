@@ -23,10 +23,14 @@ import { clearPicks, HEADLINE_LIMIT, NAME_LIMIT, savePicks } from "@/lib/try-pic
 // it fills the card and glides from top to bottom, then after five seconds
 // shrinks to the side and the two next steps appear next to it.
 //
+// The card is as wide as each step needs (Miguelle, 2026-12-24): wide for the
+// two designs, narrow for the short form and for Publish, widest for the
+// finished website. It glides from one width to the next.
+//
 // Moving between the steps:
-// - with a mouse, resting on a step opens it (after a blink, so passing over
-//   one on the way to somewhere else doesn't);
-// - clicking or tapping a step;
+// - clicking or tapping a step (resting the mouse on one used to open it too;
+//   now that the card changes width, the steps move under the mouse and it
+//   would flip back and forth);
 // - clicking or tapping a design opens step 2 by itself, after a moment to
 //   see the choice land (Miguelle, 2026-12-24). Only a real click does this:
 //   the arrow keys pick a design without jumping ahead, so keyboard users can
@@ -36,7 +40,6 @@ import { clearPicks, HEADLINE_LIMIT, NAME_LIMIT, savePicks } from "@/lib/try-pic
 // - with a keyboard, Left / Right / Home / End, the standard keys for tabs.
 
 const steps = ["Pick a design", "Make it yours", "Go live"];
-const HOVER_WAIT = 140; // milliseconds a mouse must rest on a step
 const PICK_WAIT = 650; // how long the chosen design shows before step 2 opens
 const PUBLISH_TIME = 1600; // how long "Publishing…" takes
 const REVEAL_TIME = 5000; // how long the finished website fills the card
@@ -53,7 +56,6 @@ export default function TryIt() {
 
   const design = designs[designIndex];
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const hover = useRef<number | undefined>(undefined);
   const picked = useRef<number | undefined>(undefined);
   const publishing = useRef<number | undefined>(undefined);
   const burst = useRef<HTMLDivElement>(null);
@@ -63,7 +65,6 @@ export default function TryIt() {
   // Tidy up the timers if the visitor leaves the page.
   useEffect(
     () => () => {
-      window.clearTimeout(hover.current);
       window.clearTimeout(picked.current);
       window.clearTimeout(publishing.current);
     },
@@ -217,7 +218,12 @@ export default function TryIt() {
   });
 
   return (
-    <div ref={card} className="mt-10 scroll-mt-4 sm:mt-14">
+    <div
+      ref={card}
+      className={`mx-auto mt-10 scroll-mt-4 transition-[max-width] duration-700 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none sm:mt-14 ${
+        revealed ? "max-w-[71rem]" : step === 0 ? "max-w-4xl" : "max-w-2xl"
+      }`}
+    >
       {/* The three steps */}
       <div role="tablist" aria-label="The three steps" onKeyDown={onKeyDown} className="grid grid-cols-3 gap-1.5 sm:gap-3">
         {steps.map((title, index) => {
@@ -235,14 +241,7 @@ export default function TryIt() {
               aria-controls={`try-panel-${index}`}
               tabIndex={chosen ? 0 : -1}
               onClick={() => goTo(index)}
-              onPointerEnter={(event) => {
-                // Not while the website is being published or shown off: a mouse
-                // just passing over a step would put it away again.
-                if (event.pointerType !== "mouse" || status !== "draft") return;
-                hover.current = window.setTimeout(() => goTo(index), HOVER_WAIT);
-              }}
-              onPointerLeave={() => window.clearTimeout(hover.current)}
-              className={`flex flex-col items-center gap-2 rounded-t-panel px-2 py-3 text-center font-heading text-sm leading-tight font-semibold transition-colors duration-500 focus-visible:-outline-offset-4 sm:flex-row sm:gap-3 sm:px-5 sm:py-4 sm:text-left sm:text-lg ${
+              className={`flex flex-col items-center gap-2 rounded-t-panel px-2 py-3 text-center font-heading text-sm leading-tight font-semibold transition-colors duration-500 focus-visible:-outline-offset-4 sm:flex-row sm:gap-2.5 sm:px-4 sm:py-4 sm:text-left sm:text-lg ${
                 chosen ? "bg-white text-fg" : "bg-[#0051b5] text-white hover:bg-[#00459c] focus-visible:outline-white"
               }`}
             >
@@ -266,7 +265,7 @@ export default function TryIt() {
             revealed ? "invisible grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]"
           }`}
         >
-        <div className="flex min-h-0 flex-col justify-between gap-6 overflow-hidden -m-1 p-1 lg:mx-auto lg:w-full lg:max-w-3xl lg:gap-8">
+        <div className="flex min-h-0 flex-col justify-between gap-6 overflow-hidden -m-1 p-1 lg:gap-8">
           <div ref={controls} className="grid items-start transition-[height] duration-600 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none">
             <div {...panel(0)}>
               <fieldset>
@@ -304,8 +303,6 @@ export default function TryIt() {
             </div>
 
             <div {...panel(1)}>
-              <div className="lg:grid lg:grid-cols-2 lg:gap-6">
-              <div>
               <label htmlFor="try-name" className="font-semibold">
                 Your business name
               </label>
@@ -320,9 +317,7 @@ export default function TryIt() {
                 className="mt-2 h-12 w-full rounded-control border border-line-strong bg-white px-3.5 text-base text-fg placeholder:text-fg-muted"
               />
 
-              </div>
-              <div className="max-lg:mt-5">
-              <label htmlFor="try-headline" className="block font-semibold">
+              <label htmlFor="try-headline" className="mt-5 block font-semibold">
                 Your headline
               </label>
               <textarea
@@ -334,8 +329,6 @@ export default function TryIt() {
                 onChange={(event) => change(() => setHeadline(event.target.value.replace(/\n/g, " ")))}
                 className="mt-2 block w-full resize-none rounded-control border border-line-strong bg-white px-3.5 py-2.5 text-base text-fg placeholder:text-fg-muted"
               />
-              </div>
-              </div>
 
               <fieldset className="mt-5">
                 <legend className="font-semibold">Your color</legend>
