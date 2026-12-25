@@ -20,7 +20,17 @@ import { site } from "@/lib/site";
 const cta =
   "group inline-flex h-10 items-center justify-center gap-2 rounded-full bg-brand-gradient px-4 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgb(11_60_255/0.5)] transition-transform hover:-translate-y-px motion-reduce:transition-none";
 
-export default function SiteHeader() {
+type SiteHeaderProps = {
+  /** False on the new light-only pages (2026-12-24): they have no dark mode to switch to. */
+  themeToggle?: boolean;
+  /**
+   * False shows the logo by itself, without "MigsFlow Studio" beside it
+   * (Miguelle, 2026-12-24: the Orbitron name clashed with the new look's fonts).
+   */
+  brandName?: boolean;
+};
+
+export default function SiteHeader({ themeToggle = true, brandName = true }: SiteHeaderProps) {
   return (
     // "sticky" keeps the bar at the top while the page scrolls under it.
     <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6">
@@ -31,8 +41,15 @@ export default function SiteHeader() {
           with a faint cyan edge and a cyan "Get started". */}
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-panel/95 dark:bg-band/95 py-2 pr-2 pl-4 shadow-[0_12px_40px_-12px_rgb(7_11_31/0.6)] ring-1 ring-pop/10">
         <Link href="/" className="flex items-center gap-2.5 rounded-full pr-2">
-          <Image src={mark} alt="" width={30} height={30} />
-          <span className="font-display text-sm font-semibold tracking-wide sm:text-base">{site.name}</span>
+          {brandName ? (
+            <>
+              <Image src={mark} alt="" width={30} height={30} />
+              <span className="font-display text-sm font-semibold tracking-wide sm:text-base">{site.name}</span>
+            </>
+          ) : (
+            // The logo by itself, a little larger. Its alt text is the link's name for screen readers.
+            <Image src={mark} alt={`${site.name} home`} width={38} height={38} />
+          )}
         </Link>
 
         {/* Screens 1024px and up (below that the bar wraps onto two lines): the links in the bar. Suspense shows the same links,
@@ -65,7 +82,7 @@ export default function SiteHeader() {
             </Link>
           </div>
 
-          <ThemeToggle variant="icon" />
+          {themeToggle && <ThemeToggle variant="icon" />}
 
           {/* Phones and tablets: the menu button and its drop-down panel (like migsflow.com's). */}
           {/* Suspense: the menu reads the address (to mark the current page). For

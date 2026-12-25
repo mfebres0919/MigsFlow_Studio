@@ -36,6 +36,8 @@ export type Template = {
   features: string[];
   /** Whole cents: 45000 = $450.00. */
   priceCents: number;
+  /** True = left out of the shop, for now. It still works for anyone whose website uses it. */
+  unlisted?: boolean;
 };
 
 /**

@@ -6,8 +6,13 @@ import { hostingMonthlyCents, templates } from "@/lib/mock/templates";
 // not live in the browser, so the public pages can read it on the server and
 // be built ahead of time. In Phase 3 these read the database instead.
 
-/** Every template on sale. */
+/** The templates shown in the shop (all but the ones marked "unlisted"). */
 export async function getTemplates(): Promise<Template[]> {
+  return templates.filter((template) => !template.unlisted);
+}
+
+/** Every template, unlisted ones too. Only the older homepage's design still needs these. */
+export async function getAllTemplates(): Promise<Template[]> {
   return templates;
 }
 

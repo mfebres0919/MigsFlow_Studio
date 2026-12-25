@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-studio-colors="--color-accent:site/brand/accent">
+<!-- DRAFT for Miguelle: accessibility statement written 2026-12-20 from Bright Haven's page. Update the "Last reviewed" date after each check. -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-edit="accessibility/seo/title">Accessibility | Clearline Cleaning</title>
+    <meta name="description" data-edit-content="accessibility/seo/description" content="Clearline Cleaning aims to meet WCAG 2.2 AA. See what we've done to make our website easy to use, and how to get help by phone, text or email.">
+
+    <link rel="preload" href="../fonts/apfel-grotezk-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/apfel-grotezk-regular.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <!-- Lenis 1.1.13 (smooth scrolling, MIT license), self-hosted. Started in global.js -->
+    <script src="../javascript/vendor/lenis.min.js" defer></script>
+    <script src="../javascript/global.js" defer></script>
+    <!-- MigsFlow Studio: fills in the customer's content inside the editor; does nothing on its own -->
+    <script src="/studio-bridge.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ============================== Top bar ============================== -->
+    <aside class="top-bar" aria-label="Contact details" data-edit-section="home/topBar">
+        <div class="container top-bar__inner">
+            <ul class="top-bar__contact">
+                <li><a class="top-bar__link" href="tel:+15550100177" data-edit-tel="site/contact/phone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="site/contact/phone">(555) 010-0177</span></a></li>
+                <li class="top-bar__email"><a class="top-bar__link" href="mailto:hello@clearline.example" data-edit-mailto="site/contact/email"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="site/contact/email">hello@clearline.example</span></a></li>
+            </ul>
+            <!-- Social links: one per <li>, so Studio can hide an empty one -->
+            <ul class="top-bar__social">
+                <li><a class="top-bar__social-link" href="#" data-edit-href="site/social/facebook"><span class="visually-hidden">Facebook</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a></li>
+                <li><a class="top-bar__social-link" href="#" data-edit-href="site/social/instagram"><span class="visually-hidden">Instagram</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg></a></li>
+                <li><a class="top-bar__social-link" href="#" data-edit-href="site/social/tiktok"><span class="visually-hidden">TikTok</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.05A5.66 5.66 0 0 0 4.2 15.3 5.66 5.66 0 0 0 9.86 21a5.66 5.66 0 0 0 5.67-5.66V9.01a7.3 7.3 0 0 0 4.27 1.37V7.3a4.27 4.27 0 0 1-3.2-1.48Z"/></svg></a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- ============================== Header ==============================
+         Full width at the top of the page. Scrolling down turns the bar into a floating, rounded
+         bar with space around it; scrolling up snaps it back to full width (javascript/global.js). -->
+    <header class="site-header">
+        <div class="site-header__bar">
+        <div class="container site-header__inner">
+            <!-- The logo is the home link -->
+            <a class="logo" href="../">
+                <img class="logo__image" data-edit-image="site/business/logo" data-edit-show="site/business/logo" alt="" width="176" height="48" decoding="async" hidden>
+                <span class="logo__mark" aria-hidden="true" data-edit-hide="site/business/logo">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 11 12 4l8.5 7M6 9v10.5h12V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z" fill="currentColor"/></svg>
+                </span>
+                <span data-mirror="site/business/logoName">Clearline</span>
+            </a>
+
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="../#services">Services</a></li>
+                    <li><a class="site-nav__link" href="../#about">About</a></li>
+                    <li data-edit-section="home/gallery"><a class="site-nav__link" href="../#gallery">Gallery</a></li>
+                    <li><a class="site-nav__link" href="../#contact">Contact</a></li>
+                </ul>
+                <!-- Phones only: phone, email and social links under the menu -->
+                <div class="site-nav__extra">
+                    <ul class="site-nav__contact">
+                        <li><a class="site-nav__contact-link" href="tel:+15550100177" data-edit-tel="site/contact/phone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="site/contact/phone">(555) 010-0177</span></a></li>
+                        <li><a class="site-nav__contact-link" href="mailto:hello@clearline.example" data-edit-mailto="site/contact/email"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="site/contact/email">hello@clearline.example</span></a></li>
+                    </ul>
+                    <ul class="site-nav__social">
+                        <li><a class="site-nav__social-link" href="#" data-edit-href="site/social/facebook"><span class="visually-hidden">Facebook</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a></li>
+                        <li><a class="site-nav__social-link" href="#" data-edit-href="site/social/instagram"><span class="visually-hidden">Instagram</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg></a></li>
+                        <li><a class="site-nav__social-link" href="#" data-edit-href="site/social/tiktok"><span class="visually-hidden">TikTok</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.05A5.66 5.66 0 0 0 4.2 15.3 5.66 5.66 0 0 0 9.86 21a5.66 5.66 0 0 0 5.67-5.66V9.01a7.3 7.3 0 0 0 4.27 1.37V7.3a4.27 4.27 0 0 1-3.2-1.48Z"/></svg></a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="site-header__actions">
+                <a class="btn btn--dark btn--small site-header__cta" href="../#contact" data-edit-href="site/menu/buttonTarget" data-href-base="../"><span data-edit="site/menu/button">Book a Cleaning</span></a>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <span class="visually-hidden">Menu</span>
+                    <!-- Three lines that turn into an X when the menu opens (global.css) -->
+                    <span class="nav-toggle__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ============================== Page hero ============================== -->
+        <section class="page-hero" aria-labelledby="page-title">
+            <div class="container page-hero__inner">
+                <p class="page-hero__eyebrow"><span>Accessibility</span></p>
+                <h1 class="page-hero__title" id="page-title">Accessibility <span class="page-hero__title-mark">statement.</span></h1>
+                <p class="page-hero__intro" data-edit="accessibility/page/intro">Our commitment to a website that everyone can use, and how to reach us if something gets in your way.</p>
+            </div>
+        </section>
+
+        <!-- ============================== Text ============================== -->
+        <section class="legal">
+            <div class="container legal__inner">
+                <p class="legal__updated">Last reviewed: <span data-edit="accessibility/page/reviewed">December 20, 2026</span></p>
+
+                <p><span data-mirror="site/business/name">Clearline Cleaning</span> wants our website to be easy to use for everyone, including people with disabilities. We aim to meet the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2, Level AA<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+
+                <h2>What we&rsquo;ve done</h2>
+                <ul>
+                    <li>Every page can be used with a keyboard alone, with a visible outline showing where you are and a &ldquo;Skip to main content&rdquo; link.</li>
+                    <li>Pages are built with clear headings and landmarks so screen readers can move around them easily.</li>
+                    <li>Photos have text descriptions, and decorative images are hidden from screen readers.</li>
+                    <li>Text and buttons meet color contrast guidelines.</li>
+                    <li>Pages work when zoomed to 200% and on small phone screens.</li>
+                    <li>Animations are short and stop on their own. If your device is set to reduce motion, they&rsquo;re turned off, along with smooth scrolling.</li>
+                    <li>Form fields have visible labels, and errors are explained in words.</li>
+                </ul>
+                <p>We check the site with automated tools (WAVE, axe and Google Lighthouse) and by testing it ourselves with a keyboard and a screen reader.</p>
+
+                <h2>Things we don&rsquo;t control</h2>
+                <p>Some links lead to other companies&rsquo; websites, such as our social media pages. We can&rsquo;t fix problems on their side. If one of them gets in your way, contact us and we&rsquo;ll help another way.</p>
+
+                <h2>Need help or found a problem?</h2>
+                <p>If something on our website is hard to use, please let us know. Tell us the page and what happened, and we&rsquo;ll do our best to fix it. We&rsquo;re also happy to answer questions, give you a quote or book a cleaning by phone, text or email.</p>
+                <address class="legal__contact">
+                    Phone: <a href="tel:+15550100177" data-edit-tel="site/contact/phone"><span data-mirror="site/contact/phone">(555) 010-0177</span></a><br>
+                    Text: <a href="sms:+15550100177" data-edit-sms="site/contact/phone"><span data-mirror="site/contact/phone">(555) 010-0177</span></a><br>
+                    Email: <a href="mailto:hello@clearline.example" data-edit-mailto="site/contact/email"><span data-mirror="site/contact/email">hello@clearline.example</span></a><br>
+                    Serving: <span data-mirror="site/contact/area">the Houston area</span>
+                </address>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__panel">
+            <div class="container">
+                <div class="site-footer__grid" data-reveal-stagger>
+                    <div class="site-footer__brand">
+                        <a class="logo site-footer__logo" href="../">
+                            <img class="logo__image" data-edit-image="site/business/logo" data-edit-show="site/business/logo" alt="" width="176" height="48" decoding="async" hidden>
+                            <span class="logo__mark" aria-hidden="true" data-edit-hide="site/business/logo">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 11 12 4l8.5 7M6 9v10.5h12V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z" fill="currentColor"/></svg>
+                </span>
+                            <span data-mirror="site/business/logoName">Clearline</span>
+                        </a>
+                        <p class="site-footer__text" data-edit="site/footer/text">Office and home cleaning on your schedule, done by a crew you can count on.</p>
+                        <ul class="site-footer__social">
+                            <li><a class="site-footer__social-link" href="#" data-edit-href="site/social/facebook"><span class="visually-hidden">Facebook</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a></li>
+                            <li><a class="site-footer__social-link" href="#" data-edit-href="site/social/instagram"><span class="visually-hidden">Instagram</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg></a></li>
+                            <li><a class="site-footer__social-link" href="#" data-edit-href="site/social/tiktok"><span class="visually-hidden">TikTok</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.05A5.66 5.66 0 0 0 4.2 15.3 5.66 5.66 0 0 0 9.86 21a5.66 5.66 0 0 0 5.67-5.66V9.01a7.3 7.3 0 0 0 4.27 1.37V7.3a4.27 4.27 0 0 1-3.2-1.48Z"/></svg></a></li>
+                        </ul>
+                    </div>
+                    <nav class="site-footer__col" aria-label="Footer">
+                        <h2 class="site-footer__heading">Explore</h2>
+                        <ul class="site-footer__list">
+                            <li><a href="../#services">Services</a></li>
+                            <li><a href="../#about">About</a></li>
+                            <li data-edit-section="home/gallery"><a href="../#gallery">Gallery</a></li>
+                            <li><a href="../#contact">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <div class="site-footer__col">
+                        <h2 class="site-footer__heading">Services</h2>
+                        <ul class="site-footer__list site-footer__list--plain" data-edit-list="home/services/items">
+                            <li data-edit-item="s1" data-mirror="home/services/items/s1/title">Office Cleaning</li>
+                            <li data-edit-item="s2" data-mirror="home/services/items/s2/title">Home Cleaning</li>
+                            <li data-edit-item="s3" data-mirror="home/services/items/s3/title">Deep Cleaning</li>
+                            <li data-edit-item="s4" data-mirror="home/services/items/s4/title">Move-In &amp; Move-Out</li>
+                        </ul>
+                    </div>
+                    <div class="site-footer__col">
+                        <h2 class="site-footer__heading">Get in touch</h2>
+                        <ul class="site-footer__list">
+                            <li><a href="tel:+15550100177" data-edit-tel="site/contact/phone" data-mirror="site/contact/phone">(555) 010-0177</a></li>
+                            <li><a href="sms:+15550100177" data-edit-sms="site/contact/phone" data-mirror="home/contact/textLabel">Text us</a></li>
+                            <li><a href="mailto:hello@clearline.example" data-edit-mailto="site/contact/email" data-mirror="site/contact/email">hello@clearline.example</a></li>
+                            <li class="site-footer__hours" data-edit-list="site/contact/hours"><span class="site-footer__hours-row" data-edit-item="r1"><span data-mirror="site/contact/hours/r1/days">Mon &ndash; Fri</span> <span data-mirror="site/contact/hours/r1/time">8:00 am &ndash; 6:00 pm</span></span><span class="site-footer__hours-row" data-edit-item="r2"><span data-mirror="site/contact/hours/r2/days">Saturday</span> <span data-mirror="site/contact/hours/r2/time">9:00 am &ndash; 2:00 pm</span></span><span class="site-footer__hours-row" data-edit-item="r3"><span data-mirror="site/contact/hours/r3/days">Sunday</span> <span data-mirror="site/contact/hours/r3/time">Closed</span></span></li>
+                            <li class="site-footer__area">Serving <span data-mirror="site/contact/area">the Houston area</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="site-footer__bottom">
+                    <p>&copy; <span data-year>2026</span> <span data-mirror="site/business/name">Clearline Cleaning</span>. All rights reserved.</p>
+                    <ul class="site-footer__legal">
+                        <li><a href="../privacy-policy/">Privacy Policy</a></li>
+                        <li><a href="./" aria-current="page">Accessibility</a></li>
+                    </ul>
+                    <p>Website by <a href="https://migsflow.com/" target="_blank" rel="noopener">MigsFlow</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to top: fades in after scrolling (javascript/global.js); works without JS too -->
+        <a class="back-to-top" href="#top">
+            <span class="visually-hidden">Back to top</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M10 16V4m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </footer>
+</body>
+</html>

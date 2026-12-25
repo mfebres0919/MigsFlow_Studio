@@ -13,6 +13,12 @@ type Size = "md" | "sm";
 type ButtonProps = {
   variant?: Variant;
   size?: Size;
+  /**
+   * "site" is the new public look (Miguelle, 2026-12-24); see siteVariants
+   * below. Left out, the button looks as it always has, so the dashboard and
+   * the older pages don't change.
+   */
+  look?: "classic" | "site";
   /** Give an address and it becomes a link that looks like a button. */
   href?: string;
 } & React.ComponentProps<"button">;
@@ -31,6 +37,31 @@ const variants: Record<Variant, string> = {
   light: "bg-white font-semibold text-[#0b1020] shadow-[0_10px_28px_-12px_rgb(0_0_0/0.4)] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
 };
 
+// THE NEW PUBLIC LOOK (Miguelle, 2026-12-24).
+// - 10px corners, not pills ("rounded-control"; app/globals.css sets it to
+//   10px inside "page-white").
+// - On hover or keyboard focus the new color rises from the bottom to the
+//   top, slowly, the way migsflow.com's buttons do. How: "after:" draws an
+//   extra layer behind the words, squashed flat against the bottom edge
+//   (scale-y-0), and hovering stretches it to full height (scale-y-100).
+//   Only that layer's "transform" animates, which stays smooth.
+// - The main button is MigsFlow's blue gradient with white text (4.8:1 at
+//   its lightest end); it fills with a deep navy blue (13.6:1).
+const siteBase =
+  "relative isolate overflow-hidden rounded-control font-semibold transition-colors duration-700 ease-in-out " +
+  "after:absolute after:inset-0 after:-z-10 after:origin-bottom after:scale-y-0 after:transition-transform after:duration-700 after:ease-in-out " +
+  "hover:after:scale-y-100 focus-visible:after:scale-y-100 motion-reduce:after:transition-none motion-reduce:transition-none";
+
+// (The fill layers spell the gradient out, because "bg-brand-gradient" is a
+// plain CSS class and can't take the "after:" prefix.)
+const siteVariants: Record<Variant, string> = {
+  primary: "bg-brand-gradient text-white after:bg-[#08218f]",
+  secondary: "border border-line-strong text-fg after:bg-linear-to-r after:from-[#0077c2] after:to-[#0b3cff] hover:border-accent hover:text-white focus-visible:text-white",
+  ghost: "text-fg after:bg-accent-soft hover:text-accent",
+  danger: "border border-danger text-danger after:bg-danger hover:text-white focus-visible:text-white",
+  light: "bg-white text-[#0b1020] after:bg-linear-to-r after:from-[#0077c2] after:to-[#0b3cff] hover:text-white focus-visible:text-white",
+};
+
 const sizes: Record<Size, string> = {
   md: "h-11 px-6 text-base", // 44px tall: a comfortable tap target
   sm: "h-9 px-3.5 text-sm",
@@ -39,11 +70,16 @@ const sizes: Record<Size, string> = {
 export default function Button({
   variant = "primary",
   size = "md",
+  look = "classic",
   href,
   children,
   ...buttonProps
 }: ButtonProps) {
-  const className = `inline-flex items-center justify-center gap-2 rounded-full transition-[background-color,border-color,color,translate] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 ${variants[variant]} ${sizes[size]}`;
+  const lookClasses =
+    look === "site"
+      ? `${siteBase} ${siteVariants[variant]}`
+      : `rounded-full transition-[background-color,border-color,color,translate] disabled:hover:translate-y-0 ${variants[variant]}`;
+  const className = `inline-flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50 ${lookClasses} ${sizes[size]}`;
 
   // A button DOES something on the page; a link GOES somewhere. Same look,
   // different element, so keyboards and screen readers treat each correctly.

@@ -20,7 +20,11 @@ export default function TemplateGrid({ templates, emptyTitle, emptyText, boxed =
   }
 
   return (
-    <ul role="list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul
+      role="list"
+      // Three across only when there are three to show, so one or two don't leave a hole.
+      className={`grid gap-6 sm:grid-cols-2 ${templates.length > 2 ? "lg:grid-cols-3" : ""}`}
+    >
       {templates.map((template, index) => (
         <li key={template.id}>
           <TemplateCard template={template} first={index === 0} boxed={boxed} />

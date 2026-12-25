@@ -33,6 +33,8 @@ Browser ──> app/ pages + components/ ──> lib/data/ ──> Supabase (dat
 | `app/fonts/` | Studio's self-hosted fonts (Poppins, Orbitron); no Google Fonts |
 | `app/not-found.tsx`, `global-error.tsx`, `robots.ts`, `sitemap.ts`, icons, `opengraph-image.*` | Error pages, SEO files, icons |
 | `components/ui/` | Shared building blocks: Button, Card, Badge, dialogs, Toast, ThemeToggle, BackToTop |
+| `components/site/` | The new public look (2026-12-24), replacing `components/marketing/` page by page: `Eyebrow`, `PhoneFrame`; `home/` holds the new homepage's sections (`Hero`). The header is still `components/marketing/SiteHeader` |
+| `components/motion/` | Scroll animations for the new public look (GSAP): `ScrollMotion.tsx` is the one client file; sections only add `data-reveal` / `data-scrub` attributes |
 | `components/marketing/` | Public-site pieces: header, footer, hero, template cards and showcase; `auth/` holds the sign-in forms, `landing/` the homepage sections |
 | `components/dashboard/` | Dashboard screens and cards (sidebar, website list, settings, two-step, devices, tour) |
 | `components/editor/` | Editor panel, fields, live preview pane, publish dialog |

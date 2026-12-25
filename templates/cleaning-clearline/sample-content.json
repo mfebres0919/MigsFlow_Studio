@@ -1,0 +1,320 @@
+{
+  "site": {
+    "contact": {
+      "phone": "(555) 010-0177",
+      "email": "hello@clearline.example",
+      "hours": [
+        {
+          "id": "r1",
+          "state": "open",
+          "days": "Mon – Fri",
+          "time": "8:00 am – 6:00 pm"
+        },
+        {
+          "id": "r2",
+          "state": "open",
+          "days": "Saturday",
+          "time": "9:00 am – 2:00 pm"
+        },
+        {
+          "id": "r3",
+          "state": "closed",
+          "days": "Sunday",
+          "time": "Closed"
+        }
+      ],
+      "area": "the Houston area"
+    },
+    "social": {
+      "facebook": "#",
+      "instagram": "#",
+      "tiktok": "#"
+    },
+    "business": {
+      "logo": {
+        "src": "",
+        "alt": ""
+      },
+      "logoName": "Clearline",
+      "name": "Clearline Cleaning"
+    },
+    "menu": {
+      "buttonTarget": "#contact",
+      "button": "Book a Cleaning"
+    },
+    "footer": {
+      "text": "Office and home cleaning on your schedule, done by a crew you can count on."
+    },
+    "brand": {
+      "accent": "#09d202"
+    }
+  },
+  "pages": {
+    "home": {
+      "seo": {
+        "title": "Office & Home Cleaning | Clearline Cleaning",
+        "description": "Clearline Cleaning keeps offices and homes spotless with a reliable crew, simple pricing and cleanings that fit your schedule. Book a cleaning today."
+      },
+      "hero": {
+        "pillBold": "Offices & homes",
+        "pillText": "cleaned on your schedule",
+        "headingBold": "Spotless spaces,",
+        "headingMark": "without",
+        "headingLight": "lifting a finger.",
+        "text": "Clearline Cleaning keeps offices and homes spotless with a reliable crew, simple pricing and cleanings that fit around your day.",
+        "primaryTarget": "#contact",
+        "primaryButton": "Book a Cleaning",
+        "secondaryTarget": "#services",
+        "secondaryButton": "View Our Services",
+        "checks": [
+          {
+            "id": "c1",
+            "text": "Free quotes"
+          },
+          {
+            "id": "c2",
+            "text": "Flexible scheduling"
+          },
+          {
+            "id": "c3",
+            "text": "Supplies included"
+          }
+        ],
+        "image": {
+          "src": "/site-templates/cleaning-clearline/images/hero/clearline-cleaner.png",
+          "alt": "Smiling cleaner holding a caddy of cleaning supplies"
+        }
+      },
+      "heroBadges": {
+        "badge1": "Free quotes",
+        "badge2": "Supplies included"
+      },
+      "services": {
+        "eyebrow": "Our services",
+        "heading": "Cleaning for every kind of space",
+        "text": "From weekly office visits to a one-time deep clean, pick what you need and we'll handle the rest.",
+        "items": [
+          {
+            "id": "s1",
+            "icon": "building",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/services/office-cleaning.jpg",
+              "alt": "Clean open office with a cart of green cleaning supplies"
+            },
+            "title": "Office Cleaning",
+            "text": "Desks, kitchens and restrooms, cleaned after hours.",
+            "link": "Get in touch"
+          },
+          {
+            "id": "s2",
+            "icon": "house",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/services/home-cleaning.jpg",
+              "alt": "Gloved hands wiping a white kitchen counter"
+            },
+            "title": "Home Cleaning",
+            "text": "Regular visits that keep every room fresh.",
+            "link": "Get in touch"
+          },
+          {
+            "id": "s3",
+            "icon": "spray",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/services/deep-cleaning.jpg",
+              "alt": "Gloved hand scrubbing bathroom tile grout"
+            },
+            "title": "Deep Cleaning",
+            "text": "Top-to-bottom detail for baseboards, grout and more.",
+            "link": "Get in touch"
+          },
+          {
+            "id": "s4",
+            "icon": "box",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/services/move-out-cleaning.jpg",
+              "alt": "Empty, freshly cleaned apartment with moving boxes"
+            },
+            "title": "Move-In & Move-Out",
+            "text": "Empty-home cleaning, ready for the next chapter.",
+            "link": "Get in touch"
+          }
+        ]
+      },
+      "about": {
+        "imageMain": {
+          "src": "/site-templates/cleaning-clearline/images/about/cleaning-crew.jpg",
+          "alt": "Smiling cleaning crew in green shirts with supply caddies"
+        },
+        "imageSmall": {
+          "src": "/site-templates/cleaning-clearline/images/about/counter-wipe.jpg",
+          "alt": "Gloved hand wiping a white counter until it shines"
+        },
+        "eyebrow": "About us",
+        "heading": "A cleaning crew you can",
+        "headingAccent": "count on.",
+        "text1": "Clearline started with a simple idea: cleaning should be one less thing to think about. We show up on time, bring everything we need and leave every room the way you'd want it.",
+        "text2": "Offices or homes, weekly or once, you get a friendly team that learns your space and treats it like their own.",
+        "trust": [
+          {
+            "id": "t1",
+            "title": "Same crew, every visit",
+            "text": "People who know your space and how you like it."
+          },
+          {
+            "id": "t2",
+            "title": "Clear, upfront pricing",
+            "text": "You know the price before we start. No surprises."
+          },
+          {
+            "id": "t3",
+            "title": "Gentle, eco-friendly products",
+            "text": "Safe for kids, pets and the people at their desks."
+          }
+        ],
+        "primaryTarget": "#contact",
+        "primaryButton": "Get a Free Quote",
+        "secondaryTarget": "#gallery",
+        "secondaryButton": "See Our Work"
+      },
+      "aboutTag": {
+        "text": "Same crew, every visit"
+      },
+      "gallery": {
+        "eyebrow": "Our work",
+        "heading": "Fresh, clean and ready to enjoy",
+        "text": "A look at the kitchens, baths, offices and homes we leave sparkling.",
+        "photos": [
+          {
+            "id": "g1",
+            "shape": "tall",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/gallery/sparkling-bathroom.jpg",
+              "alt": "Freshly cleaned white bathroom with a green supply caddy"
+            },
+            "tag": "Bathrooms"
+          },
+          {
+            "id": "g2",
+            "shape": "big",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/gallery/window-wipe.jpg",
+              "alt": "Gloved hand squeegeeing a streak-free window"
+            },
+            "tag": "Windows"
+          },
+          {
+            "id": "g3",
+            "shape": "tall",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/gallery/making-the-bed.jpg",
+              "alt": "Gloved hands smoothing crisp white bed sheets"
+            },
+            "tag": "Bedrooms"
+          },
+          {
+            "id": "g4",
+            "shape": "wide",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/gallery/living-room.jpg",
+              "alt": "Sunlit living room right after a clean"
+            },
+            "tag": "Living Rooms"
+          },
+          {
+            "id": "g5",
+            "shape": "big",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/gallery/supplies-flat-lay.jpg",
+              "alt": "Green cleaning supplies neatly laid out from above"
+            },
+            "tag": "Our Supplies"
+          },
+          {
+            "id": "g6",
+            "shape": "wide",
+            "image": {
+              "src": "/site-templates/cleaning-clearline/images/gallery/office-break-room.jpg",
+              "alt": "Spotless office break room after hours"
+            },
+            "tag": "Offices"
+          }
+        ],
+        "ctaText": "Like what you see?",
+        "buttonTarget": "#contact",
+        "button": "Book a Cleaning"
+      },
+      "contact": {
+        "heading": "Let’s make it",
+        "headingAccent": "spotless.",
+        "text": "Ask us anything, or pick a service for a free quote. The more you tell us, the better our first reply.",
+        "pill": "Offices & homes",
+        "cardTitle": "Talk to a",
+        "cardTitleAccent": "real person.",
+        "textLabel": "Text us",
+        "teamTitle": "You’ll hear from our team.",
+        "teamText": "A real person reads every message."
+      },
+      "form": {
+        "topicsLabel": "What can we help with?",
+        "generalTopic": "General Question",
+        "nameLabel": "Full name",
+        "nameError": "Please enter your name.",
+        "emailLabel": "Email",
+        "emailError": "Please enter a valid email address.",
+        "phoneLabel": "Phone",
+        "optional": "(optional)",
+        "zipLabel": "ZIP code of the place to clean",
+        "zipError": "Please enter the ZIP code of the place to clean.",
+        "sizeLabel": "Size of the space",
+        "sizeError": "Please choose the size of the space.",
+        "sizeChoose": "Choose a size",
+        "size1": "Under 1,000 sq ft",
+        "size2": "1,000 – 2,000 sq ft",
+        "size3": "2,000 – 3,000 sq ft",
+        "size4": "Over 3,000 sq ft",
+        "frequencyLabel": "How often",
+        "often1": "One time",
+        "often2": "Weekly",
+        "often3": "Every 2 weeks",
+        "often4": "Monthly",
+        "messageQuestion": "Your question",
+        "messageQuote": "Anything else we should know?",
+        "messageError": "Please write your question.",
+        "buttonQuestion": "Send My Question",
+        "buttonQuote": "Request My Quote",
+        "note": "We never share your details.",
+        "successQuestion": "Message sent!",
+        "successQuote": "Quote request sent!",
+        "successText": "Thanks for reaching out. We’ll get back to you soon."
+      },
+      "contactPhoto": {
+        "image": {
+          "src": "/site-templates/cleaning-clearline/images/contact/cleaner-at-door.jpg",
+          "alt": "Cleaner in green gloves arriving at a home with a supply caddy"
+        },
+        "tagText": "Free quotes",
+        "tagBold": "No obligation"
+      }
+    },
+    "accessibility": {
+      "seo": {
+        "title": "Accessibility | Clearline Cleaning",
+        "description": "Clearline Cleaning aims to meet WCAG 2.2 AA. See what we've done to make our website easy to use, and how to get help by phone, text or email."
+      },
+      "page": {
+        "intro": "Our commitment to a website that everyone can use, and how to reach us if something gets in your way.",
+        "reviewed": "December 20, 2026"
+      }
+    },
+    "privacy": {
+      "seo": {
+        "title": "Privacy Policy | Clearline Cleaning",
+        "description": "How Clearline Cleaning collects, uses and protects the information you share through our website, our contact form and by phone or email."
+      },
+      "page": {
+        "intro": "What we collect when you visit our website or get in touch, and how we take care of it.",
+        "updated": "December 20, 2026"
+      }
+    }
+  }
+}

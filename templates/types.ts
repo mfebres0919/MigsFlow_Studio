@@ -72,6 +72,30 @@ export type SimpleField = FieldBase & {
    * (2026-12-16, so a button can only point at a real part of the page).
    */
   options?: { value: string; label: string }[];
+  /**
+   * "color" only: what the picked color must stay readable with. The editor
+   * shows each check's warning while it fails (2026-12-20, for Clearline,
+   * whose brand color carries black text). See templates/color.ts.
+   */
+  contrastChecks?: ContrastCheck[];
+};
+
+/**
+ * One readability check for a color field: the picked color (or, with
+ * mixWith, the shade the design makes from it) against a fixed color, which
+ * must reach at least `min` contrast (4.5 for text, 3 for icons and large text).
+ */
+export type ContrastCheck = {
+  /** The other color, e.g. the text that sits on the brand color: "#141414". */
+  against: string;
+  min: number;
+  /**
+   * Check a shade instead of the color itself, like CSS
+   * color-mix(in srgb, <picked> <share × 100>%, <color>).
+   */
+  mixWith?: { color: string; share: number };
+  /** Shown under the color picker while the check fails, in plain words. */
+  warning: string;
 };
 
 /** A repeating list (services, reviews, opening hours). Each entry has the same small set of fields. */

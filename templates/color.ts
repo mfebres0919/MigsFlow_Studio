@@ -1,3 +1,5 @@
+import type { ContrastCheck } from "./types.ts";
+
 // Protects the design from unreadable color choices. A customer may pick any
 // brand color, including pale yellow. These helpers work out which text
 // color is readable on it, using the same contrast formula as WCAG.
@@ -52,4 +54,29 @@ export function readableOnWhite(brand: string): string {
     hex = `#${[r, g, b].map((value) => value.toString(16).padStart(2, "0")).join("")}`;
   }
   return hex;
+}
+
+/**
+ * Two colors mixed like CSS color-mix(in srgb, a <share × 100>%, b): each
+ * channel moves from b toward a. Used to check the shades a template makes
+ * from a customer's color.
+ */
+export function mixColors(a: string, b: string, share: number): string {
+  const [first, second] = [channels(a), channels(b)];
+  return `#${first.map((value, index) => Math.round(value * share + second[index] * (1 - share)).toString(16).padStart(2, "0")).join("")}`;
+}
+
+/**
+ * The warnings a color field shows for this color: one for each of its
+ * contrastChecks that fails (schema: contrastChecks). Empty when all pass or
+ * the color isn't a full hex code yet.
+ */
+export function colorWarnings(checks: ContrastCheck[] | undefined, color: string): string[] {
+  if (!checks || !isHexColor(color)) return [];
+  return checks
+    .filter((check) => {
+      const tested = check.mixWith ? mixColors(color, check.mixWith.color, check.mixWith.share) : color;
+      return contrast(tested, check.against) < check.min;
+    })
+    .map((check) => check.warning);
 }

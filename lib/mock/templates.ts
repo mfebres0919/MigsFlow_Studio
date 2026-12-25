@@ -9,6 +9,8 @@ import type { Template } from "@/lib/types";
 // template is $450 while Stripe payments are tested (Miguelle: "We can just
 // do $450"); a monthly plan instead of the flat price is being considered. The five basic templates added
 // 2026-11-23 are Claude's placeholders (Miguelle: "make them as basic as possible").
+// Those and Fresh Start are "unlisted" since 2026-12-24 (Miguelle: show only
+// Bright Haven and Clearline for now). Delete the "unlisted" line to bring one back.
 
 /** Optional hosting through MigsFlow, per month (Miguelle: $25/mo on 2026-11-22, $50/mo from 2026-12-14). */
 export const hostingMonthlyCents = 5000;
@@ -33,7 +35,26 @@ export const templates: Template[] = [
     priceCents: 45000,
   },
   {
+    // Miguelle's second hand-written template (2026-12-20).
+    id: "cleaning-clearline",
+    name: "Clearline",
+    industry: "cleaning",
+    summary: "A bright, modern one-page site with service cards, a photo gallery and a quote form.",
+    description:
+      "Built for office and home cleaners. A friendly hero with a cut-out photo, a card for each service, a photo gallery visitors can open larger, and a contact form that turns into a quote request when a service is picked. One brand color, in a clean light design.",
+    features: [
+      "Up to 8 services, each with a photo, icon and its own choice in the form",
+      "Photo gallery with a larger photo view",
+      "Contact form with a quote request per service",
+      "Opening hours, call, text and email buttons",
+      "Privacy Policy and Accessibility pages",
+      "Your brand color, with a warning if text would be hard to read",
+    ],
+    priceCents: 45000,
+  },
+  {
     id: "cleaning-fresh",
+    unlisted: true,
     name: "Fresh Start",
     industry: "cleaning",
     summary: "A light, friendly one-page site with before-and-after photos and reviews.",
@@ -51,6 +72,7 @@ export const templates: Template[] = [
   },
   {
     id: "cleaning-slate",
+    unlisted: true,
     name: "Clean Slate",
     industry: "cleaning",
     summary: "A simple one-page site with a big photo across the top.",
@@ -61,6 +83,7 @@ export const templates: Template[] = [
   },
   {
     id: "moving-easy",
+    unlisted: true,
     name: "Easy Move",
     industry: "moving",
     summary: "A simple one-page site with your message beside a photo.",
@@ -71,6 +94,7 @@ export const templates: Template[] = [
   },
   {
     id: "moving-haul",
+    unlisted: true,
     name: "Steady Haul",
     industry: "moving",
     summary: "A simple one-page site with a big photo across the top.",
@@ -81,6 +105,7 @@ export const templates: Template[] = [
   },
   {
     id: "nonprofit-door",
+    unlisted: true,
     name: "Open Door",
     industry: "nonprofit",
     summary: "A simple one-page site with your mission beside a photo.",
@@ -91,6 +116,7 @@ export const templates: Template[] = [
   },
   {
     id: "nonprofit-ground",
+    unlisted: true,
     name: "Common Ground",
     industry: "nonprofit",
     summary: "A simple one-page site with a big photo across the top.",

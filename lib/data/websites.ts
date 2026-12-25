@@ -1,3 +1,4 @@
+import { applyPicks, type TryPicks } from "@/lib/try-picks";
 import type { ActivityItem, Template, Website } from "@/lib/types";
 import type { SiteContent } from "@/templates/types";
 import { templates } from "@/lib/mock/templates";
@@ -76,10 +77,12 @@ export type TryTemplateResult =
  * A practice website on another template is only switched once the
  * customer agrees (pass confirmed), because switching resets its content.
  */
-export async function tryTemplate(templateId: string, confirmed = false): Promise<TryTemplateResult> {
+export async function tryTemplate(templateId: string, confirmed = false, picks: TryPicks | null = null): Promise<TryTemplateResult> {
   const definition = getTemplateDefinition(templateId);
   if (!definition) throw new Error("That template doesn't exist.");
-  const content = structuredClone(definition.starterContent) as SiteContent;
+  const starter = structuredClone(definition.starterContent) as SiteContent;
+  // The name, headline and color chosen in the homepage's demo, if they came from there.
+  const content = picks ? applyPicks(starter, picks, ["Your Business Name", "Your Business"]) : starter;
   const color = brandColorOf(content);
   const supabase = createClient();
 
@@ -98,7 +101,9 @@ export async function tryTemplate(templateId: string, confirmed = false): Promis
     return { status: "ready", websiteId: site.id };
   }
 
-  if (practice.template_id === templateId) return { status: "ready", websiteId: practice.id };
+  // Already on this template: open it as it is. With choices from the demo,
+  // ask first, because putting them in starts the website over.
+  if (practice.template_id === templateId && !picks) return { status: "ready", websiteId: practice.id };
   if (!confirmed) return { status: "confirm", currentTemplateId: practice.template_id };
 
   const { data: id, error: switchError } = await supabase.rpc("switch_practice_template", { template: templateId, content, color });

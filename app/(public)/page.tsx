@@ -8,7 +8,7 @@ import Included from "@/components/marketing/landing/Included";
 import LandingFaq from "@/components/marketing/landing/LandingFaq";
 import TemplateFan, { type FanCard } from "@/components/marketing/landing/TemplateFan";
 import DemoLabel from "@/components/ui/DemoLabel";
-import { getHostingPrice, getTemplates } from "@/lib/data/templates";
+import { getAllTemplates, getHostingPrice } from "@/lib/data/templates";
 import { formatPrice } from "@/lib/format";
 import { getIndustry, industries } from "@/lib/industries";
 import { fanTemplateIds, templateFanImage } from "@/lib/showcase";
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [templates, hostingCents] = await Promise.all([getTemplates(), getHostingPrice()]);
+  const [templates, hostingCents] = await Promise.all([getAllTemplates(), getHostingPrice()]);
   const lowestCents = Math.min(...templates.map((template) => template.priceCents));
   const hosting = formatPrice(hostingCents);
   const featured = industries.flatMap((industry) => templates.find((template) => template.industry === industry.slug) ?? []);

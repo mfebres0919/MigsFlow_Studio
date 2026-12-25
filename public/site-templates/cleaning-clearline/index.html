@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" data-studio-colors="--color-accent:site/brand/accent">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-edit="home/seo/title">Office &amp; Home Cleaning | Clearline Cleaning</title>
+    <meta name="description" data-edit-content="home/seo/description" content="Clearline Cleaning keeps offices and homes spotless with a reliable crew, simple pricing and cleanings that fit your schedule. Book a cleaning today.">
+
+    <link rel="preload" href="fonts/apfel-grotezk-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/apfel-grotezk-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" type="image/webp" href="images/hero/clearline-cleaner-m.webp" media="(max-width: 47.99rem)">
+    <link rel="preload" as="image" type="image/webp" href="images/hero/clearline-cleaner.webp" media="(min-width: 48rem)">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Lenis 1.1.13 (smooth scrolling, MIT license), self-hosted. Started in global.js -->
+    <script src="javascript/vendor/lenis.min.js" defer></script>
+    <script src="javascript/global.js" defer></script>
+    <script src="javascript/script.js" defer></script>
+    <!-- MigsFlow Studio: fills in the customer's content inside the editor; does nothing on its own -->
+    <script src="/studio-bridge.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ============================== Top bar ============================== -->
+    <aside class="top-bar" aria-label="Contact details" data-edit-section="home/topBar">
+        <div class="container top-bar__inner">
+            <ul class="top-bar__contact">
+                <li><a class="top-bar__link" href="tel:+15550100177" data-edit-tel="site/contact/phone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="site/contact/phone">(555) 010-0177</span></a></li>
+                <li class="top-bar__email"><a class="top-bar__link" href="mailto:hello@clearline.example" data-edit-mailto="site/contact/email"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="site/contact/email">hello@clearline.example</span></a></li>
+            </ul>
+            <!-- Social links: one per <li>, so Studio can hide an empty one -->
+            <ul class="top-bar__social">
+                <li><a class="top-bar__social-link" href="#" data-edit-href="site/social/facebook"><span class="visually-hidden">Facebook</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a></li>
+                <li><a class="top-bar__social-link" href="#" data-edit-href="site/social/instagram"><span class="visually-hidden">Instagram</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg></a></li>
+                <li><a class="top-bar__social-link" href="#" data-edit-href="site/social/tiktok"><span class="visually-hidden">TikTok</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.05A5.66 5.66 0 0 0 4.2 15.3 5.66 5.66 0 0 0 9.86 21a5.66 5.66 0 0 0 5.67-5.66V9.01a7.3 7.3 0 0 0 4.27 1.37V7.3a4.27 4.27 0 0 1-3.2-1.48Z"/></svg></a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- ============================== Header ==============================
+         Full width at the top of the page. Scrolling down turns the bar into a floating, rounded
+         bar with space around it; scrolling up snaps it back to full width (javascript/global.js). -->
+    <header class="site-header">
+        <div class="site-header__bar">
+        <div class="container site-header__inner">
+            <!-- The logo is the home link -->
+            <a class="logo" href="#top">
+                <img class="logo__image" data-edit-image="site/business/logo" data-edit-show="site/business/logo" alt="" width="176" height="48" decoding="async" hidden>
+                <span class="logo__mark" aria-hidden="true" data-edit-hide="site/business/logo">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 11 12 4l8.5 7M6 9v10.5h12V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z" fill="currentColor"/></svg>
+                </span>
+                <span data-edit="site/business/logoName">Clearline</span>
+            </a>
+
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="#services">Services</a></li>
+                    <li><a class="site-nav__link" href="#about">About</a></li>
+                    <li data-edit-section="home/gallery"><a class="site-nav__link" href="#gallery">Gallery</a></li>
+                    <li><a class="site-nav__link" href="#contact">Contact</a></li>
+                </ul>
+                <!-- Phones only: phone, email and social links under the menu -->
+                <div class="site-nav__extra">
+                    <ul class="site-nav__contact">
+                        <li><a class="site-nav__contact-link" href="tel:+15550100177" data-edit-tel="site/contact/phone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="site/contact/phone">(555) 010-0177</span></a></li>
+                        <li><a class="site-nav__contact-link" href="mailto:hello@clearline.example" data-edit-mailto="site/contact/email"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="site/contact/email">hello@clearline.example</span></a></li>
+                    </ul>
+                    <ul class="site-nav__social">
+                        <li><a class="site-nav__social-link" href="#" data-edit-href="site/social/facebook"><span class="visually-hidden">Facebook</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a></li>
+                        <li><a class="site-nav__social-link" href="#" data-edit-href="site/social/instagram"><span class="visually-hidden">Instagram</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg></a></li>
+                        <li><a class="site-nav__social-link" href="#" data-edit-href="site/social/tiktok"><span class="visually-hidden">TikTok</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.05A5.66 5.66 0 0 0 4.2 15.3 5.66 5.66 0 0 0 9.86 21a5.66 5.66 0 0 0 5.67-5.66V9.01a7.3 7.3 0 0 0 4.27 1.37V7.3a4.27 4.27 0 0 1-3.2-1.48Z"/></svg></a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="site-header__actions">
+                <a class="btn btn--dark btn--small site-header__cta" href="#contact" data-edit-href="site/menu/buttonTarget"><span data-edit="site/menu/button">Book a Cleaning</span></a>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <span class="visually-hidden">Menu</span>
+                    <!-- Three lines that turn into an X when the menu opens (global.css) -->
+                    <span class="nav-toggle__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ============================== Hero ============================== -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <p class="hero__pill">
+                        <span class="hero__pill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="hero__pill-text"><strong data-edit="home/hero/pillBold">Offices &amp; homes</strong> <span data-edit="home/hero/pillText">cleaned on your schedule</span></span>
+                    </p>
+
+                    <!-- Three parts: bold, highlighted, regular -->
+                    <h1 class="hero__title" id="hero-title">
+                        <span class="hero__title-bold" data-edit="home/hero/headingBold">Spotless spaces,</span>
+                        <span class="hero__title-mark" data-edit="home/hero/headingMark">without</span>
+                        <span class="hero__title-light" data-edit="home/hero/headingLight">lifting a finger.</span>
+                    </h1>
+
+                    <p class="hero__text" data-edit="home/hero/text">Clearline Cleaning keeps offices and homes spotless with a reliable crew, simple pricing and cleanings that fit around your day.</p>
+
+                    <div class="hero__actions">
+                        <a class="btn btn--dark" href="#contact" data-edit-href="home/hero/primaryTarget"><span data-edit="home/hero/primaryButton">Book a Cleaning</span></a>
+                        <a class="icon-link" href="#services" data-edit-href="home/hero/secondaryTarget">
+                            <span class="icon-link__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <span data-edit="home/hero/secondaryButton">View Our Services</span>
+                        </a>
+                    </div>
+
+                    <ul class="hero__checks" data-edit-list="home/hero/checks">
+                        <li class="hero__check" data-edit-item="c1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-edit="home/hero/checks/c1/text">Free quotes</span></li>
+                        <li class="hero__check" data-edit-item="c2"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-edit="home/hero/checks/c2/text">Flexible scheduling</span></li>
+                        <li class="hero__check" data-edit-item="c3"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-edit="home/hero/checks/c3/text">Supplies included</span></li>
+                    </ul>
+                </div>
+
+                <!-- Two blobs behind (colors from the brand green), the cleaner photo on top -->
+                <div class="hero__visual">
+                    <svg class="hero__blob hero__blob--back" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path d="M44.57 26.71C44.73 30.9 45.24 34.11 43.42 38.32 41.6 42.53 38.06 45.63 33.73 46.57 29.4 47.51 26.7 46 21.43 45.89 16.17 45.78 11.47 45.98 7.93 40.28 4.4 34.57 2.87 26.68 3.4 22.2 3.93 17.72 3.31 13.47 5.96 9.94 8.61 6.41 10.15 3.12 16.08 3.01 22.01 2.9 28.99 3.99 32.32 5.74 35.65 7.49 38.42 6.37 41.15 11.34 43.88 16.31 44.42 22.51 44.57 26.71Z"/></svg>
+                    <svg class="hero__blob hero__blob--front" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path d="M44.57 26.71C44.73 30.9 45.24 34.11 43.42 38.32 41.6 42.53 38.06 45.63 33.73 46.57 29.4 47.51 26.7 46 21.43 45.89 16.17 45.78 11.47 45.98 7.93 40.28 4.4 34.57 2.87 26.68 3.4 22.2 3.93 17.72 3.31 13.47 5.96 9.94 8.61 6.41 10.15 3.12 16.08 3.01 22.01 2.9 28.99 3.99 32.32 5.74 35.65 7.49 38.42 6.37 41.15 11.34 43.88 16.31 44.42 22.51 44.57 26.71Z"/></svg>
+                    <picture class="hero__photo">
+                        <source media="(max-width: 47.99rem)" srcset="images/hero/clearline-cleaner-m.webp" type="image/webp">
+                        <source srcset="images/hero/clearline-cleaner.webp" type="image/webp">
+                        <img data-edit-image="home/hero/image" src="images/hero/clearline-cleaner.png" alt="Smiling cleaner holding a caddy of cleaning supplies" width="960" height="962" fetchpriority="high" decoding="async">
+                    </picture>
+                    <!-- Sparkles: decoration only -->
+                    <span class="hero__sparkle hero__sparkle--1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z"/></svg></span>
+                    <span class="hero__sparkle hero__sparkle--2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z"/></svg></span>
+                    <span class="hero__sparkle hero__sparkle--3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z"/></svg></span>
+                    <!-- Floating badges: repeat two of the checklist points above, so screen readers skip them -->
+                    <div class="hero__badge hero__badge--1" aria-hidden="true" data-edit-section="home/heroBadges">
+                        <span class="hero__badge-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13H7V3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 13h6m-6 4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                        <span class="hero__badge-text" data-edit="home/heroBadges/badge1">Free quotes</span>
+                    </div>
+                    <div class="hero__badge hero__badge--2" aria-hidden="true" data-edit-section="home/heroBadges">
+                        <span class="hero__badge-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 3h6v4H9zM8 7h8l1 4v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-9l1-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                        <span class="hero__badge-text" data-edit="home/heroBadges/badge2">Supplies included</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Wave into the next section: filled with the next section's background color -->
+            <svg class="hero__divider" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="hero__divider-back" d="M1000 100C500 100 500 4 0 4V0h1000v100Z"/><path d="M0 0v4c250 0 375 24 500 48C625 28 750 4 1000 4V0H0Z"/></svg>
+        </section>
+        <!-- ============================== Services ==============================
+             A rounded green-gradient card with space all around it and soap bubbles
+             behind the content. Phones and tablets: the cards
+             slide sideways (dots below); desktop: four in a row. Add or remove a card by
+             adding or removing an <li>; the dots follow (javascript/script.js). -->
+        <section class="services" id="services" aria-labelledby="services-title">
+            <div class="services__panel">
+            <svg class="services__bubbles" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><symbol id='bubble' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' class='services__bubble'/><path d='M26 38a26 26 0 0 1 16-16' class='services__bubble-shine'/><circle cx='70' cy='70' r='3' class='services__bubble-dot'/></symbol><use href='#bubble' x='24' y='44' width='92' height='92'/><use href='#bubble' x='172' y='22' width='36' height='36'/><use href='#bubble' x='122' y='222' width='56' height='56'/><use href='#bubble' x='-20' y='360' width='120' height='120'/><use href='#bubble' x='188' y='538' width='44' height='44'/><use href='#bubble' x='86' y='616' width='68' height='68'/><use href='#bubble' x='316' y='116' width='28' height='28'/><use href='#bubble' x='370' y='10' width='60' height='60'/><use href='#bubble' x='796' y='36' width='48' height='48'/><use href='#bubble' x='868' y='98' width='104' height='104'/><use href='#bubble' x='1040' y='40' width='40' height='40'/><use href='#bubble' x='1114' y='174' width='72' height='72'/><use href='#bubble' x='994' y='314' width='32' height='32'/><use href='#bubble' x='1102' y='402' width='116' height='116'/><use href='#bubble' x='1000' y='570' width='60' height='60'/><use href='#bubble' x='882' y='642' width='36' height='36'/><use href='#bubble' x='274' y='654' width='52' height='52'/><use href='#bubble' x='608' y='678' width='24' height='24'/><use href='#bubble' x='710' y='10' width='20' height='20'/><use href='#bubble' x='511' y='61' width='18' height='18'/><use href='#bubble' x='437' y='312' width='36' height='36'/><use href='#bubble' x='736' y='276' width='48' height='48'/><use href='#bubble' x='472' y='532' width='56' height='56'/><use href='#bubble' x='686' y='486' width='28' height='28'/><use href='#bubble' x='1088' y='678' width='24' height='24'/><use href='#bubble' x='6' y='546' width='28' height='28'/></svg>
+            <div class="container services__inner">
+                <header class="services__header" data-reveal-stagger>
+                    <p class="services__eyebrow"><span data-edit="home/services/eyebrow">Our services</span></p>
+                    <h2 class="services__title" id="services-title" data-edit="home/services/heading">Cleaning for every kind of space</h2>
+                    <p class="services__intro" data-edit="home/services/text">From weekly office visits to a one-time deep clean, pick what you need and we'll handle the rest.</p>
+                </header>
+                <ul class="services__track" id="services-track" role="list" data-edit-list="home/services/items">
+                    <li class="service-card" data-reveal data-edit-item="s1" data-icon="building" data-edit-attr="data-icon:home/services/items/s1/icon">
+                        <picture class="service-card__photo">
+                            <source srcset="images/services/office-cleaning.webp" type="image/webp">
+                            <img data-edit-image="home/services/items/s1/image" src="images/services/office-cleaning.jpg" alt="Clean open office with a cart of green cleaning supplies" width="640" height="560" loading="lazy" decoding="async">
+                        </picture>
+                        <div class="service-card__body">
+                            <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="building"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="house"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="spray"><path d="M9 8h4l1 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6l2-3V8ZM9 8V5h5M14 5l3-1.5M17 7.5h3M17 4.5l2-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="box"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4V8ZM3.5 8 12 12l8.5-4M12 12v9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                            <h3 class="service-card__title" id="service-office-cleaning" data-edit="home/services/items/s1/title">Office Cleaning</h3>
+                            <p class="service-card__text" data-edit="home/services/items/s1/text">Desks, kitchens and restrooms, cleaned after hours.</p>
+                            <a class="service-card__link" href="#contact" aria-describedby="service-office-cleaning">
+                                <span data-edit="home/services/items/s1/link">Get in touch</span>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </li>
+                    <li class="service-card" data-reveal data-edit-item="s2" data-icon="house" data-edit-attr="data-icon:home/services/items/s2/icon">
+                        <picture class="service-card__photo">
+                            <source srcset="images/services/home-cleaning.webp" type="image/webp">
+                            <img data-edit-image="home/services/items/s2/image" src="images/services/home-cleaning.jpg" alt="Gloved hands wiping a white kitchen counter" width="640" height="560" loading="lazy" decoding="async">
+                        </picture>
+                        <div class="service-card__body">
+                            <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="building"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="house"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="spray"><path d="M9 8h4l1 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6l2-3V8ZM9 8V5h5M14 5l3-1.5M17 7.5h3M17 4.5l2-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="box"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4V8ZM3.5 8 12 12l8.5-4M12 12v9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                            <h3 class="service-card__title" id="service-home-cleaning" data-edit="home/services/items/s2/title">Home Cleaning</h3>
+                            <p class="service-card__text" data-edit="home/services/items/s2/text">Regular visits that keep every room fresh.</p>
+                            <a class="service-card__link" href="#contact" aria-describedby="service-home-cleaning">
+                                <span data-edit="home/services/items/s2/link">Get in touch</span>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </li>
+                    <li class="service-card" data-reveal data-edit-item="s3" data-icon="spray" data-edit-attr="data-icon:home/services/items/s3/icon">
+                        <picture class="service-card__photo">
+                            <source srcset="images/services/deep-cleaning.webp" type="image/webp">
+                            <img data-edit-image="home/services/items/s3/image" src="images/services/deep-cleaning.jpg" alt="Gloved hand scrubbing bathroom tile grout" width="640" height="560" loading="lazy" decoding="async">
+                        </picture>
+                        <div class="service-card__body">
+                            <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="building"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="house"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="spray"><path d="M9 8h4l1 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6l2-3V8ZM9 8V5h5M14 5l3-1.5M17 7.5h3M17 4.5l2-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="box"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4V8ZM3.5 8 12 12l8.5-4M12 12v9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                            <h3 class="service-card__title" id="service-deep-cleaning" data-edit="home/services/items/s3/title">Deep Cleaning</h3>
+                            <p class="service-card__text" data-edit="home/services/items/s3/text">Top-to-bottom detail for baseboards, grout and more.</p>
+                            <a class="service-card__link" href="#contact" aria-describedby="service-deep-cleaning">
+                                <span data-edit="home/services/items/s3/link">Get in touch</span>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </li>
+                    <li class="service-card" data-reveal data-edit-item="s4" data-icon="box" data-edit-attr="data-icon:home/services/items/s4/icon">
+                        <picture class="service-card__photo">
+                            <source srcset="images/services/move-out-cleaning.webp" type="image/webp">
+                            <img data-edit-image="home/services/items/s4/image" src="images/services/move-out-cleaning.jpg" alt="Empty, freshly cleaned apartment with moving boxes" width="640" height="560" loading="lazy" decoding="async">
+                        </picture>
+                        <div class="service-card__body">
+                            <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="building"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="house"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="spray"><path d="M9 8h4l1 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6l2-3V8ZM9 8V5h5M14 5l3-1.5M17 7.5h3M17 4.5l2-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="box"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4V8ZM3.5 8 12 12l8.5-4M12 12v9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+                            <h3 class="service-card__title" id="service-move-out-cleaning" data-edit="home/services/items/s4/title">Move-In &amp; Move-Out</h3>
+                            <p class="service-card__text" data-edit="home/services/items/s4/text">Empty-home cleaning, ready for the next chapter.</p>
+                            <a class="service-card__link" href="#contact" aria-describedby="service-move-out-cleaning">
+                                <span data-edit="home/services/items/s4/link">Get in touch</span>
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <!-- Phones and tablets: back and next arrows around the dots (swiping still works) -->
+                <div class="services__controls" data-reveal>
+                    <button class="services__arrow services__arrow--prev" type="button" aria-controls="services-track">
+                        <span class="visually-hidden">Previous service</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="services__dots" role="group" aria-label="Choose a service card"></div>
+                    <button class="services__arrow services__arrow--next" type="button" aria-controls="services-track">
+                        <span class="visually-hidden">Next service</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+            </div>
+        </section>
+        <!-- ============================== About ==============================
+             Two overlapping photos on the left (a tall one and a smaller square one
+             with a white frame), a short story, three trust bars and two buttons on
+             the right. Phones: photos first, text below. -->
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="container about__layout">
+                <div class="about__media" data-reveal="left">
+                    <!-- Soft green shape behind the photos: decoration only -->
+                    <span class="about__shape" aria-hidden="true"></span>
+                    <picture class="about__photo about__photo--main">
+                        <source media="(max-width: 47.99rem)" srcset="images/about/cleaning-crew-m.webp" type="image/webp">
+                        <source srcset="images/about/cleaning-crew.webp" type="image/webp">
+                        <img data-edit-image="home/about/imageMain" src="images/about/cleaning-crew.jpg" alt="Smiling cleaning crew in green shirts with supply caddies" width="800" height="1000" loading="lazy" decoding="async">
+                    </picture>
+                    <picture class="about__photo about__photo--small">
+                        <source media="(max-width: 47.99rem)" srcset="images/about/counter-wipe-m.webp" type="image/webp">
+                        <source srcset="images/about/counter-wipe.webp" type="image/webp">
+                        <img data-edit-image="home/about/imageSmall" src="images/about/counter-wipe.jpg" alt="Gloved hand wiping a white counter until it shines" width="640" height="640" loading="lazy" decoding="async">
+                    </picture>
+                    <!-- Small tag on the big photo: repeats the first trust bar, so screen readers skip it -->
+                    <div class="about__tag" aria-hidden="true" data-edit-section="home/aboutTag">
+                        <span class="about__tag-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM21 19v-1a4 4 0 0 0-3-3.87M15 4.13a3 3 0 0 1 0 5.74" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span class="about__tag-text" data-edit="home/aboutTag/text">Same crew, every visit</span>
+                    </div>
+                </div>
+
+                <div class="about__content" data-reveal-stagger>
+                    <p class="about__eyebrow"><span data-edit="home/about/eyebrow">About us</span></p>
+                    <h2 class="about__title" id="about-title"><span data-edit="home/about/heading">A cleaning crew you can</span> <span class="about__title-mark" data-edit="home/about/headingAccent">count on.</span></h2>
+                    <p class="about__text" data-edit="home/about/text1">Clearline started with a simple idea: cleaning should be one less thing to think about. We show up on time, bring everything we need and leave every room the way you'd want it.</p>
+                    <p class="about__text" data-edit="home/about/text2">Offices or homes, weekly or once, you get a friendly team that learns your space and treats it like their own.</p>
+
+                    <!-- Trust bars: one promise per row. Add or remove an <li> to change them. -->
+                    <ul class="about__trust" role="list" data-edit-list="home/about/trust">
+                        <li class="about__trust-item" data-edit-item="t1">
+                            <span class="about__trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM21 19v-1a4 4 0 0 0-3-3.87M15 4.13a3 3 0 0 1 0 5.74" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="about__trust-text"><strong data-edit="home/about/trust/t1/title">Same crew, every visit</strong> <span data-edit="home/about/trust/t1/text">People who know your space and how you like it.</span></span>
+                        </li>
+                        <li class="about__trust-item" data-edit-item="t2">
+                            <span class="about__trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 12V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7M4 9h16M16 18l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="about__trust-text"><strong data-edit="home/about/trust/t2/title">Clear, upfront pricing</strong> <span data-edit="home/about/trust/t2/text">You know the price before we start. No surprises.</span></span>
+                        </li>
+                        <li class="about__trust-item" data-edit-item="t3">
+                            <span class="about__trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="about__trust-text"><strong data-edit="home/about/trust/t3/title">Gentle, eco-friendly products</strong> <span data-edit="home/about/trust/t3/text">Safe for kids, pets and the people at their desks.</span></span>
+                        </li>
+                    </ul>
+
+                    <div class="about__actions">
+                        <a class="btn btn--dark" href="#contact" data-edit-href="home/about/primaryTarget"><span data-edit="home/about/primaryButton">Get a Free Quote</span></a>
+                        <a class="icon-link" href="#gallery" data-edit-href="home/about/secondaryTarget">
+                            <span class="icon-link__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <span data-edit="home/about/secondaryButton">See Our Work</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ============================== Gallery ==============================
+             Photo grid with tall, wide and large-square photos. Each photo's shape comes from
+             its data-shape: tall, wide or big (a choice in Studio). Tapping a photo opens it larger
+             (javascript/script.js); without JavaScript the link opens the photo itself. -->
+        <section class="gallery" id="gallery" data-edit-section="home/gallery" aria-labelledby="gallery-title">
+            <div class="container">
+                <header class="gallery__header" data-reveal-stagger>
+                    <!-- Sparkles: decoration only; they twinkle when the heading scrolls into view -->
+                    <span class="gallery__sparkle gallery__sparkle--1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z"/></svg></span>
+                    <span class="gallery__sparkle gallery__sparkle--2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z"/></svg></span>
+                    <span class="gallery__sparkle gallery__sparkle--3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z"/></svg></span>
+                    <p class="gallery__eyebrow"><span data-edit="home/gallery/eyebrow">Our work</span></p>
+                    <h2 class="gallery__title" id="gallery-title" data-edit="home/gallery/heading">Fresh, clean and ready to enjoy</h2>
+                    <p class="gallery__intro" data-edit="home/gallery/text">A look at the kitchens, baths, offices and homes we leave sparkling.</p>
+                </header>
+                <ul class="gallery__grid" role="list" data-edit-list="home/gallery/photos">
+                    <li class="gallery__cell" data-reveal data-edit-item="g1" data-shape="tall" data-edit-attr="data-shape:home/gallery/photos/g1/shape">
+                        <a class="gallery__item" href="images/gallery/sparkling-bathroom-large.webp" data-thumb="images/gallery/sparkling-bathroom.jpg">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/gallery/sparkling-bathroom-m.webp" type="image/webp">
+                                <source srcset="images/gallery/sparkling-bathroom.webp" type="image/webp">
+                                <img data-edit-image="home/gallery/photos/g1/image" src="images/gallery/sparkling-bathroom.jpg" alt="Freshly cleaned white bathroom with a green supply caddy" width="600" height="900" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="gallery__tag" data-edit="home/gallery/photos/g1/tag">Bathrooms</span>
+                            <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="gallery__cell" data-reveal data-edit-item="g2" data-shape="big" data-edit-attr="data-shape:home/gallery/photos/g2/shape">
+                        <a class="gallery__item" href="images/gallery/window-wipe-large.webp" data-thumb="images/gallery/window-wipe.jpg">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/gallery/window-wipe-m.webp" type="image/webp">
+                                <source srcset="images/gallery/window-wipe.webp" type="image/webp">
+                                <img data-edit-image="home/gallery/photos/g2/image" src="images/gallery/window-wipe.jpg" alt="Gloved hand squeegeeing a streak-free window" width="900" height="900" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="gallery__tag" data-edit="home/gallery/photos/g2/tag">Windows</span>
+                            <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="gallery__cell" data-reveal data-edit-item="g3" data-shape="tall" data-edit-attr="data-shape:home/gallery/photos/g3/shape">
+                        <a class="gallery__item" href="images/gallery/making-the-bed-large.webp" data-thumb="images/gallery/making-the-bed.jpg">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/gallery/making-the-bed-m.webp" type="image/webp">
+                                <source srcset="images/gallery/making-the-bed.webp" type="image/webp">
+                                <img data-edit-image="home/gallery/photos/g3/image" src="images/gallery/making-the-bed.jpg" alt="Gloved hands smoothing crisp white bed sheets" width="600" height="900" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="gallery__tag" data-edit="home/gallery/photos/g3/tag">Bedrooms</span>
+                            <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="gallery__cell" data-reveal data-edit-item="g4" data-shape="wide" data-edit-attr="data-shape:home/gallery/photos/g4/shape">
+                        <a class="gallery__item" href="images/gallery/living-room-large.webp" data-thumb="images/gallery/living-room.jpg">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/gallery/living-room-m.webp" type="image/webp">
+                                <source srcset="images/gallery/living-room.webp" type="image/webp">
+                                <img data-edit-image="home/gallery/photos/g4/image" src="images/gallery/living-room.jpg" alt="Sunlit living room right after a clean" width="1200" height="800" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="gallery__tag" data-edit="home/gallery/photos/g4/tag">Living Rooms</span>
+                            <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="gallery__cell" data-reveal data-edit-item="g5" data-shape="big" data-edit-attr="data-shape:home/gallery/photos/g5/shape">
+                        <a class="gallery__item" href="images/gallery/supplies-flat-lay-large.webp" data-thumb="images/gallery/supplies-flat-lay.jpg">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/gallery/supplies-flat-lay-m.webp" type="image/webp">
+                                <source srcset="images/gallery/supplies-flat-lay.webp" type="image/webp">
+                                <img data-edit-image="home/gallery/photos/g5/image" src="images/gallery/supplies-flat-lay.jpg" alt="Green cleaning supplies neatly laid out from above" width="900" height="900" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="gallery__tag" data-edit="home/gallery/photos/g5/tag">Our Supplies</span>
+                            <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg></span>
+                        </a>
+                    </li>
+                    <li class="gallery__cell" data-reveal data-edit-item="g6" data-shape="wide" data-edit-attr="data-shape:home/gallery/photos/g6/shape">
+                        <a class="gallery__item" href="images/gallery/office-break-room-large.webp" data-thumb="images/gallery/office-break-room.jpg">
+                            <picture>
+                                <source media="(max-width: 47.99rem)" srcset="images/gallery/office-break-room-m.webp" type="image/webp">
+                                <source srcset="images/gallery/office-break-room.webp" type="image/webp">
+                                <img data-edit-image="home/gallery/photos/g6/image" src="images/gallery/office-break-room.jpg" alt="Spotless office break room after hours" width="1200" height="800" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="gallery__tag" data-edit="home/gallery/photos/g6/tag">Offices</span>
+                            <span class="gallery__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg></span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="gallery__cta" data-reveal>
+                    <p class="gallery__cta-text" data-edit="home/gallery/ctaText">Like what you see?</p>
+                    <a class="btn btn--dark" href="#contact" data-edit-href="home/gallery/buttonTarget"><span data-edit="home/gallery/button">Book a Cleaning</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== Contact ==============================
+             A soft light-green rounded card with space around it. Left: the form, with tabs for a
+             general question or a service. Right: contact details and hours on dark green, and a
+             photo card. -->
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <div class="contact__panel">
+            <div class="container contact__layout">
+                <div class="contact__card" data-reveal="left">
+                    <h2 class="contact__title" id="contact-title"><span data-edit="home/contact/heading">Let&rsquo;s make it</span> <span class="contact__title-mark" data-edit="home/contact/headingAccent">spotless.</span></h2>
+                    <p class="contact__intro" data-edit="home/contact/text">Ask us anything, or pick a service for a free quote. The more you tell us, the better our first reply.</p>
+
+                    <!-- Contact form: goes to the owner's email. Not connected to a form service yet. -->
+                    <form class="contact-form" id="contact-form" action="#" method="post" novalidate>
+                        <!-- Tabs: "General Question" is fixed and always first. After it comes one tab per
+                             service, in the same order as the service cards (.contact-topic-services).
+                             A service card's "Get in touch" picks its tab (javascript/script.js). -->
+                        <fieldset class="contact-topics">
+                            <legend class="form-label" data-edit="home/form/topicsLabel">What can we help with?</legend>
+                            <div class="contact-topic-list">
+                                <div class="contact-topic contact-topic-general"><input id="contact-topic-general" type="radio" name="topic" value="General Question" checked data-edit-attr="value:home/form/generalTopic"><label for="contact-topic-general"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-edit="home/form/generalTopic">General Question</span></label></div>
+                                <div class="contact-topic-services" data-edit-list="home/services/items">
+                                    <div class="contact-topic" data-edit-item="s1" data-icon="building" data-edit-attr="data-icon:home/services/items/s1/icon"><input id="contact-topic-office" type="radio" name="topic" value="Office Cleaning"><label for="contact-topic-office"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="building"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="house"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="spray"><path d="M9 8h4l1 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6l2-3V8ZM9 8V5h5M14 5l3-1.5M17 7.5h3M17 4.5l2-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="box"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4V8ZM3.5 8 12 12l8.5-4M12 12v9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="home/services/items/s1/title">Office Cleaning</span></label></div>
+                                    <div class="contact-topic" data-edit-item="s2" data-icon="house" data-edit-attr="data-icon:home/services/items/s2/icon"><input id="contact-topic-home" type="radio" name="topic" value="Home Cleaning"><label for="contact-topic-home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="building"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="house"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="spray"><path d="M9 8h4l1 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6l2-3V8ZM9 8V5h5M14 5l3-1.5M17 7.5h3M17 4.5l2-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="box"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4V8ZM3.5 8 12 12l8.5-4M12 12v9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="home/services/items/s2/title">Home Cleaning</span></label></div>
+                                    <div class="contact-topic" data-edit-item="s3" data-icon="spray" data-edit-attr="data-icon:home/services/items/s3/icon"><input id="contact-topic-deep" type="radio" name="topic" value="Deep Cleaning"><label for="contact-topic-deep"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="building"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="house"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="spray"><path d="M9 8h4l1 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6l2-3V8ZM9 8V5h5M14 5l3-1.5M17 7.5h3M17 4.5l2-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="box"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4V8ZM3.5 8 12 12l8.5-4M12 12v9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="home/services/items/s3/title">Deep Cleaning</span></label></div>
+                                    <div class="contact-topic" data-edit-item="s4" data-icon="box" data-edit-attr="data-icon:home/services/items/s4/icon"><input id="contact-topic-move" type="radio" name="topic" value="Move-In &amp; Move-Out"><label for="contact-topic-move"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="building"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="house"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="spray"><path d="M9 8h4l1 3v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-6l2-3V8ZM9 8V5h5M14 5l3-1.5M17 7.5h3M17 4.5l2-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-icon-name="box"><path d="M3.5 8 12 4l8.5 4v9L12 21l-8.5-4V8ZM3.5 8 12 12l8.5-4M12 12v9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-mirror="home/services/items/s4/title">Move-In &amp; Move-Out</span></label></div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="contact-fields">
+                            <div class="form-field">
+                                <label class="form-label" for="contact-name"><span data-edit="home/form/nameLabel">Full name</span> <span class="form-required" aria-hidden="true">*</span></label>
+                                <input class="form-input" id="contact-name" name="name" type="text" autocomplete="name" required data-edit-attr="data-error:home/form/nameError" data-error="Please enter your name.">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="contact-email"><span data-edit="home/form/emailLabel">Email</span> <span class="form-required" aria-hidden="true">*</span></label>
+                                <input class="form-input" id="contact-email" name="email" type="email" autocomplete="email" required data-edit-attr="data-error:home/form/emailError" data-error="Please enter a valid email address.">
+                            </div>
+                            <div class="form-field contact-field-full">
+                                <label class="form-label" for="contact-phone"><span data-edit="home/form/phoneLabel">Phone</span> <span class="form-optional" data-edit="home/form/optional">(optional)</span></label>
+                                <input class="form-input" id="contact-phone" name="phone" type="tel" autocomplete="tel">
+                            </div>
+                        </div>
+
+                        <!-- Quote details: only shown (and only sent) when a service tab is chosen -->
+                        <fieldset class="contact-quote">
+                            <legend class="visually-hidden">About the cleaning</legend>
+                            <div class="contact-fields">
+                                <div class="form-field contact-field-full">
+                                    <label class="form-label" for="contact-zip"><span data-edit="home/form/zipLabel">ZIP code of the place to clean</span> <span class="form-required" aria-hidden="true">*</span></label>
+                                    <input class="form-input" id="contact-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required data-edit-attr="data-error:home/form/zipError" data-error="Please enter the ZIP code of the place to clean.">
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="contact-size"><span data-edit="home/form/sizeLabel">Size of the space</span> <span class="form-required" aria-hidden="true">*</span></label>
+                                    <div class="form-select-wrap">
+                                        <select class="form-input form-select" id="contact-size" name="size" required data-edit-attr="data-error:home/form/sizeError" data-error="Please choose the size of the space.">
+                                            <option value="" data-edit="home/form/sizeChoose">Choose a size</option>
+                                            <option data-edit="home/form/size1">Under 1,000 sq ft</option>
+                                            <option data-edit="home/form/size2">1,000 &ndash; 2,000 sq ft</option>
+                                            <option data-edit="home/form/size3">2,000 &ndash; 3,000 sq ft</option>
+                                            <option data-edit="home/form/size4">Over 3,000 sq ft</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label" for="contact-frequency" data-edit="home/form/frequencyLabel">How often</label>
+                                    <div class="form-select-wrap">
+                                        <select class="form-input form-select" id="contact-frequency" name="frequency">
+                                            <option data-edit="home/form/often1">One time</option>
+                                            <option data-edit="home/form/often2">Weekly</option>
+                                            <option data-edit="home/form/often3">Every 2 weeks</option>
+                                            <option data-edit="home/form/often4">Monthly</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-field">
+                            <label class="form-label" for="contact-message"><span class="contact-when-question"><span data-edit="home/form/messageQuestion">Your question</span> <span class="form-required" aria-hidden="true">*</span></span><span class="contact-when-quote"><span data-edit="home/form/messageQuote">Anything else we should know?</span> <span class="form-optional" data-mirror="home/form/optional">(optional)</span></span></label>
+                            <textarea class="form-input form-textarea" id="contact-message" name="message" rows="4" required data-edit-attr="data-error:home/form/messageError" data-error="Please write your question."></textarea>
+                        </div>
+
+                        <!-- Honeypot: hidden from people, bots fill it in -->
+                        <p class="visually-hidden" aria-hidden="true">
+                            <label for="contact-company-website">Leave this field empty</label> <input id="contact-company-website" type="text" name="company-website" tabindex="-1" autocomplete="off">
+                        </p>
+                        <p class="form-error" id="contact-error" role="alert"></p>
+
+                        <div class="contact-form__footer">
+                            <button class="contact-submit" type="submit">
+                                <span class="contact-when-question" data-edit="home/form/buttonQuestion">Send My Question</span><span class="contact-when-quote" data-edit="home/form/buttonQuote">Request My Quote</span>
+                                <span class="contact-submit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            </button>
+                            <p class="contact-form__note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-edit="home/form/note">We never share your details.</span></p>
+                        </div>
+                    </form>
+
+                    <div class="contact-success" data-contact-success hidden>
+                        <h3 class="contact-success__title" tabindex="-1"><span class="contact-when-question" data-edit="home/form/successQuestion">Message sent!</span><span class="contact-when-quote" data-edit="home/form/successQuote">Quote request sent!</span></h3>
+                        <p data-edit="home/form/successText">Thanks for reaching out. We&rsquo;ll get back to you soon.</p>
+                    </div>
+                </div>
+
+                <div class="contact__side">
+                    <div class="contact-info" data-reveal="right">
+                        <p class="contact-info__pill"><span class="contact-info__pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-edit="home/contact/pill">Offices &amp; homes</span></p>
+                        <p class="contact-info__title"><span data-edit="home/contact/cardTitle">Talk to a</span> <span data-edit="home/contact/cardTitleAccent">real person.</span></p>
+                        <ul class="contact-info__list">
+                            <li><a class="contact-info__link" href="tel:+15550100177" data-edit-tel="site/contact/phone"><span class="contact-info__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="visually-hidden">Call </span><span data-edit="site/contact/phone">(555) 010-0177</span></span></a></li>
+                            <li><a class="contact-info__link" href="sms:+15550100177" data-edit-sms="site/contact/phone"><span class="contact-info__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-edit="home/contact/textLabel">Text us</span></a></li>
+                            <li><a class="contact-info__link" href="mailto:hello@clearline.example" data-edit-mailto="site/contact/email"><span class="contact-info__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-edit="site/contact/email">hello@clearline.example</span></a></li>
+                        </ul>
+                        <h3 class="visually-hidden">Hours</h3>
+                        <dl class="contact-info__hours" data-edit-list="site/contact/hours">
+                            <div data-edit-item="r1" data-hours="open" data-edit-attr="data-hours:site/contact/hours/r1/state"><dt data-edit="site/contact/hours/r1/days">Mon &ndash; Fri</dt><dd data-edit="site/contact/hours/r1/time">8:00 am &ndash; 6:00 pm</dd></div>
+                            <div data-edit-item="r2" data-hours="open" data-edit-attr="data-hours:site/contact/hours/r2/state"><dt data-edit="site/contact/hours/r2/days">Saturday</dt><dd data-edit="site/contact/hours/r2/time">9:00 am &ndash; 2:00 pm</dd></div>
+                            <div data-edit-item="r3" data-hours="closed" data-edit-attr="data-hours:site/contact/hours/r3/state"><dt data-edit="site/contact/hours/r3/days">Sunday</dt><dd data-edit="site/contact/hours/r3/time">Closed</dd></div>
+                        </dl>
+                        <div class="contact-info__team">
+                            <span class="contact-info__team-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3.5 11 12 4l8.5 7M6 9v10.5h12V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z" fill="currentColor"/></svg></span>
+                            <p><strong data-edit="home/contact/teamTitle">You&rsquo;ll hear from our team.</strong> <span data-edit="home/contact/teamText">A real person reads every message.</span></p>
+                        </div>
+                    </div>
+
+                    <figure class="contact-photo" data-reveal="right" data-edit-section="home/contactPhoto">
+                        <picture>
+                            <source media="(max-width: 47.99rem)" srcset="images/contact/cleaner-at-door-m.webp" type="image/webp">
+                            <source srcset="images/contact/cleaner-at-door.webp" type="image/webp">
+                            <img data-edit-image="home/contactPhoto/image" src="images/contact/cleaner-at-door.jpg" alt="Cleaner in green gloves arriving at a home with a supply caddy" width="1000" height="667" loading="lazy" decoding="async">
+                        </picture>
+                        <figcaption class="contact-photo__tag"><span data-edit="home/contactPhoto/tagText">Free quotes</span> <strong data-edit="home/contactPhoto/tagBold">No obligation</strong></figcaption>
+                    </figure>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Larger photo view for the gallery (filled in by javascript/script.js) -->
+        <dialog class="lightbox" aria-label="Photo viewer">
+            <div class="lightbox__frame">
+                <img class="lightbox__image" src="data:," alt="" decoding="async">
+                <p class="lightbox__count" aria-live="polite"></p>
+            </div>
+            <button class="lightbox__button lightbox__close" type="button"><span class="visually-hidden">Close</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/></svg></button>
+            <button class="lightbox__button lightbox__prev" type="button"><span class="visually-hidden">Previous photo</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="lightbox__button lightbox__next" type="button"><span class="visually-hidden">Next photo</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </dialog>
+    </main>
+    <!-- ============================== Footer ==============================
+         Dark green rounded card (same gradient as the services card) with space around it.
+         The year updates itself (javascript/global.js). -->
+    <footer class="site-footer">
+        <div class="site-footer__panel">
+            <div class="container">
+                <div class="site-footer__grid" data-reveal-stagger>
+                    <div class="site-footer__brand">
+                        <a class="logo site-footer__logo" href="#top">
+                            <img class="logo__image" data-edit-image="site/business/logo" data-edit-show="site/business/logo" alt="" width="176" height="48" decoding="async" hidden>
+                            <span class="logo__mark" aria-hidden="true" data-edit-hide="site/business/logo">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 11 12 4l8.5 7M6 9v10.5h12V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z" fill="currentColor"/></svg>
+                </span>
+                            <span data-mirror="site/business/logoName">Clearline</span>
+                        </a>
+                        <p class="site-footer__text" data-edit="site/footer/text">Office and home cleaning on your schedule, done by a crew you can count on.</p>
+                        <ul class="site-footer__social">
+                            <li><a class="site-footer__social-link" href="#" data-edit-href="site/social/facebook"><span class="visually-hidden">Facebook</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg></a></li>
+                            <li><a class="site-footer__social-link" href="#" data-edit-href="site/social/instagram"><span class="visually-hidden">Instagram</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg></a></li>
+                            <li><a class="site-footer__social-link" href="#" data-edit-href="site/social/tiktok"><span class="visually-hidden">TikTok</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.05A5.66 5.66 0 0 0 4.2 15.3 5.66 5.66 0 0 0 9.86 21a5.66 5.66 0 0 0 5.67-5.66V9.01a7.3 7.3 0 0 0 4.27 1.37V7.3a4.27 4.27 0 0 1-3.2-1.48Z"/></svg></a></li>
+                        </ul>
+                    </div>
+                    <nav class="site-footer__col" aria-label="Footer">
+                        <h2 class="site-footer__heading">Explore</h2>
+                        <ul class="site-footer__list">
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li data-edit-section="home/gallery"><a href="#gallery">Gallery</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <div class="site-footer__col">
+                        <h2 class="site-footer__heading">Services</h2>
+                        <ul class="site-footer__list site-footer__list--plain" data-edit-list="home/services/items">
+                            <li data-edit-item="s1" data-mirror="home/services/items/s1/title">Office Cleaning</li>
+                            <li data-edit-item="s2" data-mirror="home/services/items/s2/title">Home Cleaning</li>
+                            <li data-edit-item="s3" data-mirror="home/services/items/s3/title">Deep Cleaning</li>
+                            <li data-edit-item="s4" data-mirror="home/services/items/s4/title">Move-In &amp; Move-Out</li>
+                        </ul>
+                    </div>
+                    <div class="site-footer__col">
+                        <h2 class="site-footer__heading">Get in touch</h2>
+                        <ul class="site-footer__list">
+                            <li><a href="tel:+15550100177" data-edit-tel="site/contact/phone" data-mirror="site/contact/phone">(555) 010-0177</a></li>
+                            <li><a href="sms:+15550100177" data-edit-sms="site/contact/phone" data-mirror="home/contact/textLabel">Text us</a></li>
+                            <li><a href="mailto:hello@clearline.example" data-edit-mailto="site/contact/email" data-mirror="site/contact/email">hello@clearline.example</a></li>
+                            <li class="site-footer__hours" data-edit-list="site/contact/hours"><span class="site-footer__hours-row" data-edit-item="r1"><span data-mirror="site/contact/hours/r1/days">Mon &ndash; Fri</span> <span data-mirror="site/contact/hours/r1/time">8:00 am &ndash; 6:00 pm</span></span><span class="site-footer__hours-row" data-edit-item="r2"><span data-mirror="site/contact/hours/r2/days">Saturday</span> <span data-mirror="site/contact/hours/r2/time">9:00 am &ndash; 2:00 pm</span></span><span class="site-footer__hours-row" data-edit-item="r3"><span data-mirror="site/contact/hours/r3/days">Sunday</span> <span data-mirror="site/contact/hours/r3/time">Closed</span></span></li>
+                            <li class="site-footer__area">Serving <span data-edit="site/contact/area">the Houston area</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="site-footer__bottom">
+                    <p>&copy; <span data-year>2026</span> <span data-mirror="site/business/name">Clearline Cleaning</span>. All rights reserved.</p>
+                    <ul class="site-footer__legal">
+                        <li><a href="privacy-policy/">Privacy Policy</a></li>
+                        <li><a href="accessibility/">Accessibility</a></li>
+                    </ul>
+                    <p>Website by <a href="https://migsflow.com/" target="_blank" rel="noopener">MigsFlow</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to top: fades in after scrolling (javascript/global.js); works without JS too -->
+        <a class="back-to-top" href="#top">
+            <span class="visually-hidden">Back to top</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M10 16V4m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </footer>
+</body>
+</html>

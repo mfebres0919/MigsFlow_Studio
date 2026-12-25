@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Website Templates",
   alternates: { canonical: "/templates" },
   description:
-    "Professionally designed website templates for cleaning companies, movers and nonprofits. Buy once, edit it yourself, no coding needed.",
+    "Professionally designed website templates for cleaning companies and other service businesses. Buy once, edit it yourself, no coding needed.",
 };
 
 export default async function TemplatesPage() {

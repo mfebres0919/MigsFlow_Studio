@@ -23,7 +23,7 @@ export default function BackToTop() {
     <a
       href="#top"
       // "invisible" (not just see-through) while hidden, so it cannot be tabbed to.
-      className={`fixed right-4 bottom-4 z-40 grid size-12 place-items-center rounded-full bg-accent text-white shadow-lg transition-[opacity,visibility] duration-300 hover:bg-accent-hover motion-reduce:transition-none ${shown ? "visible opacity-100" : "invisible opacity-0"}`}
+      className={`fixed right-4 bottom-4 z-40 grid size-12 place-items-center rounded-full bg-accent text-white shadow-lg ring-1 ring-white/70 transition-[opacity,visibility] duration-300 hover:bg-accent-hover motion-reduce:transition-none ${shown ? "visible opacity-100" : "invisible opacity-0"}`}
     >
       <span className="sr-only">Back to top</span>
       <ArrowUp aria-hidden="true" className="size-5" />
