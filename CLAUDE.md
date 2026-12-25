@@ -252,6 +252,9 @@ Folders now: `app/` (root layout, `globals.css`, `robots.ts`, `not-found.tsx`, `
 
 Newest first.
 
+### 2026-12-24: header buttons round off smoothly on scroll
+- **Miguelle:** the phone menu button jumped from square to circle. `rounded-full` is a near-endless corner size, so the change was over in the first frame. The menu button and "Get started" now go to a real size (half the button: `1.375rem` and `1.125rem`) over 0.7 seconds, both ways. Use a real size, not `rounded-full`, whenever corners animate. Files: `components/site/MobileNav.tsx`, `SiteHeader.tsx`.
+
 ### 2026-12-24: new homepage and Templates page are live
 - **No more drafts (Miguelle):** new pages go straight to the real address. `/` is `app/(site)/page.tsx`, `/templates` is `app/(site)/templates/page.tsx`; both wrap themselves in `components/site/SiteShell.tsx`. `/home-draft` and `/templates-draft` redirect there (`next.config.ts`). Older entries below that say "/home-draft" mean the homepage.
 - **Templates hero (Miguelle):** four phones float around the message and lean after the mouse (`components/site/templates/HeroPhones.tsx`): Clearline, Bright Haven, Evergrow (landscaping), Bayou City (moving). Buttons: "See the designs" and "Sign up for free", because editing a template is free.

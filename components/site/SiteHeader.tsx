@@ -67,7 +67,7 @@ export default function SiteHeader() {
             Log in
           </Link>
           {/* The wrapper does the hiding on small phones, so the button's own classes are never contradicted. */}
-          <div className="hidden sm:block [&>a]:transition-[color,border-color,background-color,border-radius] group-data-scrolled/header:[&>a]:rounded-full">
+          <div className="hidden sm:block [&>a]:transition-[color,border-color,background-color,border-radius] [&>a]:duration-700 [&>a]:ease-in-out group-data-scrolled/header:[&>a]:rounded-[1.125rem] motion-reduce:[&>a]:transition-none">
             <Button look="site" size="sm" href="/signup">
               Get started
               <ArrowRight aria-hidden="true" className="size-4" />
