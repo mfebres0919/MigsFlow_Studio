@@ -19,7 +19,7 @@ import type { SiteContent } from "@/templates/types";
 //   glides from the top of that to the bottom, so the photo at the end of
 //   Clearline's first screen is seen too (Miguelle).
 // - Only its first screen shows, and it can't be clicked, scrolled or reached
-//   with the Tab key: the controls beside it do the changing.
+//   with the Tab key. TryIt.tsx keeps it out of sight until Publish is pressed.
 
 const COMPUTER = 1280;
 const PHONE = 390;
@@ -31,7 +31,7 @@ type LiveSiteProps = {
   /** What the visitor typed; empty shows the template's own. */
   name: string;
   headline: string;
-  /** True while the finished website is being shown off on a phone or tablet. */
+  /** True while the finished website is being shown off. */
   touring?: boolean;
 };
 
@@ -81,7 +81,7 @@ export default function LiveSite({ design, color, name, headline, touring = fals
       role="img"
       aria-label={`The ${design.name} website, with the name ${name || design.sampleName} and the color ${color.name.toLowerCase()}`}
       data-touring={touring ? "" : undefined}
-      className="showcase-frame relative h-full w-full overflow-hidden rounded-lg bg-soft lg:min-h-[33rem]"
+      className="showcase-frame relative h-full w-full overflow-hidden rounded-lg bg-soft"
     >
       {/* key: a new design gets a brand new frame, so the browser's Back button isn't filled with old ones. */}
       <Frame key={design.id} design={design} color={color} name={name} headline={headline} near={near} />

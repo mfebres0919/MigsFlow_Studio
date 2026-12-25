@@ -12,17 +12,16 @@ import { clearPicks, HEADLINE_LIMIT, NAME_LIMIT, savePicks } from "@/lib/try-pic
 // The three steps of "How it works", done for real by the visitor
 // (Miguelle, 2026-12-24): pick a design, type a name and choose a color, then
 // press Publish. If they want to keep going, their choices wait for them in the
-// editor after they create an account (lib/try-picks.ts). The website beside the controls is the actual template,
-// changed live the same way Studio's editor does it (LiveSite.tsx). Nothing
-// is saved or published, and the last step says so.
+// editor after they create an account (lib/try-picks.ts). The website that
+// appears at the end is the actual template, filled in the same way Studio's
+// editor does it (LiveSite.tsx). Nothing is saved or published, and the last
+// step says so.
 //
-// Two ways to play it (Miguelle, 2026-12-24: no scrolling back and forth):
-// - Computers (from 1024px): the website sits beside the controls and
-//   changes live, all in one view.
-// - Phones and tablets: a short quiz, one step on screen at a time, with the
-//   website kept out of sight. Pressing Publish reveals it: it fills the
-//   card and glides from top to bottom, then after five seconds shrinks to
-//   the side and the two next steps appear beside and under it.
+// It plays like a short quiz, the same on every screen (Miguelle, 2026-12-24:
+// showing the website from the start "leaves nothing to be desired"): one step
+// at a time, with the website kept out of sight. Pressing Publish reveals it:
+// it fills the card and glides from top to bottom, then after five seconds
+// shrinks to the side and the two next steps appear next to it.
 //
 // Moving between the steps:
 // - with a mouse, resting on a step opens it (after a blink, so passing over
@@ -33,17 +32,14 @@ import { clearPicks, HEADLINE_LIMIT, NAME_LIMIT, savePicks } from "@/lib/try-pic
 //   the arrow keys pick a design without jumping ahead, so keyboard users can
 //   compare them first (WCAG 3.2.2);
 // - the big "Next" button, on every screen;
-// - the arrow buttons under it (phones and tablets: a back arrow beside it);
+// - the arrow buttons beside it (phones and tablets: only the back arrow);
 // - with a keyboard, Left / Right / Home / End, the standard keys for tabs.
 
 const steps = ["Pick a design", "Make it yours", "Go live"];
 const HOVER_WAIT = 140; // milliseconds a mouse must rest on a step
 const PICK_WAIT = 650; // how long the chosen design shows before step 2 opens
 const PUBLISH_TIME = 1600; // how long "Publishing…" takes
-const REVEAL_TIME = 5000; // how long the finished website fills the card on phones and tablets
-
-// Is the website beside the controls (a computer), or hidden until it's published?
-const besideControls = () => window.matchMedia("(min-width: 64rem)").matches;
+const REVEAL_TIME = 5000; // how long the finished website fills the card
 
 export default function TryIt() {
   const [step, setStep] = useState(0);
@@ -52,7 +48,7 @@ export default function TryIt() {
   const [name, setName] = useState("");
   const [headline, setHeadline] = useState("");
   const [status, setStatus] = useState<"draft" | "publishing" | "reveal" | "live">("draft");
-  // Phones and tablets only: the website has taken the controls' place.
+  // The website has taken the controls' place.
   const revealed = status === "reveal" || status === "live";
 
   const design = designs[designIndex];
@@ -62,8 +58,7 @@ export default function TryIt() {
   const publishing = useRef<number | undefined>(undefined);
   const burst = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
-  const besideTitle = useRef<HTMLHeadingElement>(null); // "Your site is live!" in the controls
-  const revealTitle = useRef<HTMLHeadingElement>(null); // the same, next to the shrunken website
+  const revealTitle = useRef<HTMLHeadingElement>(null); // "Your site is live!"
 
   // Tidy up the timers if the visitor leaves the page.
   useEffect(
@@ -87,9 +82,9 @@ export default function TryIt() {
   function goTo(index: number) {
     window.clearTimeout(picked.current); // the visitor moved on their own
     setStep(index);
-    // On phones and tablets a step's controls and the website share one place,
-    // so opening a step puts the website away again.
-    if (revealed && !besideControls()) change(() => {});
+    // A step's controls and the website share one place, so opening a step puts
+    // the website away again.
+    if (revealed) change(() => {});
   }
 
   // One step forward, from "Next" or from choosing a design. The keyboard's
@@ -125,7 +120,7 @@ export default function TryIt() {
     setStatus("publishing");
     publishing.current = window.setTimeout(() => {
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (besideControls() || still) {
+      if (still) {
         setStatus("live");
       } else {
         setStatus("reveal");
@@ -143,7 +138,7 @@ export default function TryIt() {
   // moves to the good news instead of getting lost.
   useEffect(() => {
     if (status !== "live") return;
-    (besideControls() ? besideTitle : revealTitle).current?.focus({ preventScroll: true });
+    revealTitle.current?.focus({ preventScroll: true });
   }, [status]);
 
   function startOver() {
@@ -215,9 +210,9 @@ export default function TryIt() {
     id: `try-panel-${index}`,
     "aria-labelledby": `try-tab-${index}`,
     className: `[grid-area:1/1] self-start transition-[opacity,translate,visibility] duration-400 ease-out motion-reduce:transition-none ${
-      // Once the website is revealed on phones and tablets, the folded-away
+      // Once the website is revealed, the folded-away
       // controls must not be reachable with the Tab key.
-      index === step ? `visible translate-y-0 opacity-100 delay-100 ${revealed ? "max-lg:invisible" : ""}` : "invisible translate-y-3 opacity-0"
+      index === step ? `translate-y-0 opacity-100 delay-100 ${revealed ? "invisible" : "visible"}` : "invisible translate-y-3 opacity-0"
     }`,
   });
 
@@ -241,7 +236,9 @@ export default function TryIt() {
               tabIndex={chosen ? 0 : -1}
               onClick={() => goTo(index)}
               onPointerEnter={(event) => {
-                if (event.pointerType !== "mouse") return;
+                // Not while the website is being published or shown off: a mouse
+                // just passing over a step would put it away again.
+                if (event.pointerType !== "mouse" || status !== "draft") return;
                 hover.current = window.setTimeout(() => goTo(index), HOVER_WAIT);
               }}
               onPointerLeave={() => window.clearTimeout(hover.current)}
@@ -261,22 +258,20 @@ export default function TryIt() {
         })}
       </div>
 
-      <div className="rounded-b-panel bg-white p-4 text-fg sm:p-7 lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-8">
-        {/* The controls. On phones and tablets they fold away (a grid row
-            closing to 0fr) as the finished website unfolds in their place. */}
+      <div className="rounded-b-panel bg-white p-4 text-fg sm:p-7 lg:p-9">
+        {/* The controls. They fold away (a grid row closing to 0fr) as the
+            finished website unfolds in their place. */}
         <div
-          className={`grid transition-[grid-template-rows,opacity,visibility] duration-700 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none lg:visible lg:grid-rows-[1fr] lg:opacity-100 ${
+          className={`grid transition-[grid-template-rows,opacity,visibility] duration-700 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none ${
             revealed ? "invisible grid-rows-[0fr] opacity-0" : "grid-rows-[1fr]"
           }`}
         >
-        <div className="flex min-h-0 flex-col justify-between gap-6 max-lg:overflow-hidden max-lg:-m-1 max-lg:p-1">
+        <div className="flex min-h-0 flex-col justify-between gap-6 overflow-hidden -m-1 p-1 lg:mx-auto lg:w-full lg:max-w-3xl lg:gap-8">
           <div ref={controls} className="grid items-start transition-[height] duration-600 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none">
             <div {...panel(0)}>
               <fieldset>
-                <legend className="text-fg-muted">
-                  Which one feels like you?<span className="max-lg:hidden"> Choose it and it opens here.</span>
-                </legend>
-                <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-1">
+                <legend className="text-fg-muted lg:w-full lg:text-center lg:font-heading lg:text-heading lg:text-fg">Which one feels like you?</legend>
+                <div className="mt-4 grid grid-cols-2 gap-3 lg:mt-6 lg:gap-6">
                   {designs.map((item, index) => (
                     <label
                       key={item.id}
@@ -295,7 +290,7 @@ export default function TryIt() {
                           })
                         }
                       />
-                      <Image src={item.picture} alt="" width={1200} height={750} sizes="280px" className="aspect-[16/9] w-full rounded-md object-cover object-top max-lg:hidden" />
+                      <Image src={item.picture} alt="" width={1200} height={750} sizes="380px" className="aspect-[16/10] w-full rounded-md object-cover object-top max-lg:hidden" />
                       {/* Phones and tablets: the design as it looks on a phone. */}
                       <Image src={item.phonePicture} alt="" width={520} height={1125} sizes="(min-width: 640px) 300px, 42vw" className="aspect-[520/1010] w-full rounded-md object-cover object-top sm:aspect-[4/5] lg:hidden" />
                       <span className="mt-2 flex items-center justify-between px-1 text-[0.9375rem] font-semibold">
@@ -309,6 +304,8 @@ export default function TryIt() {
             </div>
 
             <div {...panel(1)}>
+              <div className="lg:grid lg:grid-cols-2 lg:gap-6">
+              <div>
               <label htmlFor="try-name" className="font-semibold">
                 Your business name
               </label>
@@ -323,7 +320,9 @@ export default function TryIt() {
                 className="mt-2 h-12 w-full rounded-control border border-line-strong bg-white px-3.5 text-base text-fg placeholder:text-fg-muted"
               />
 
-              <label htmlFor="try-headline" className="mt-5 block font-semibold">
+              </div>
+              <div className="max-lg:mt-5">
+              <label htmlFor="try-headline" className="block font-semibold">
                 Your headline
               </label>
               <textarea
@@ -335,7 +334,8 @@ export default function TryIt() {
                 onChange={(event) => change(() => setHeadline(event.target.value.replace(/\n/g, " ")))}
                 className="mt-2 block w-full resize-none rounded-control border border-line-strong bg-white px-3.5 py-2.5 text-base text-fg placeholder:text-fg-muted"
               />
-              <p className="mt-2 text-sm text-fg-muted max-lg:hidden">The website changes as you type.</p>
+              </div>
+              </div>
 
               <fieldset className="mt-5">
                 <legend className="font-semibold">Your color</legend>
@@ -363,31 +363,8 @@ export default function TryIt() {
             </div>
 
             <div {...panel(2)}>
-              {status === "live" ? (
-                <>
-                  <span className="bg-brand-gradient grid size-12 place-items-center rounded-control text-white motion-safe:animate-rise">
-                    <Check aria-hidden="true" strokeWidth={3} className="size-6" />
-                  </span>
-                  <h3 ref={besideTitle} tabIndex={-1} className="mt-4 font-heading text-heading outline-none">
-                    Your site is live!
-                  </h3>
-                  <p className="mt-2 text-fg-muted">
-                    This was just practice. Want it for real? Keep building it with a free account.
-                  </p>
-                  <div className="mt-5 grid gap-2.5">
-                    {nextSteps}
-                    <Button look="site" variant="ghost" onClick={startOver}>
-                      <RotateCcw aria-hidden="true" className="size-4" />
-                      Start over
-                    </Button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <h3 className="font-heading text-heading">
-                    <span className="max-lg:hidden">Happy with it?</span>
-                    <span className="lg:hidden">Ready to see it?</span>
-                  </h3>
+              <div className="lg:mx-auto lg:max-w-md lg:text-center">
+                  <h3 className="font-heading text-heading">Ready to see it?</h3>
                   <p className="mt-2 text-fg-muted">One button puts it online. You can come back and change anything, any time.</p>
                   <div className="mt-5 grid">
                     <Button look="site" onClick={publish} aria-disabled={status === "publishing"}>
@@ -402,22 +379,32 @@ export default function TryIt() {
                     />
                   </div>
                   <p className="mt-3 text-sm text-fg-muted">Go ahead, press it. This is only for practice.</p>
-                </>
-              )}
+              </div>
             </div>
           </div>
 
-          {/* One big button forward, like a quiz (on every screen since
-              2026-12-24). The last step has Publish instead. */}
-          <div className={`flex gap-3 ${step === steps.length - 1 ? "lg:hidden" : ""}`}>
-            {step > 0 && (
-              <button type="button" onClick={() => goTo(step - 1)} className={`${arrow} shrink-0 lg:hidden`}>
-                <span className="sr-only">Back to step {step}</span>
-                <ArrowLeft aria-hidden="true" className="size-5" />
-              </button>
-            )}
+          {/* Moving on, like a quiz. Phones and tablets: a back arrow and a big
+              "Next". Computers: both arrows, where you are, and "Next" at the
+              end. The last step has Publish instead of "Next". */}
+          <div className="flex items-center gap-3">
+            <button type="button" aria-disabled={step === 0} onClick={() => goTo(Math.max(0, step - 1))} className={`${arrow} shrink-0 ${step === 0 ? "max-lg:hidden" : ""}`}>
+              <span className="sr-only">Previous step</span>
+              <ArrowLeft aria-hidden="true" className="size-5" />
+            </button>
+            <button
+              type="button"
+              aria-disabled={step === steps.length - 1}
+              onClick={() => goTo(Math.min(steps.length - 1, step + 1))}
+              className={`${arrow} shrink-0 max-lg:hidden`}
+            >
+              <span className="sr-only">Next step</span>
+              <ArrowRight aria-hidden="true" className="size-5" />
+            </button>
+            <p className="text-sm text-fg-muted max-lg:hidden">
+              Step {step + 1} of {steps.length}
+            </p>
             {step < steps.length - 1 && (
-              <div className="grid flex-1">
+              <div className="grid flex-1 lg:ml-auto lg:max-w-64">
                 <Button look="site" onClick={() => goForward(step + 1)}>
                   {step === 0 ? "Next: make it yours" : "Next: go live"}
                   <ArrowRight aria-hidden="true" className="size-4" />
@@ -425,35 +412,20 @@ export default function TryIt() {
               </div>
             )}
           </div>
-
-          {/* Computers: the arrow buttons */}
-          <div className="flex items-center gap-3 max-lg:hidden">
-            <button type="button" aria-disabled={step === 0} onClick={() => goTo(Math.max(0, step - 1))} className={arrow}>
-              <span className="sr-only">Previous step</span>
-              <ArrowLeft aria-hidden="true" className="size-5" />
-            </button>
-            <button type="button" aria-disabled={step === steps.length - 1} onClick={() => goTo(Math.min(steps.length - 1, step + 1))} className={arrow}>
-              <span className="sr-only">Next step</span>
-              <ArrowRight aria-hidden="true" className="size-5" />
-            </button>
-            <p className="text-sm text-fg-muted">
-              Step {step + 1} of {steps.length}
-            </p>
-          </div>
         </div>
         </div>
 
-        {/* The website itself, and on phones and tablets the ending beside it */}
-        <div className="lg:contents">
-          <div className={`flex items-center transition-[gap] duration-700 motion-reduce:transition-none lg:contents ${status === "live" ? "gap-4 sm:gap-7" : "gap-0"}`}>
+        {/* The website itself, and the ending beside it */}
+        <div>
+          <div className={`flex items-center transition-[gap] duration-700 motion-reduce:transition-none ${status === "live" ? "gap-4 sm:gap-7 lg:gap-12" : "gap-0"}`}>
             <div
-              // Phones and tablets: no height until it's published, then most
-              // of the screen, then a small phone-shaped picture. Computers: always there.
-              className={`relative shrink-0 transition-[width,height,opacity] duration-900 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none lg:visible lg:h-auto lg:w-auto lg:opacity-100 ${
+              // No height until it's published, then most of the screen, then a
+              // smaller picture (phone-shaped on phones).
+              className={`relative shrink-0 transition-[width,height,opacity] duration-900 ease-[cubic-bezier(0.5,0,0.15,1)] motion-reduce:transition-none ${
                 status === "live"
-                  ? "h-[19rem] w-[7.75rem] sm:w-1/2"
+                  ? "h-[19rem] w-[7.75rem] sm:w-1/2 lg:h-[25rem] lg:w-[60%]"
                   : status === "reveal"
-                    ? "h-[min(62svh,40rem)] w-full"
+                    ? "h-[min(62svh,40rem)] w-full lg:h-[min(70svh,42rem)]"
                     : "invisible h-0 w-full overflow-hidden opacity-0"
               }`}
             >
@@ -461,7 +433,7 @@ export default function TryIt() {
               <div
                 aria-hidden="true"
                 className={`absolute top-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-lg bg-[#0b1020] px-4 py-2 text-sm font-semibold whitespace-nowrap text-white shadow-xl transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none ${
-                  status === "reveal" ? "translate-y-0 opacity-100" : status === "live" ? "-translate-y-6 opacity-0 lg:translate-y-0 lg:opacity-100" : "-translate-y-6 opacity-0"
+                  status === "reveal" ? "translate-y-0 opacity-100" : "-translate-y-6 opacity-0"
                 }`}
               >
                 <span className="size-2 rounded-full bg-[#4ade9b]" />
@@ -475,11 +447,13 @@ export default function TryIt() {
             </div>
 
             {status === "live" && (
-              <div className="min-w-0 flex-1 motion-safe:animate-rise [animation-delay:350ms] lg:hidden">
+              <div className="min-w-0 flex-1 motion-safe:animate-rise [animation-delay:350ms]">
                 <h3 ref={revealTitle} tabIndex={-1} className="font-heading text-heading outline-none">
                   Your site is live!
                 </h3>
                 <p className="mt-2 text-[0.9375rem] text-fg-muted">This was just practice. Want it for real? Keep building it with a free account.</p>
+                {/* Computers have room for the next steps right here. */}
+                <div className="mt-6 grid gap-2.5 max-lg:hidden">{nextSteps}</div>
                 <button
                   type="button"
                   onClick={startOver}
